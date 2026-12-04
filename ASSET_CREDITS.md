@@ -37,6 +37,8 @@ Share cards in `assets/social/` are original artwork. Paper cards use conceptual
 ## Results and initiative provenance
 
 - **ShopCART:** all 23 chart/table rows come from Table 1 of the [final ACL publication](https://aclanthology.org/2026.acl-long.2034/). Action accuracy and purchase-prediction F1 remain distinct. The interactive shopping example is authored.
+- **ShopCART method views:** the authored City Pack example illustrates the rationale-synthesis, training and prediction roles described in sections 3.2–3.3 of that publication. Its example rationale is authored, not a released model response.
+- **Cell-site localization:** the optional homepage schematic follows claims 1 and 6 of the [public method disclosure](https://patents.google.com/patent/US20250220456A1/en). Its connection marks, map and record positions are original qualitative drawings.
 - **Other paper results:** source URLs accompany findings in `content/enrichments-*.json` and the relevant demo. Citation and public-resource metadata are in `content/publications.json`. Simulated or model-derived results are identified as such.
 - **Telegrapher:** the project description follows its [About page](https://telegrapher.ai/about/); Bennett's contribution links to [Sisong Bei's profile](https://telegrapher.ai/people/sisong-bei/). The refund-condition and parent-relation walkthroughs are original examples.
 - **SkillFed:** the three catalogue matches follow the [public monorepo example](https://skillfed.io/) and retain links to their catalogue entries and source repositories. The contribution statement follows the [About page](https://skillfed.io/about). The animated explanation does not perform a live search.

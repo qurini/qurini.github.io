@@ -1,6 +1,7 @@
 import {projectArt} from './project-art.mjs';
 import {initiativeCards} from './initiatives.mjs';
 import {projectHref} from './project-destinations.mjs';
+import {patentLocationStory} from './patent-story.mjs';
 
 export function homeContents({profile,papers,patents,initiatives,esc,ext,feature,row,patentGroup,status,short,topicNames}){
  const accepted=papers.filter(p=>['Published','Accepted'].includes(p.status));
@@ -12,6 +13,7 @@ export function homeContents({profile,papers,patents,initiatives,esc,ext,feature
  ];
  const highlightedPatents=['wireless-localization','network-interaction-embedding','bandwidth-prediction'].map(id=>patents.groups.find(p=>p.id===id)).filter(Boolean);
  const patentHighlights=highlightedPatents.map(p=>`<article class="patent-highlight"><p class="patent-highlight-status">${p.grants.length===1?'Granted U.S. patent':p.grants.length+' granted U.S. patents'}</p><h3>${ext(p.grants[0].url,esc(p.short_title))}</h3><p>${esc(p.summary)}</p><div class="patent-highlight-records">${p.grants.map(g=>ext(g.url,esc(g.id))).join('')}${p.summary_source?ext(p.summary_source,'Method disclosure'):''}</div></article>`).join('');
+ const patentStory=patentLocationStory({source:highlightedPatents.find(p=>p.id==='wireless-localization')?.summary_source,esc});
  return `<noscript><style>
  .home-page .menu-toggle,.home-page .toolbar,.home-page [data-cite]{display:none!important}
  .home-page .header{position:static!important}
@@ -25,7 +27,7 @@ export function homeContents({profile,papers,patents,initiatives,esc,ext,feature
 
  <section class="section published" id="publications"><div class="section-title"><div><p class="home-kicker">Peer-reviewed research</p><h2>Published & accepted work.</h2></div></div><div class="featured-grid accepted-work">${accepted.map(feature).join('')}</div></section>
 
- <section class="section home-patents" id="patents"><div class="section-title"><div><p class="home-kicker">Applied inventions</p><h2>Patents for connected systems.</h2><p>Cell-site localization, network intelligence, and machine learning for mobile services.</p></div><div class="patent-number"><strong>${patents.counts.granted_us_patents}</strong><span>granted U.S. patents<br>as a co-inventor</span></div></div><div class="patent-highlight-grid">${patentHighlights}</div><details class="patent-archive"><summary><span>Browse all patents and published applications</span><span>${patents.counts.granted_us_patents} grants · ${patents.counts.published_us_application_documents} application documents</span></summary><div class="patent-list">${patents.groups.map(patentGroup).join('')}</div><p class="year-note">Records are grouped by title. Expand an entry for its inventors and individual grant and application records.</p></details></section>
+ <section class="section home-patents" id="patents"><div class="section-title"><div><p class="home-kicker">Applied inventions</p><h2>Patents for connected systems.</h2><p>Cell-site localization, network intelligence, and machine learning for mobile services.</p></div><div class="patent-number"><strong>${patents.counts.granted_us_patents}</strong><span>granted U.S. patents<br>as a co-inventor</span></div></div><div class="patent-highlight-grid">${patentHighlights}</div>${patentStory}<details class="patent-archive"><summary><span>Browse all patents and published applications</span><span>${patents.counts.granted_us_patents} grants · ${patents.counts.published_us_application_documents} application documents</span></summary><div class="patent-list">${patents.groups.map(patentGroup).join('')}</div><p class="year-note">Records are grouped by title. Expand an entry for its inventors and individual grant and application records.</p></details></section>
 
  <section class="section" id="projects"><div class="section-title"><div><p class="home-kicker">Interactive paper explanations</p><h2>Research you can get your hands on.</h2><p>Start with a paper’s question, explore its mechanism, and connect the example to the evidence.</p></div></div><div class="experience-grid">${experiences.map(([slug,copy])=>{const p=papers.find(x=>x.slug===slug);return `<article class="experience-card topic-${p.topic}" data-custom-paper="${p.slug}"><a class="experience-art" href="${esc(projectHref(p))}" aria-label="Explore ${esc(short(p))}">${projectArt(slug,{decorative:true})}</a><div class="experience-copy"><div class="experience-meta"><span>${esc(short(p))}</span>${status(p)}</div><h3>${ext(projectHref(p),esc(p.title))}</h3><p>${esc(copy)}</p><div class="experience-resources">${ext(projectHref(p),'Explore the paper','experience-link')}${ext(p.paper,'Read paper','experience-paper-link')}</div></div></article>`}).join('')}</div></section>
 

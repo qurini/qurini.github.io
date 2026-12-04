@@ -28,6 +28,7 @@ Use the preview server instead of opening `dist/index.html` as a file: links and
 | Patent grants and published application records | `content/patents.json` |
 | Telegrapher and SkillFed descriptions and contribution sources | `content/initiatives.json` |
 | Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
+| Optional cell-site patent schematic | `modules/patent-story.mjs` |
 | Shared page layout, metadata and output routes | `build.mjs` |
 | Official-site versus custom-page destinations | `modules/project-destinations.mjs` |
 | Paper-specific chapter links and direct section arrivals | `modules/project-navigation.mjs`, `assets/project-navigation.css`, `assets/project-navigation.js` |
@@ -47,7 +48,7 @@ The 21 previously generated paper routes with official destinations now forward 
 
 ## What the demos do
 
-- **ShopCART:** an authored shopping session makes action, target and attribute predictions concrete, followed by two reported Table 3 cases, all 23 rows of the published comparison table, and a guide to the released dataset fields.
+- **ShopCART:** an authored shopping session makes action, target and attribute predictions concrete. A compact three-view panel connects a click log to training and prediction, followed by two reported Table 3 cases, all 23 rows of the published comparison table, and a guide to the released dataset fields.
 - **OneFlow:** a customer-support task moves through Plan, Draft, Critique and Revise, comparing input processing at the current step and across the workflow. A separate four-stage diagram explains workflow design, and six benchmark views pair performance with the paper's cost estimates and their ideal-cache assumption.
 - **Dynamic Equilibrium:** repeatable auction samples show how selecting a winning bid changes the recorded distribution. A separate worked example follows the full model's value update, including buyers without a held winner and an empty epoch.
 - **Change the Funnel:** a paper moves through screening, summary comparison and full review. Reading-effort controls also show average peer contributions, including the audit and the summary-sorting capacity.
@@ -57,6 +58,8 @@ The 21 previously generated paper routes with official destinations now forward 
 The examples run in the browser; there is no model inference, private endpoint, analytics service or database. Every authored example is distinguished from released media or reported measurements.
 
 Original conceptual illustrations accompany the custom pages. Existing-project cards link to the official work. Credits for retained research imagery and earlier viewer assets are in [ASSET_CREDITS.md](ASSET_CREDITS.md).
+
+The homepage's optional cell-site localization schematic explains the disclosed method using qualitative record and map drawings. It opens as a native disclosure and works without JavaScript. No measured coordinates or accuracy result are represented.
 
 Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 

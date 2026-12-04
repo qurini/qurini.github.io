@@ -2,6 +2,7 @@ import {escapeHTML as esc,SHOP_SOURCE,shopTableHTML,MARKET_DEFAULTS,FUNNEL_DEFAU
 import {shopExperience,shopEvidence,marketScene,marketEvidence,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from '../assets/systems-deep/deep-views.js';
 import {marketUpdateBridge,reviewVarianceEvidence} from '../assets/systems-deep/story-views.js';
 import {renderShopReportedCases,renderShopDatasetGuide} from '../assets/systems-deep/shop-reported.js';
+import {renderShopMethod} from '../assets/systems-deep/shop-method.js';
 
 const external=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 function range(slug,key,label,min,max,step,value,suffix='',hint='') {
@@ -22,6 +23,7 @@ ${heading('Inside the benchmark','sd-shopcart-heading','A plausible shopper is n
 <div data-shop-experience>${shopExperience()}</div>
 ${playback('shopping session','Reveal / next decision','Play the session')}
 <div class="sd-story-bridge"><span>What this teaches</span><p>A coherent explanation can still name the wrong product, color or action. ShopCART tests the <strong>specific next decision</strong> against a human session, and evaluates the final buy-or-leave outcome separately.</p></div>
+${renderShopMethod()}
 ${renderShopReportedCases()}
 <div class="sd-demo-block sd-evidence-block project-chapter-target" id="shopcart-results" tabindex="-1"><div class="sd-block-heading"><div><span class="sd-chapter">02 / Follow the evidence</span><h4>Same model. Different experience.</h4></div><span class="sd-badge sd-evidence-badge">Published comparison · Table 1</span></div><p class="project-chapter-jump"><a href="#shop-dataset-guide">Dataset guide</a></p><div class="sd-select-controls"><div><label for="sd-shopcart-model">Model family</label><select id="sd-shopcart-model" data-shop-model><option>Qwen2.5-7B</option><option>Mistral-7B-v0.3</option><option>Llama-3.2-3B</option></select></div><div><label for="sd-shopcart-metric">What should the model predict?</label><select id="sd-shopcart-metric" data-shop-metric><option value="accuracy">The next exact action</option><option value="f1">The final purchase decision</option></select></div></div><label class="sd-checkbox"><input type="checkbox" data-shop-benchmark checked> Show prompted DeepSeek-R1 as a different-model reference</label><div data-shop-chart>${shopEvidence()}</div><details class="sd-data-details"><summary>Inspect all 23 published model/settings rows</summary>${shopTableHTML()}<p class="sd-micro">Model names are retained as printed, including Qwen2.5-70B. This is Table 1's ShopCART comparison; Table 2 evaluates a different dataset.</p></details><p class="sd-source">${external(SHOP_SOURCE,'Open the published paper')} · ${external('https://huggingface.co/datasets/NEU-HAI/ShopCART','Explore the public dataset')}</p></div>
 ${renderShopDatasetGuide()}

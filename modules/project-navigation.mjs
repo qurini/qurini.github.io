@@ -1,6 +1,6 @@
 // These destinations sit on persistent wrappers, outside changing demo contents.
 export const PROJECT_CHAPTERS = Object.freeze({
-  shopcart: [['Try task', 'demo'], ['Examples', 'shop-reported'], ['Results', 'shopcart-results'], ['Resources', 'resources']],
+  shopcart: [['Try task', 'demo'], ['Learning', 'shop-method'], ['Results', 'shopcart-results'], ['Resources', 'resources']],
   oneflow: [['Try workflow', 'demo'], ['Design', 'oneflow-design'], ['Results', 'oneflow-results'], ['Resources', 'resources']],
   'estimated-dynamic-equilibrium': [['Try auction', 'demo'], ['Update rule', 'market-update'], ['Results', 'market-results'], ['Resources', 'resources']],
   'change-the-funnel': [['Follow paper', 'demo'], ['Workload', 'funnel-workload'], ['Compare', 'funnel-results'], ['Resources', 'resources']],
