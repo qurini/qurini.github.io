@@ -1,0 +1,304 @@
+{
+  "omnicad": {
+    "kicker": "From recognizing parts to assembling them",
+    "question": "Knowing which parts are present is only the beginning. Can a model put them together?",
+    "why": "Mechanical assemblies demand agreement between identity, position and relationships. A visually plausible arrangement can still place a repeated part incorrectly or connect the wrong components.",
+    "steps": [
+      {
+        "title": "Identify instances",
+        "text": "Select components from a library, retaining separate identities for repeated copies."
+      },
+      {
+        "title": "Recover placement",
+        "text": "Predict each component’s position and orientation from visual and geometric evidence."
+      },
+      {
+        "title": "Recover constraints",
+        "text": "Infer mate relationships, then use visual or conflict feedback to revise the assembly."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Repeated parts change the problem",
+        "text": "The official ColorView results average 95.1% identification for non-repeated components and 26.4% for repeated instances.",
+        "source": "https://www.omnieda.com/omnicad/"
+      },
+      {
+        "title": "Recognition does not settle geometry",
+        "text": "The project reports a best one-shot Pos@10 of 27.9% and graph similarity of 23.3%. These are distinct placement and structural measurements.",
+        "source": "https://www.omnieda.com/omnicad/"
+      }
+    ],
+    "takeaway": "Evaluate the assembly at several levels: finding a part, placing it and connecting it correctly are different capabilities.",
+    "sourceLinks": [
+      {
+        "label": "Public paper",
+        "url": "https://arxiv.org/abs/2608.22637"
+      },
+      {
+        "label": "Official results and 3D examples",
+        "url": "https://www.omnieda.com/omnicad/"
+      }
+    ],
+    "media": [
+      {
+        "type": "iframe",
+        "url": "https://www.omnieda.com/omnicad/public/media/qualitative_3d/index.html?v=viewer-v6",
+        "source": "https://www.omnieda.com/omnicad/",
+        "caption": "Released interactive assembly examples; loaded from the official project."
+      }
+    ]
+  },
+  "viewnext": {
+    "kicker": "A camera path through a few images",
+    "question": "Can a few posed images become a consistent sequence of new viewpoints?",
+    "why": "A novel view must agree with both the scene and the requested camera. A convincing frame alone does not establish a coherent journey through space.",
+    "steps": [
+      {
+        "title": "Condition on posed inputs",
+        "text": "Source images and their camera poses define the available scene evidence."
+      },
+      {
+        "title": "Generate anchor views",
+        "text": "A video diffusion model first predicts sparse views along the requested trajectory."
+      },
+      {
+        "title": "Fill the trajectory",
+        "text": "The same model generates the dense sequence between those anchors."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Perceptual quality at three input views",
+        "text": "On Mip-NeRF 360, the official table reports LPIPS 0.298 and DSim 0.087 for ViewNeXt, versus 0.365 and 0.115 for VGGT-Diff; lower is better.",
+        "source": "https://phai-lab.github.io/ViewNext/"
+      },
+      {
+        "title": "More source views improve the reconstruction",
+        "text": "On Mip-NeRF 360, moving from one input view to three improves ViewNeXt’s LPIPS from 0.523 to 0.298 and raises PSNR from 12.33 to 16.36.",
+        "source": "https://phai-lab.github.io/ViewNext/"
+      }
+    ],
+    "takeaway": "Inspect camera-following and scene consistency alongside pixel and perceptual metrics. The released clips are existing outputs, not live generation.",
+    "sourceLinks": [
+      {
+        "label": "Official project and full comparisons",
+        "url": "https://phai-lab.github.io/ViewNext/"
+      },
+      {
+        "label": "Project repository",
+        "url": "https://github.com/phai-lab/ViewNext"
+      }
+    ]
+  },
+  "ccpo": {
+    "kicker": "Same observation, different progress",
+    "question": "Which past experiences should decide how much credit an action receives?",
+    "why": "Two agents can see the same room after very different histories. Uniformly treating their outcomes as equivalent comparisons can blur productive actions and detours.",
+    "steps": [
+      {
+        "title": "Find peers",
+        "text": "Match observations in other trajectories of the same task; exclude the query trajectory."
+      },
+      {
+        "title": "Use context",
+        "text": "Weight peers using frozen-model representations and accumulated trajectory statistics."
+      },
+      {
+        "title": "Credit outcome and progress",
+        "text": "Combine a contextual return residual with a future value change estimated from collected training rollouts."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Success across two environments",
+        "text": "At 7B, the project reports mean success of 97.4% on ALFWorld and 79.4% on WebShop, over three seeds.",
+        "source": "https://agent-ccpo.github.io/"
+      },
+      {
+        "title": "The weights contribute",
+        "text": "At 1.5B, replacing contextual weights with uniform weights lowers success by 3.7 points on ALFWorld and 2.6 on WebShop in the stated reference configurations.",
+        "source": "https://agent-ccpo.github.io/"
+      }
+    ],
+    "takeaway": "Credit depends on the comparison group and local progress. Future endpoints help assign training credit; they are not information available at deployment.",
+    "sourceLinks": [
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2610.19103"
+      },
+      {
+        "label": "Methods, ablations and trajectories",
+        "url": "https://agent-ccpo.github.io/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/phai-lab/CCPO"
+      }
+    ]
+  },
+  "omnimech": {
+    "kicker": "A shape must satisfy its drawing",
+    "question": "Can a model recover an editable mechanical part, including the dimensions that make it useful?",
+    "why": "A reconstruction can look right while putting a hole in the wrong place. Engineering drawings encode constraints that visual similarity alone does not capture.",
+    "steps": [
+      {
+        "title": "Read the drawing",
+        "text": "Recover dimensions, feature callouts and relationships between orthographic views."
+      },
+      {
+        "title": "Construct a program",
+        "text": "Generate executable CAD operations rather than only a surface approximation."
+      },
+      {
+        "title": "Check the result",
+        "text": "Compare geometry and annotations; tools can render, measure and revise the model."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Engineering-rich inputs",
+        "text": "The benchmark pairs 251K models with native parametric files, mesh and B-Rep representations. Drawings contain 15.62 dimension annotations on average.",
+        "source": "https://arxiv.org/html/2608.05539v1"
+      },
+      {
+        "title": "Several forms of correctness",
+        "text": "The evaluation separates program executability, surface and volume agreement, and annotation-grounded reasoning. A legal program is only one part of successful reconstruction.",
+        "source": "https://arxiv.org/html/2608.05539v1"
+      }
+    ],
+    "takeaway": "Test whether the generated object respects the drawing’s constraints, not only whether it resembles the object.",
+    "sourceLinks": [
+      {
+        "label": "Paper and evaluation protocol",
+        "url": "https://arxiv.org/html/2608.05539v1"
+      },
+      {
+        "label": "Official samples and interactive models",
+        "url": "https://omnimech.dev/"
+      }
+    ]
+  },
+  "omnirouting": {
+    "kicker": "A route must connect—and obey constraints",
+    "question": "Can a routing agent preserve electrical intent while producing physically valid connections?",
+    "why": "A short path between pads may intersect another net. Avoiding that intersection may require a different corridor or layer, so geometric path finding and electrical correctness must be evaluated together.",
+    "steps": [
+      {
+        "title": "Read the circuit",
+        "text": "Use net identities, pad locations, board geometry and routing constraints."
+      },
+      {
+        "title": "Build connections",
+        "text": "Choose paths, layers and vias that connect the required pads."
+      },
+      {
+        "title": "Validate electrically and physically",
+        "text": "Measure connected, design-rule-clean nets separately from similarity to the human reference."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Loading a board is not routing it",
+        "text": "Table 1 reports 12.60% NRR for Claude Opus 4.8 in the Base setting, while its output pass rate is 0.99. NRR counts connected nets free of the published design-rule violations.",
+        "source": "https://arxiv.org/html/2608.04434v1"
+      },
+      {
+        "title": "A strong classical comparison",
+        "text": "The same table reports 56.20% NRR for PcbRouter. The benchmark includes 1,681 industrial schematic–layout designs.",
+        "source": "https://arxiv.org/html/2608.04434v1"
+      }
+    ],
+    "takeaway": "Treat file validity, electrical connectivity and design-rule compliance as separate checks. More than one geometric route can be valid.",
+    "sourceLinks": [
+      {
+        "label": "Paper, metrics and results",
+        "url": "https://arxiv.org/html/2608.04434v1"
+      },
+      {
+        "label": "Official routing examples",
+        "url": "https://www.omnieda.com/routing/"
+      }
+    ]
+  },
+  "rac": {
+    "kicker": "Make decoding a path",
+    "question": "What changes when an image decoder can refine its answer over several steps?",
+    "why": "A conventional decoder commits to a single mapping from a latent. RAC instead learns a time-dependent flow, giving reconstruction a path that can be traversed and refined.",
+    "steps": [
+      {
+        "title": "Start from a latent-derived state",
+        "text": "A frozen teacher encoder supplies latent targets during training."
+      },
+      {
+        "title": "Follow a learned velocity field",
+        "text": "A time-conditioned network updates the state across integration steps."
+      },
+      {
+        "title": "Reverse the direction",
+        "text": "The same field runs backward for encoding, sharing parameters between directions."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Generation quality across scales",
+        "text": "On ImageNet 256×256, Table 2 reports gFID reductions from 49.5 to 32.1 at SiT-B, 24.1 to 14.7 at SiT-L, and 19.4 to 11.2 at SiT-XL.",
+        "source": "https://arxiv.org/html/2603.05925v2"
+      },
+      {
+        "title": "One field for two directions",
+        "text": "The paper reports approximately 41% fewer parameters through the bidirectional design. Integration steps still have a computational cost.",
+        "source": "https://arxiv.org/html/2603.05925v2"
+      }
+    ],
+    "takeaway": "The useful comparison includes reconstruction, generated-image quality and compute. Reusing a field changes both the modeling path and the parameter budget.",
+    "sourceLinks": [
+      {
+        "label": "Public paper, version 2",
+        "url": "https://arxiv.org/html/2603.05925v2"
+      },
+      {
+        "label": "Official project and figure",
+        "url": "https://world-snapshot.github.io/RAC/"
+      }
+    ]
+  },
+  "oneflow": {
+    "kicker": "Keep the workflow. Reuse the context.",
+    "question": "Does a multi-agent workflow need separate model instances to gain from its decomposition?",
+    "why": "When every role uses the same base model, much of the shared task context is processed repeatedly. OneFlow asks how far a single continuing conversation can carry the same workflow.",
+    "steps": [
+      {
+        "title": "Preserve the role sequence",
+        "text": "Follow the workflow’s routing and tools while appending role instructions to a shared conversation."
+      },
+      {
+        "title": "Reuse the prefix",
+        "text": "Keep cached attention states for the unchanged context; process newly appended content."
+      },
+      {
+        "title": "Optimize the workflow",
+        "text": "A designer and critic explore workflows with tree search, balancing task performance and cost."
+      }
+    ],
+    "findings": [
+      {
+        "title": "A competitive baseline, not a universal winner",
+        "text": "With GPT-4o mini, Table 1 reports HumanEval pass@1 of 91.6±0.8 for OneFlow versus 90.1±0.0 for AFlow; on MATH the values are 53.4±1.4 versus 55.6±0.3.",
+        "source": "https://arxiv.org/html/2601.12307v1"
+      },
+      {
+        "title": "The scope matters",
+        "text": "The study spans seven benchmarks. Its shared-model simulation argument relies on matching model behavior, visible history, routing and tool conditions.",
+        "source": "https://arxiv.org/html/2601.12307v1"
+      }
+    ],
+    "takeaway": "Compare new multi-agent systems with a strong single-model execution of the same workflow before attributing gains to agent multiplicity.",
+    "sourceLinks": [
+      {
+        "label": "Paper and experiment tables",
+        "url": "https://arxiv.org/html/2601.12307v1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "shopcart": {
+    "kicker": "Behavior, one decision at a time",
+    "question": "A believable shopper is not necessarily an accurate one. Can we predict the actual next action?",
+    "why": "ShopCART makes behavioral fidelity measurable using real shopping histories. A plausible explanation can accompany the wrong click, so the evaluation follows actions as well as purchases.",
+    "steps": [
+      {"title": "Observe the history", "text": "Each prediction receives the observed page and prior session actions."},
+      {"title": "Predict a structured action", "text": "Type, target and attribute must all match. Accuracy is averaged within sessions, then across sessions."},
+      {"title": "Learn from behavior", "text": "Fine-tuning compares action supervision with added synthetic reasoning. Those explanations are training signals, not recorded human intentions."}
+    ],
+    "findings": [
+      {"title": "Training changes action prediction", "text": "Qwen2.5-7B rises from 4.25% prompted accuracy to 16.67% fine-tuned, then 17.26% with reasoning.", "source": "https://aclanthology.org/2026.acl-long.2034.pdf#page=5"},
+      {"title": "An outcome is a different target", "text": "For the same model, purchase-prediction F1 rises from 26.92 to 33.86 with reasoning. This evaluates the final step from the observed history.", "source": "https://aclanthology.org/2026.acl-long.2034.pdf#page=5"}
+    ],
+    "takeaway": "Compare concrete behavior, keep action and outcome metrics separate, and inspect the training comparison within the same model.",
+    "sourceLinks": [
+      {"label": "Published ACL paper", "url": "https://aclanthology.org/2026.acl-long.2034/"},
+      {"label": "Table 1 and metric definitions", "url": "https://aclanthology.org/2026.acl-long.2034.pdf#page=5"},
+      {"label": "Public dataset", "url": "https://huggingface.co/datasets/NEU-HAI/ShopCART"}
+    ]
+  },
+  "estimated-dynamic-equilibrium": {
+    "kicker": "Where unbiased estimates become biased observations",
+    "question": "What happens when tomorrow's valuations learn from today's winning bids?",
+    "why": "A market does not observe every estimate equally. Selecting the highest bid changes the distribution of recorded transactions, even when individual errors average to zero.",
+    "steps": [
+      {"title": "Generate noisy valuations", "text": "The tractable case uses independent uniform errors around one reference value."},
+      {"title": "Select a transaction", "text": "The expected maximum exceeds the reference by σ(n−1)/(n+1). More bidders and wider errors increase this selection premium."},
+      {"title": "Study feedback separately", "text": "The full agent-based model has a different buyer-side update. Its simulated regimes provide the evidence about longer price trajectories."}
+    ],
+    "findings": [
+      {"title": "Selection creates a directional effect", "text": "Equation 8 isolates the seller-side maximum; it does not require optimistic average valuations.", "source": "https://arxiv.org/html/2605.15472v1#S3.SS7"},
+      {"title": "A mechanism and a trajectory are different claims", "text": "The paper checks simulated update multipliers, including their mean log, to connect selection with observed sample-path growth.", "source": "https://arxiv.org/html/2605.15472v1#S3.SS7"}
+    ],
+    "takeaway": "A neutral measurement process can become directional after selection. Feedback determines what that selected evidence does next.",
+    "sourceLinks": [{"label": "Paper and simulation study", "url": "https://arxiv.org/abs/2605.15472"}, {"label": "Analytic special case, Section 3.7", "url": "https://arxiv.org/html/2605.15472v1#S3.SS7"}]
+  },
+  "change-the-funnel": {
+    "kicker": "Spend deep attention where it changes a decision",
+    "question": "What if review depth changed across stages, instead of every submission receiving the same expensive read?",
+    "why": "A reviewing system allocates both attention and opportunity. The paper studies a sequence of readiness screening, short-summary ranking and full review of finalists.",
+    "steps": [
+      {"title": "Screen readiness", "text": "An optional gate reduces the pool. Audits matter because missed papers cannot reach later stages unaided."},
+      {"title": "Rank short summaries", "text": "Multiple readers sort small sets of summaries, pooling their relative judgments."},
+      {"title": "Review finalists fully", "text": "Full reads verify the remaining claims. The model accounts for summary effort, full reviews and a sample of screened-out work."}
+    ],
+    "findings": [
+      {"title": "Workload is an explicit design variable", "text": "The default accounting gives 3.4 review hours per submission before audits, versus 6 for three full reads; the specified audit adds 0.02 hours.", "source": "https://arxiv.org/html/2611.01076v1#A1"},
+      {"title": "Cost and selection require separate checks", "text": "The paper evaluates placement through calibrated simulations and stress tests. The calculator below recomputes workload, not those selection results.", "source": "https://arxiv.org/html/2611.01076v1#S7"}
+    ],
+    "takeaway": "Budget the whole process, then test who each stage might lose. Fewer review hours alone do not establish better selection.",
+    "sourceLinks": [{"label": "Paper", "url": "https://arxiv.org/abs/2611.01076"}, {"label": "Model and cost accounting", "url": "https://arxiv.org/html/2611.01076v1#A1"}]
+  },
+  "iclr-acceptance": {
+    "kicker": "What an acceptance decision measures",
+    "question": "If the same papers met a new committee, how much of the accepted list would return?",
+    "why": "An acceptance is a selection under limited evidence. The paper separates observed rating patterns from a model of how fresh reviewers would change the selected list.",
+    "steps": [
+      {"title": "Observe first-round ratings", "text": "Public ratings across five cycles establish the measured distributions; later snapshots have different timing."},
+      {"title": "Separate signal and variation", "text": "The fitted model distinguishes a shared paper component from reviewer variation."},
+      {"title": "Repeat the decision in a model", "text": "Fresh simulated reviewers produce another selected set. This tests selection stability rather than an independent measure of scientific truth."}
+    ],
+    "findings": [
+      {"title": "Crowding changes what noise means", "text": "When papers are closer in their shared signal, the same reviewer variation can change more decisions near the boundary.", "source": "https://arxiv.org/html/2611.40199v1"},
+      {"title": "Agreement is not the same as new evidence", "text": "The paper studies score alignment separately from genuinely informative updates. Recorded agreement alone does not resolve which occurred.", "source": "https://arxiv.org/html/2611.40199v1"}
+    ],
+    "takeaway": "Judge a review process by what it selects and what it costs, as well as how often its reviewers agree.",
+    "sourceLinks": [{"label": "Paper", "url": "https://arxiv.org/abs/2611.40199"}, {"label": "Rating evidence and repeated-review model", "url": "https://arxiv.org/html/2611.40199v1"}]
+  }
+}

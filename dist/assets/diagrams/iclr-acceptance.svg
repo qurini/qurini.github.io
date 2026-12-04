@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">What an acceptance measures: observed ratings and simulated selection</title><desc id="desc">Conceptual overview. Public first-round ratings calibrate a repeated-review model. Repeated simulated assessments can select different papers near the acceptance boundary. The dots and selections are schematic, not measured values.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2455a5"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#176951"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b38}.title{font-size:25px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:19px}.small{font-size:18px}.blue{fill:#2455a5}.green{fill:#176951}.muted{fill:#526775}.line{fill:none;stroke:#2455a5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.green-line{fill:none;stroke:#176951;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#green-arrow)}</style>
+<rect width="900" height="420" rx="18" fill="#edf2f8"/>
+
+<text class="title" x="30" y="38">What does an acceptance tell us?</text>
+<text class="small muted" x="30" y="65">Conceptual overview · schematic ratings and selections</text>
+<rect x="24" y="83" width="852" height="295" rx="14" fill="#fff"/>
+<text class="label" x="169" y="122" text-anchor="middle">Observed ratings</text>
+<text class="small muted" x="169" y="149" text-anchor="middle">Public first-round reviews</text>
+<g stroke="#d4dfe9" stroke-width="2"><path d="M63 188H270"/><path d="M63 225H270"/><path d="M63 262H270"/></g>
+<g fill="#2455a5">
+<circle cx="106" cy="188" r="7"/><circle cx="161" cy="188" r="7"/><circle cx="229" cy="188" r="7"/>
+<circle cx="143" cy="225" r="7"/><circle cx="180" cy="225" r="7"/><circle cx="204" cy="225" r="7"/>
+<circle cx="123" cy="262" r="7"/><circle cx="191" cy="262" r="7"/><circle cx="248" cy="262" r="7"/>
+</g>
+<text class="small muted" x="169" y="300" text-anchor="middle">Variation across reviewers</text>
+<path class="line" d="M295 226H347"/>
+<text class="small blue" x="324" y="198" text-anchor="middle">Fit</text>
+<circle cx="450" cy="226" r="87" fill="#edf2f8" stroke="#b7c9df" stroke-width="1.5"/>
+<circle cx="450" cy="226" r="69" fill="none" stroke="#d4dfed" stroke-width="1.5" stroke-dasharray="3 5"/>
+<text class="label blue" x="450" y="210" text-anchor="middle">Repeated</text>
+<text class="label blue" x="450" y="239" text-anchor="middle">review model</text>
+<path class="line" d="M553 226H599"/>
+<text class="label" x="735" y="122" text-anchor="middle">Simulated selection</text>
+<text class="small muted" x="735" y="149" text-anchor="middle">Same papers, new assessments</text>
+<text class="body" x="625" y="196">Run A</text>
+<text class="body" x="625" y="255">Run B</text>
+<g fill="#176951" stroke="#176951" stroke-width="1.5">
+<rect x="701" y="174" width="30" height="30" rx="5"/><rect x="748" y="174" width="30" height="30" rx="5"/>
+<rect x="701" y="233" width="30" height="30" rx="5"/><rect x="795" y="233" width="30" height="30" rx="5"/>
+</g>
+<g fill="#fff" stroke="#b4c4cf" stroke-width="1.5"><rect x="795" y="174" width="30" height="30" rx="5"/><rect x="748" y="233" width="30" height="30" rx="5"/></g>
+<rect x="635" y="290" width="14" height="14" rx="3" fill="#176951"/>
+<text class="small muted" x="658" y="304">Selected in that run</text>
+<path d="M60 330H840" stroke="#d9e2ec"/>
+<text class="small" x="450" y="360" text-anchor="middle">How stable is the accepted set—and how much reviewing does that stability cost?</text>
+<text class="small muted" x="450" y="405" text-anchor="middle">Separating the observed rating evidence from the modeled selection process.</text>
+</svg>
+

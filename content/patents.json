@@ -1,0 +1,335 @@
+{
+  "counts": {
+    "granted_us_patents": 7,
+    "published_us_application_documents": 18,
+    "display_title_groups": 12
+  },
+  "groups": [
+    {
+      "id": "wireless-localization",
+      "title": "Localization of wireless equipment based on network usage data",
+      "short_title": "Wireless-device localization",
+      "summary": "Locating wireless equipment from its network usage patterns.",
+      "inventors": [
+        "Dmitry Dimov",
+        "Mikhail Leonidovich Arbuzov",
+        "Sisong Bei"
+      ],
+      "grants": [
+        {
+          "id": "US12819793",
+          "grant_date": "2026-12-01",
+          "url": "https://patentsgazette.uspto.gov/week48/OG/html/1553-1/US12819793-20261201.html"
+        },
+        {
+          "id": "US12812410",
+          "grant_date": "2026-11-24",
+          "url": "https://patents.justia.com/patent/12812410"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20250220456A1",
+          "publication_date": "2025-07-03",
+          "url": "https://patents.google.com/patent/US20250220456A1/en"
+        },
+        {
+          "id": "US20250219744A1",
+          "publication_date": "2025-07-03",
+          "url": "https://patents.justia.com/patent/20250219744"
+        }
+      ]
+    },
+    {
+      "id": "network-interaction-embedding",
+      "title": "Creating an embedding associated with a data representing an interaction between a mobile device and a wireless telecommunication network",
+      "short_title": "Network-interaction embeddings",
+      "summary": "Representing device–network interactions as learned embeddings.",
+      "inventors": [
+        "Christine Chu",
+        "Kalleri Faizel Rehiman",
+        "Madhukar Pulluru",
+        "Mikhail L. Arbuzov",
+        "Qi Chu",
+        "Sisong Bei",
+        "Yongjoon Oh"
+      ],
+      "grants": [
+        {
+          "id": "US12745104B2",
+          "grant_date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12745104B2/en"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20240187878A1",
+          "publication_date": "2024-06-06",
+          "url": "https://patents.google.com/patent/US20240187878A1/en"
+        }
+      ]
+    },
+    {
+      "id": "subscriber-retention",
+      "title": "System and method for reducing subscriber churn through complimentary data allocations",
+      "short_title": "Subscriber retention",
+      "summary": "Using data allocations to support wireless-subscriber retention.",
+      "inventors": [
+        "Mikhail Arbuzov",
+        "Sisong Bei",
+        "Dmitry Dimov"
+      ],
+      "grants": [
+        {
+          "id": "US12701193B2",
+          "grant_date": "2026-08-04",
+          "url": "https://patents.google.com/patent/US12701193B2/en"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20250203016A1",
+          "publication_date": "2025-06-19",
+          "url": "https://patents.google.com/patent/US20250203016A1/en"
+        }
+      ]
+    },
+    {
+      "id": "geospatial-wireless-services",
+      "title": "Providing wireless services based on using subscriber geospatial activity",
+      "short_title": "Geospatial wireless services",
+      "summary": "Adapting wireless services using subscriber activity across locations.",
+      "inventors": [
+        "Mikhail Arbuzov",
+        "Sisong Bei",
+        "Dmitry Dimov"
+      ],
+      "grants": [
+        {
+          "id": "US12615506B2",
+          "grant_date": "2026-04-28",
+          "url": "https://patents.google.com/patent/US12615506B2/en"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20250193656A1",
+          "publication_date": "2025-06-12",
+          "url": "https://patents.google.com/patent/US20250193656A1/en"
+        },
+        {
+          "id": "US20260222794A1",
+          "publication_date": "2026-07-30",
+          "url": "https://patents.google.com/patent/US20260222794A1/en"
+        }
+      ]
+    },
+    {
+      "id": "bandwidth-prediction",
+      "title": "Predicting a bandwidth usage associated with a mobile device operating on a wireless telecommunication network",
+      "short_title": "Mobile bandwidth prediction",
+      "summary": "Predicting device bandwidth needs to inform wireless-plan allocation.",
+      "inventors": [
+        "Christine Chu",
+        "Kalleri Faizel Rehiman",
+        "Madhukar Pulluru",
+        "Mikhail L. Arbuzov",
+        "Qi Chu",
+        "Sisong Bei",
+        "Yongjoon Oh"
+      ],
+      "grants": [
+        {
+          "id": "US12413677B2",
+          "grant_date": "2025-09-09",
+          "url": "https://patents.google.com/patent/US12413677B2/en"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20240187531A1",
+          "publication_date": "2024-06-06",
+          "url": "https://patents.google.com/patent/US20240187531A1/en"
+        },
+        {
+          "id": "US20250379941A1",
+          "publication_date": "2025-12-11",
+          "url": "https://patents.google.com/patent/US20250379941A1/en"
+        }
+      ]
+    },
+    {
+      "id": "network-activity-identification",
+      "title": "Determining an activity associated with a mobile device based on a low-level information representing the activity",
+      "short_title": "Network activity identification",
+      "summary": "Identifying device activities from low-level network records.",
+      "inventors": [
+        "Christine Chu",
+        "Kalleri Faizel Rehiman",
+        "Madhukar Pulluru",
+        "Mikhail L. Arbuzov",
+        "Qi Chu",
+        "Sisong Bei",
+        "Yongjoon Oh"
+      ],
+      "grants": [
+        {
+          "id": "US12413990B2",
+          "grant_date": "2025-09-09",
+          "url": "https://patents.google.com/patent/US12413990B2/en"
+        }
+      ],
+      "applications": [
+        {
+          "id": "US20240187891A1",
+          "publication_date": "2024-06-06",
+          "url": "https://patents.google.com/patent/US20240187891A1/en"
+        }
+      ]
+    },
+    {
+      "id": "network-switch-systems",
+      "title": "Network switch systems and methods",
+      "short_title": "Network switching",
+      "summary": "Systems for managing switching across wireless networks.",
+      "inventors": [
+        "Sisong Bei",
+        "Dmitry Dimov",
+        "Mikhail Arbuzov",
+        "Sandeep Kilkarni"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20260059298A1",
+          "publication_date": "2026-02-26",
+          "url": "https://patents.google.com/patent/US20260059298A1/en"
+        },
+        {
+          "id": "US20260059297A1",
+          "publication_date": "2026-02-26",
+          "url": "https://patents.google.com/patent/US20260059297A1/en"
+        },
+        {
+          "id": "US20260059411A1",
+          "publication_date": "2026-02-26",
+          "url": "https://patents.justia.com/patent/20260059411"
+        },
+        {
+          "id": "US20260059485A1",
+          "publication_date": "2026-02-26",
+          "url": "https://patents.justia.com/patent/20260059485"
+        }
+      ]
+    },
+    {
+      "id": "call-center-data-mining",
+      "title": "Call center data mining applications",
+      "short_title": "Call-center data mining",
+      "summary": "Extracting useful patterns from call-center interactions.",
+      "inventors": [
+        "Anastasiia Zhiboedova",
+        "Mikhail Arbuzov",
+        "Dmitry Dimov",
+        "Sisong Bei",
+        "Junji Wiener"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20250328570A1",
+          "publication_date": "2025-10-23",
+          "url": "https://patents.google.com/patent/US20250328570A1/en"
+        }
+      ]
+    },
+    {
+      "id": "wireless-data-quota",
+      "title": "Machine learning-based assignment of data usage quota to wireless customers",
+      "short_title": "Data-usage quota allocation",
+      "summary": "Using machine learning to assign wireless data quotas.",
+      "inventors": [
+        "Kalleri Faizel Rehiman",
+        "Sisong Bei",
+        "Qi Chu",
+        "Christine Michelle Chu",
+        "Madhukar Pulluru",
+        "Mikhail Leonidovich Arbuzov"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20250191010A1",
+          "publication_date": "2025-06-12",
+          "url": "https://patents.google.com/patent/US20250191010A1/en"
+        }
+      ]
+    },
+    {
+      "id": "wireless-retail-locations",
+      "title": "Machine learning-based selection of wireless retail locations",
+      "short_title": "Wireless retail location selection",
+      "summary": "Using machine learning to inform wireless retail placement.",
+      "inventors": [
+        "Kalleri Faizel Rehiman",
+        "Sisong Bei",
+        "Qi Chu",
+        "Christine Michelle Chu",
+        "Madhukar Pulluru",
+        "Mikhail Leonidovich Arbuzov"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20250191011A1",
+          "publication_date": "2025-06-12",
+          "url": "https://patents.google.com/patent/US20250191011A1/en"
+        }
+      ]
+    },
+    {
+      "id": "subscriber-lifetime-value",
+      "title": "Customer lifetime value model for wireless subscribers",
+      "short_title": "Subscriber lifetime value",
+      "summary": "Modeling the lifetime value of wireless subscribers.",
+      "inventors": [
+        "Kalleri Faizel Rehiman",
+        "Sisong Bei",
+        "Qi Chu",
+        "Christine Michelle Chu",
+        "Madhukar Pulluru",
+        "Mikhail Leonidovich Arbuzov"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20250191004A1",
+          "publication_date": "2025-06-12",
+          "url": "https://patents.google.com/patent/US20250191004A1/en"
+        }
+      ]
+    },
+    {
+      "id": "wireless-infrastructure-location",
+      "title": "Machine learning-based selection of geo-locations for wireless network infrastructure",
+      "short_title": "Wireless infrastructure placement",
+      "summary": "Using machine learning to inform network-infrastructure placement.",
+      "inventors": [
+        "Kalleri Faizel Rehiman",
+        "Sisong Bei",
+        "Qi Chu",
+        "Christine Michelle Chu",
+        "Madhukar Pulluru",
+        "Mikhail Leonidovich Arbuzov"
+      ],
+      "grants": [],
+      "applications": [
+        {
+          "id": "US20250191005A1",
+          "publication_date": "2025-06-12",
+          "url": "https://patents.google.com/patent/US20250191005A1/en"
+        }
+      ]
+    }
+  ]
+}

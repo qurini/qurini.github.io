@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">OneFlow: many roles, one continuing conversation</title><desc id="desc">Conceptual overview. A workflow with several roles sharing the same base model is executed as a single multi-turn conversation. A shared context cache continues across turns.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2455a5"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#176951"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b38}.title{font-size:25px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:19px}.small{font-size:18px}.blue{fill:#2455a5}.green{fill:#176951}.muted{fill:#526775}.line{fill:none;stroke:#2455a5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.green-line{fill:none;stroke:#176951;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#green-arrow)}</style>
+<rect width="900" height="420" rx="18" fill="#edf2f8"/>
+
+<text class="title" x="30" y="38">Many roles. One continuing conversation.</text>
+<text class="small muted" x="30" y="65">Conceptual overview · roles shown schematically</text>
+<rect x="24" y="84" width="852" height="124" rx="14" fill="#fff"/>
+<text class="label" x="46" y="115">Separate role calls</text>
+<text class="small muted" x="46" y="142">Same base model</text>
+<text class="small muted" x="46" y="168">across the workflow</text>
+<g stroke="#bccbdd" stroke-width="1.5" fill="#f4f7fc">
+<rect x="287" y="104" width="152" height="82" rx="10"/>
+<rect x="486" y="104" width="152" height="82" rx="10"/>
+<rect x="685" y="104" width="152" height="82" rx="10"/>
+</g>
+<text class="label blue" x="363" y="139" text-anchor="middle">Role A</text>
+<text class="small" x="363" y="165" text-anchor="middle">Context + call</text>
+<text class="label blue" x="562" y="139" text-anchor="middle">Role B</text>
+<text class="small" x="562" y="165" text-anchor="middle">Context + call</text>
+<text class="label blue" x="761" y="139" text-anchor="middle">Role C</text>
+<text class="small" x="761" y="165" text-anchor="middle">Context + call</text>
+<path class="line" d="M448 145H474"/><path class="line" d="M647 145H673"/>
+<path class="line" d="M562 214V237"/>
+<rect x="24" y="246" width="852" height="146" rx="14" fill="#fff"/>
+<text class="label green" x="46" y="280">OneFlow</text>
+<text class="small muted" x="46" y="308">One model session</text>
+<text class="small muted" x="46" y="334">with role transitions</text>
+<rect x="281" y="263" width="563" height="108" rx="12" fill="#edf7f2" stroke="#b7d8c7"/>
+<text class="label green" x="363" y="298" text-anchor="middle">Turn A</text>
+<text class="label green" x="562" y="298" text-anchor="middle">Turn B</text>
+<text class="label green" x="761" y="298" text-anchor="middle">Turn C</text>
+<path class="green-line" d="M415 291H502"/><path class="green-line" d="M614 291H701"/>
+<rect x="301" y="319" width="523" height="36" rx="7" fill="#176951"/>
+<text x="562" y="344" text-anchor="middle" style="font-size:19px;fill:#fff">Shared KV cache continues across turns</text>
+</svg>
+

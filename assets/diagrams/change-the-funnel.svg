@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Change the Funnel: match review depth to the decision</title><desc id="desc">Conceptual overview of three review stages. Broad readiness screening is followed by summary ranking and then full expert review of finalists. Shapes do not represent measured stage counts.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2455a5"/></marker><marker id="green-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#176951"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b38}.title{font-size:25px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:19px}.small{font-size:18px}.blue{fill:#2455a5}.green{fill:#176951}.muted{fill:#526775}.line{fill:none;stroke:#2455a5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.green-line{fill:none;stroke:#176951;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#green-arrow)}</style>
+<rect width="900" height="420" rx="18" fill="#edf2f8"/>
+
+<text class="title" x="30" y="38">Match review depth to the decision.</text>
+<text class="small muted" x="30" y="65">Conceptual overview · stage widths do not represent counts</text>
+<rect x="24" y="83" width="852" height="295" rx="14" fill="#fff"/>
+<path d="M60 103H440L402 177H98Z" fill="#e1eaf8" stroke="#bfd0e9" stroke-width="1.5"/>
+<path d="M98 191H402L365 265H135Z" fill="#c7d9f2" stroke="#a8c0e2" stroke-width="1.5"/>
+<path d="M135 279H365L328 354H172Z" fill="#176951"/>
+<text class="label blue" x="250" y="147" text-anchor="middle">Readiness check</text>
+<text class="label blue" x="250" y="235" text-anchor="middle">Summary ranking</text>
+<text x="250" y="323" text-anchor="middle" style="font-size:21px;font-weight:700;fill:#fff">Full review</text>
+<path d="M460 141H492M420 229H492M382 316H492" stroke="#aebfd1" stroke-width="2"/>
+<text class="label" x="516" y="129">Screen broadly</text>
+<text class="body muted" x="516" y="156">Check whether a paper is ready.</text>
+<text class="label" x="516" y="217">Rank from concise evidence</text>
+<text class="body muted" x="516" y="244">Compare value before a full read.</text>
+<text class="label green" x="516" y="304">Spend expert depth on finalists</text>
+<text class="body muted" x="516" y="331">Verify claims and settle the ranking.</text>
+<text class="small muted" x="450" y="405" text-anchor="middle">Simulations compare selection quality, expert effort and access for new authors.</text>
+</svg>
+
