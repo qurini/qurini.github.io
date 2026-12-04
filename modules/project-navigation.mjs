@@ -3,7 +3,7 @@ export const PROJECT_CHAPTERS = Object.freeze({
   shopcart: [['Try task', 'demo'], ['Learning', 'shop-method'], ['Results', 'shopcart-results'], ['Resources', 'resources']],
   oneflow: [['Try workflow', 'demo'], ['Design', 'oneflow-design'], ['Results', 'oneflow-results'], ['Resources', 'resources']],
   'estimated-dynamic-equilibrium': [['Try auction', 'demo'], ['Update rule', 'market-update'], ['Results', 'market-results'], ['Resources', 'resources']],
-  'change-the-funnel': [['Follow paper', 'demo'], ['Workload', 'funnel-workload'], ['Compare', 'funnel-results'], ['Resources', 'resources']],
+  'change-the-funnel': [['Follow paper', 'demo'], ['Compare', 'funnel-results'], ['Workload', 'funnel-workload'], ['Resources', 'resources']],
   'iclr-acceptance': [['Try rerun', 'demo'], ['Ratings', 'review-ratings'], ['Model results', 'review-results'], ['Resources', 'resources']]
 });
 
