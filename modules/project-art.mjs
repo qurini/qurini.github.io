@@ -13,6 +13,35 @@ export function projectArt(slug,{decorative=false}={}){
       const x=58+i*170;inner+=rect(x,75,145,130,i===0?'#e9f5f0':'#f7f9fc',i===0?'#20826d':'#d5dfeb')+`<path d="M${x+47} 139v-24q0-25 25-25t25 25v24z" fill="${['#3c748b','#c78e67','#7d85ad'][i]}"/><path d="M${x+59} 92v-6q13-17 26 0v6" fill="none" stroke="#374c63" stroke-width="3"/>`+text(x+72,173,name,15,'#27384a','text-anchor="middle"');
     }
     inner+=label(63,234,'Example click')+line(160,228,220,228,'#20826d')+text(236,234,'Compare the action, not the story.',14);
+  } else if(slug==='estimated-dynamic-equilibrium'){
+    description='Conceptual illustration: the distribution of all estimates becomes a different sample when the highest bids are selected. The marks are schematic, not reported data.';
+    inner=rect(0,0,600,280,'#f0f6ed','none',0)+rect(22,27,244,184,'#fbfdf9','#c7d6bc',14)+rect(334,27,244,184,'#fbfdf9','#c7d6bc',14);
+    inner+=text(144,65,'All estimates',28,'#415c31','text-anchor="middle"')+text(456,65,'Winners',28,'#415c31','text-anchor="middle"');
+    inner+=`<path d="M43 183C71 182 73 95 137 95S201 182 245 183Z" fill="#dce8d2"/><path d="M354 183C408 182 422 101 481 101S541 175 557 183Z" fill="#88a56f" opacity=".35"/>`;
+    for(const [x,y] of [[60,174],[88,158],[112,132],[137,111],[164,138],[188,160],[224,176]]) inner+=dot(x,y,7,'#70865d');
+    for(const [x,y] of [[412,175],[441,148],[468,122],[491,119],[517,149],[542,175]]) inner+=dot(x,y,8,'#416f39');
+    inner+=line(43,185,245,185,'#a9bd98')+line(354,185,557,185,'#a9bd98')+`<path d="M280 130H319M307 118l12 12-12 12" fill="none" stroke="#567a44" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`+text(300,253,'Selection changes the sample',28,'#415c31','text-anchor="middle"');
+  } else if(slug==='change-the-funnel'){
+    description='Conceptual illustration of screening, summary review, and full review, with a separate audit of screened-out work. The audit branch diagnoses screening decisions; it does not imply automatic acceptance.';
+    inner=rect(0,0,600,280,'#faf5eb','none',0);
+    for(const [x,name] of [[20,'Screen'],[220,'Summary'],[420,'Full review']]) inner+=rect(x,23,160,156,'#fffdf8','#dac7a7',12)+text(x+80,62,name,26,'#725527','text-anchor="middle"');
+    for(const x of [190,390])inner+=`<path d="M${x} 111h20m-8-8 8 8-8 8" fill="none" stroke="#a3814b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for(const [x,y] of [[43,87],[79,87],[115,87],[61,123],[97,123]])inner+=rect(x,y,27,35,'#f1e5ce','#c9ac7b',4)+line(x+6,y+12,x+21,y+12,'#aa8851')+line(x+6,y+20,x+17,y+20,'#aa8851');
+    inner+=rect(244,88,112,58,'#f1e5ce','#c9ac7b',6)+line(257,104,342,104,'#a3814b')+line(257,117,342,117,'#a3814b')+line(257,130,311,130,'#a3814b');
+    inner+=rect(456,83,63,77,'#f5eddd','#c9ac7b',5)+line(467,99,507,99,'#b1966e')+line(467,111,507,111,'#b1966e')+line(467,123,493,123,'#b1966e')+dot(523,140,19,'#6e7950')+`<path d="m514 140 6 6 12-14" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    inner+=`<path d="M100 180v52h88" fill="none" stroke="#a3814b" stroke-width="3" stroke-dasharray="6 6"/><path d="m180 224 8 8-8 8" fill="none" stroke="#a3814b" stroke-width="3" stroke-linecap="round"/>`+rect(204,207,352,51,'#efe4cf','#d3bb91',9)+text(380,241,'Audit screened-out work',26,'#725527','text-anchor="middle"');
+  } else if(slug==='iclr-acceptance'){
+    description='Conceptual illustration of the same papers assessed by two committees, producing overlapping but different selections. The paper icons are illustrative, not empirical counts.';
+    inner=rect(0,0,600,280,'#f5f0fa','none',0)+text(300,41,'Same papers',29,'#674a80','text-anchor="middle"')+`<path d="M300 55v18H155v20m145-20h145v20" fill="none" stroke="#baa4ca" stroke-width="3"/><path d="m147 85 8 8 8-8m274 0 8 8 8-8" fill="none" stroke="#baa4ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for(const [x,title,selected] of [[22,'Committee A',[0,2]],[322,'Committee B',[1,2]]]){
+      inner+=rect(x,102,256,135,'#fdfbff','#d6c7e3',12)+text(x+128,137,title,28,'#674a80','text-anchor="middle"');
+      for(let i=0;i<4;i++){
+        const px=x+22+i*58,chosen=selected.includes(i);
+        inner+=rect(px,158,42,57,chosen?'#e2d3ef':'#f5f0fa',chosen?'#8a64aa':'#d5c8df',5)+line(px+9,170,px+33,170,chosen?'#9b7eb4':'#c8bbd4');
+        inner+=text(px+21,203,chosen?'✓':'—',28,chosen?'#674a80':'#94819f','text-anchor="middle"');
+      }
+    }
+    inner+=text(300,271,'Selections can change',28,'#674a80','text-anchor="middle"');
   } else if(slug==='architecture-of-errors'){
     description='Illustration of a bounded patch of recurring failure modes within a larger open domain.';
     inner=rect(0,0,600,280,'#f3effb','none',0);

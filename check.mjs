@@ -3,10 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
+import { projectHref, hasLocalProject } from './modules/project-destinations.mjs';
 
 // Validate the exported site, independently of the generator. No network calls.
 // These counts describe the reviewed catalogue; update them when adding work.
-const expected = { publications: 26, publishedOrAccepted: 3, localProjects: 28, initiatives: 2 };
+const expected = { publications: 26, publishedOrAccepted: 3, localPapers: 5, localProjects: 7, forwardedProjects: 21, initiatives: 2 };
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const errors = [];
@@ -36,7 +37,7 @@ function tags(text) {
     const attribute = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
     let a;
     while ((a = attribute.exec(body))) attrs[a[1].toLowerCase()] = decode(a[2] ?? a[3] ?? a[4] ?? '');
-    result.push({ name, attrs });
+    result.push({ name, attrs, offset: match.index });
     if (name === 'script' || name === 'style') {
       const end = new RegExp(`</${name}\\s*>`, 'gi');
       end.lastIndex = token.lastIndex;
@@ -129,7 +130,9 @@ function run() {
   check(Array.isArray(papers) && papers.length === expected.publications, `Catalogue: expected ${expected.publications} publications`);
   unique(papers.map(p => p.slug), 'Catalogue: duplicate publication slug');
   check(papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length === expected.publishedOrAccepted, `Catalogue: expected ${expected.publishedOrAccepted} published/accepted works`);
-  const localPapers = papers;
+  const localPapers = papers.filter(hasLocalProject), officialPapers = papers.filter(p=>!hasLocalProject(p));
+  check(localPapers.length === expected.localPapers, `Catalogue: expected ${expected.localPapers} papers without an existing project page`);
+  check(officialPapers.length === expected.forwardedProjects, `Catalogue: expected ${expected.forwardedProjects} official project destinations`);
   check(localPapers.length + initiatives.length === expected.localProjects, `Catalogue: expected ${expected.localProjects} local project pages`);
   check(initiatives.length === expected.initiatives, 'Initiatives: catalogue count mismatch');
   unique([...papers,...initiatives].map(p=>p.slug), 'Project routes: duplicate slug');
@@ -190,6 +193,8 @@ function run() {
 
   const files = walk(dist);
   const htmlFiles = files.filter(f => f.endsWith('.html'));
+  const officialRoutes=new Map(officialPapers.map(p=>[`/projects/${p.slug}/`,p]));
+  const forwardedFiles=new Map(officialPapers.map(p=>[path.join(dist,'projects',p.slug,'index.html'),p]));
   const documents = new Map();
   for (const file of htmlFiles) {
     const text = fs.readFileSync(file, 'utf8');
@@ -217,9 +222,10 @@ function run() {
     check(meta('og:description')===meta('description')&&meta('twitter:description')===meta('description'),`${label(file)}: social descriptions disagree with page description`);
     check(meta('twitter:card')==='summary_large_image',`${label(file)}: incorrect Twitter card format`);
     check(meta('og:image')===meta('twitter:image'),`${label(file)}: Open Graph and Twitter point to different previews`);
-    if(url&&site)check(url.origin===site.origin,`${label(file)}: canonical origin differs from profile site URL`);
+    const forwardedPaper=forwardedFiles.get(path.resolve(file));
+    if(url&&site&&!forwardedPaper)check(url.origin===site.origin,`${label(file)}: canonical origin differs from profile site URL`);
     for (const img of parsed.filter(t => t.name === 'img')) check('alt' in img.attrs, `${label(file)}: image missing alt attribute`);
-    documents.set(path.resolve(file), { file, text, tags: parsed, ids: new Set(ids), canonical: url, meta, title:decode(title),structured:[] });
+    documents.set(path.resolve(file), { file, text, tags: parsed, ids: new Set(ids), canonical: url, meta, title:decode(title),structured:[],forwardedPaper });
   }
   const home = documents.get(path.join(dist, 'index.html'));
   check(Boolean(home), 'Output: missing homepage');
@@ -236,6 +242,16 @@ function run() {
     check(doc.meta('og:image:alt')?.includes(title)&&doc.meta('twitter:image:alt')?.includes(title),`${context}: social image alternatives omit the page identity`);
   }
   checkSocialRoute(home,'home',false,profile.name);
+  const featured=home.tags.filter(t=>t.name==='article'&&t.attrs['data-featured-paper']);
+  const accepted=papers.filter(p=>['Published','Accepted'].includes(p.status));
+  check(isDeepStrictEqual(featured.map(t=>t.attrs['data-featured-paper']).sort(),accepted.map(p=>p.slug).sort()),'Homepage: all three published/accepted papers must remain featured');
+  const pendingRows=home.tags.filter(t=>t.name==='article'&&papers.some(p=>!['Published','Accepted'].includes(p.status)&&t.attrs.id==='paper-'+p.slug));
+  if(pendingRows.length&&featured.length)check(Math.max(...featured.map(t=>t.offset))<Math.min(...pendingRows.map(t=>t.offset)),'Homepage: published/accepted features must precede the pending-review catalogue');
+  const homeAnchors=[...home.text.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({href:tags(m[0])[0]?.attrs.href,text:decode(m[1].replace(/<[^>]*>/g,'')).trim()}));
+  for(const p of papers){
+    check(homeAnchors.some(a=>a.text===p.title&&a.href===projectHref(p)),`${p.slug}: homepage title does not link directly to its preferred project destination`);
+    if(p.relatedVersion){const related=papers.find(x=>x.slug===p.relatedVersion.slug);if(related)check(homeAnchors.some(a=>a.text===p.relatedVersion.label&&a.href===projectHref(related)),`${p.slug}: related-version link does not use the preferred destination`);}
+  }
 
   function resolveLink(value, from, source) {
     if (value.startsWith('mailto:')) { check(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+/.test(value), `${source}: invalid email link`); return; }
@@ -244,6 +260,8 @@ function run() {
     try { url = new URL(value, origin + '/' + label(from)); } catch { check(false, `${source}: invalid URL ${value}`); return; }
     if (!['http:', 'https:'].includes(url.protocol)) { check(false, `${source}: unsupported or private URL protocol`); return; }
     if (url.origin !== origin) { publicURL(url.href, source); return; }
+    const official=officialRoutes.get(url.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/'));
+    if(official)check(false,`${source}: link directly to the official project for ${official.slug}, not its legacy forwarding route`);
     let pathname;
     try { pathname = decodeURIComponent(url.pathname); } catch { check(false, `${source}: malformed path encoding`); return; }
     const target = path.resolve(dist, '.' + pathname);
@@ -273,7 +291,28 @@ function run() {
     }
   }
   const outputProjects = htmlFiles.filter(f => label(f).startsWith('projects/'));
-  check(outputProjects.length === expected.localProjects, `Output: expected ${expected.localProjects} project pages, found ${outputProjects.length}`);
+  const realProjects=outputProjects.filter(f=>!documents.get(f)?.forwardedPaper),forwardingProjects=outputProjects.filter(f=>documents.get(f)?.forwardedPaper);
+  check(outputProjects.length === expected.localProjects+expected.forwardedProjects, `Output: expected ${expected.localProjects+expected.forwardedProjects} project routes, found ${outputProjects.length}`);
+  check(realProjects.length===expected.localProjects,`Output: expected ${expected.localProjects} full local project/initiative pages`);
+  check(forwardingProjects.length===expected.forwardedProjects,`Output: expected ${expected.forwardedProjects} official-project forwarding pages`);
+  for(const p of officialPapers){
+    const doc=documents.get(path.join(dist,'projects',p.slug,'index.html'));
+    check(Boolean(doc),`Output: missing legacy forwarding route for ${p.slug}`);if(!doc)continue;
+    checkSocialRoute(doc,p.slug,true,p.title);
+    const canonical=doc.tags.filter(t=>t.name==='link'&&t.attrs.rel==='canonical');
+    check(canonical.length===1&&canonical[0].attrs.href===p.project,`${p.slug}: forwarding canonical must be the exact official destination`);
+    check(doc.meta('og:url')===p.project,`${p.slug}: forwarding Open Graph URL must be the exact official destination`);
+    const robots=doc.tags.filter(t=>t.name==='meta'&&t.attrs.name==='robots');
+    check(robots.length===1&&robots[0].attrs.content.split(/[\s,]+/).includes('noindex'),`${p.slug}: forwarding route must be noindex`);
+    const refresh=doc.tags.filter(t=>t.name==='meta'&&t.attrs['http-equiv']?.toLowerCase()==='refresh');
+    check(refresh.length===1&&refresh[0].attrs.content==='0; url='+p.project,`${p.slug}: refresh must point immediately to the exact official destination`);
+    check(doc.tags.some(t=>t.name==='a'&&t.attrs.href===p.project),`${p.slug}: forwarding page needs a visible official-project fallback link`);
+    const heading=/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(doc.text)?.[1];
+    check(decode(heading||'')===p.title,`${p.slug}: forwarding page must identify the exact paper`);
+    check(!doc.tags.some(t=>t.name==='script'||['data-language-demo','data-spatial-demo','data-systems-demo'].some(k=>k in t.attrs)),`${p.slug}: forwarding route must not contain a duplicate demo or scripts`);
+    check(!doc.structured.length&&!doc.tags.some(t=>t.name==='meta'&&t.attrs.name?.startsWith('citation_')),`${p.slug}: forwarding route must not duplicate scholarly metadata`);
+    check(Buffer.byteLength(doc.text)<16*1024,`${p.slug}: forwarding page is no longer lightweight`);
+  }
   for (const p of localPapers) {
     const doc = documents.get(path.join(dist, 'projects', p.slug, 'index.html'));
     check(Boolean(doc), `Output: missing project ${p.slug}`);
@@ -299,7 +338,7 @@ function run() {
       if(p.pdf)check(a.encoding?.['@type']==='MediaObject'&&a.encoding.contentUrl===p.pdf&&a.encoding.encodingFormat==='application/pdf',`${p.slug}: structured PDF resource differs from catalogue`);
       if(a.datePublished)check(String(a.datePublished).startsWith(String(p.year)),`${p.slug}: structured publication year differs from catalogue`);
     }
-    for(const slug of enrichments[p.slug]?.related||[])check(doc.tags.some(t=>t.name==='a'&&t.attrs.href===`/projects/${slug}/`),`${p.slug}: curated related paper ${slug} is not linked in output`);
+    for(const slug of enrichments[p.slug]?.related||[]){const related=papers.find(x=>x.slug===slug);if(related)check(doc.tags.some(t=>t.name==='a'&&t.attrs.href===projectHref(related)),`${p.slug}: curated related paper ${slug} does not use its preferred destination`);}
   }
   for (const item of initiatives) {
     const doc = documents.get(path.join(dist, 'projects', item.slug, 'index.html'));
@@ -321,7 +360,8 @@ function run() {
   unique(locations, 'Sitemap: duplicate URL');
   for (const url of locations) resolveLink(url, home.file, 'Sitemap');
   check(locations.length === localPapers.length + initiatives.length + 1, 'Sitemap: page count disagrees with home plus local projects');
-  for (const doc of [home, ...outputProjects.map(f => documents.get(f))]) check(locations.includes(doc.canonical?.href), `Sitemap: missing ${label(doc.file)}`);
+  for (const doc of [home, ...realProjects.map(f => documents.get(f))]) check(locations.includes(doc.canonical?.href), `Sitemap: missing ${label(doc.file)}`);
+  for(const p of officialPapers){check(!locations.includes(origin+`/projects/${p.slug}/`),`Sitemap: legacy forwarding route ${p.slug} must be excluded`);check(!locations.includes(p.project),`Sitemap: external official project ${p.slug} must be excluded`);}
   check(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(origin + '/sitemap.xml'), 'robots.txt: sitemap URL disagrees with canonical origin');
 
   const exportedPapers = readJSON('dist/data/publications.json');
@@ -340,7 +380,7 @@ function run() {
     const isVendoredLibrary=label(file).startsWith('assets/spatial-deep/vendor/');
     check(!/\[ANON-CONCURRENT\]|OWNER-INSERT/.test(text) && (isVendoredLibrary || !/\bTODO\b|\bTBD\b/.test(text)), `${label(file)}: unresolved draft marker in public output`);
   }
-  return { htmlPages: htmlFiles.length, localProjects: outputProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, socialCards:social.cards.size,socialBytes:social.total,patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
+  return { htmlPages: htmlFiles.length, localProjects: realProjects.length, localPaperProjects:localPapers.length, forwardedProjects:forwardingProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, socialCards:social.cards.size,socialBytes:social.total,patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
 }
 
 try {

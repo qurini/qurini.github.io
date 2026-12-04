@@ -2,7 +2,7 @@
 
 [Public website](https://qurini.github.io/) · [Source repository](https://github.com/qurini/qurini.github.io)
 
-A static research homepage with 26 public paper records, 26 interactive paper explanations, and two initiative pages. Published and accepted work appears first; public preprints retain their individual status. Each paper page connects an explorable idea to its method, evidence, public sources and citation.
+A static research homepage with 26 public paper records, five custom paper explanations, and two initiative pages. Published and accepted work appears first; public preprints retain their individual status. Papers with an existing project site link directly to that site. Custom explanations are reserved for papers without a separate project site in the verified catalogue.
 
 ## Run locally
 
@@ -29,6 +29,7 @@ Use the preview server instead of opening `dist/index.html` as a file: links and
 | Telegrapher and SkillFed descriptions and contribution sources | `content/initiatives.json` |
 | Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
 | Shared page layout, metadata and output routes | `build.mjs` |
+| Official-site versus custom-page destinations | `modules/project-destinations.mjs` |
 | Homepage's three animated examples | `modules/home-lab.mjs`, `assets/home-lab.js` |
 | Initiative walkthroughs | `modules/initiatives.mjs`, `assets/initiatives.js` |
 | Paper demo markup | `modules/render-*.mjs`; deeper spatial markup in `assets/spatial-deep/renderers.mjs` |
@@ -39,31 +40,30 @@ Use the preview server instead of opening `dist/index.html` as a file: links and
 
 For a wording or publication-status update, change the relevant JSON first. Keep the public source URL beside each factual finding. If a paper title or status changes, regenerate its share image as well.
 
-To add a paper, give it a unique slug in `content/publications.json`, add its narrative and interactive explanation in the appropriate family, and choose its related-reading slugs. Update the expected catalogue totals in `check.mjs`. The share-image generator also has a catalogue-count assertion, per-paper accent colors and original artwork branches to extend. Build, check and inspect the new page before publishing.
+To add a paper, give it a unique slug in `content/publications.json`. Put its existing official project URL in `project`; that becomes the primary destination. Only papers without such a site need a custom narrative and interactive explanation. Choose related-reading slugs and update the expected catalogue totals in `check.mjs`. The share-image generator also has a catalogue-count assertion, per-paper accent colors and original artwork branches to extend. Build, check and inspect the affected links or new page before publishing.
+
+The 21 previously generated paper routes with official destinations now forward to those sites. Their forwarding pages are excluded from the sitemap and marked `noindex`. Earlier explainer code remains in the source history and working tree; it is not a second published project page to maintain.
 
 ## What the demos do
 
-- **Spatial work:** OmniCAD loads a released assembly with component selection and an exploded view. OmniMech pairs a real engineering drawing with its reference solid and a separate dimension exercise. ViewNeXt connects released camera poses, reconstructed points and generated images, with additional source/video comparisons. OmniRouting teaches connectivity, layer separation and clearance. RAC shows a reversible field alongside reported comparisons.
-- **Agent behavior:** CCPO explores contextual peer weights and an actual released evaluation trace. OneFlow follows a concrete customer-support task through Plan, Draft, Critique and Revise, comparing input processing at the current step and across the workflow.
-- **Language and reliability:** Guided examples expose preserved facts, relation paths, checker decisions, conditional error models and conversation-analysis stages. Frontier and Localhost checks actual example output strings against declared contracts. The process-reward page follows the same four trajectories from raw rewards to standardized advantages, including the zero-spread boundary.
-- **Systems:** ShopCART combines an authored shopping session with all 23 rows of its published Table 1. The market and peer-review pages separate illustrative simulations from the papers' reported results.
+- **ShopCART:** an authored shopping session makes action, target and attribute predictions concrete, alongside all 23 rows of the published comparison table.
+- **OneFlow:** a customer-support task moves through Plan, Draft, Critique and Revise, comparing input processing at the current step and across the workflow.
+- **Dynamic Equilibrium:** repeatable auction samples show how selecting a winning bid changes the recorded distribution; the full-model results are presented separately.
+- **Change the Funnel:** a paper moves through screening, summary comparison and full review, with controls for reading effort and an audit path.
+- **ICLR Acceptance:** fixed paper signals meet fresh simulated committees; a separate panel presents the paper's observed and fitted cycle results.
 - **Initiatives:** Telegrapher follows information through two compact rewrites, then lets visitors compare a question that needs an omitted detail with one that still has an answer. SkillFed traces three parts of a documented public request to the corresponding skills and their source instructions.
 
 The examples run in the browser; there is no model inference, private endpoint, analytics service or database. Every authored example is distinguished from released media or reported measurements.
 
-Three.js and its required addons are vendored locally under the MIT license. They load only when a visitor requests a 3D workbench. Research geometry, images, videos and trace data stay on their official hosts, apart from the credited local OmniCAD overview image. See [ASSET_CREDITS.md](ASSET_CREDITS.md).
+Original conceptual illustrations accompany the custom pages. Existing-project cards link to the official work. Credits for retained research imagery and earlier viewer assets are in [ASSET_CREDITS.md](ASSET_CREDITS.md).
 
 Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 
-Playback is opt-in, with pause, step or reset controls where applicable. Reduced-motion settings remove continuous transitions; the paper walkthroughs provide discrete states. Spatial tours pause when their active visual leaves view, and manual viewer interaction takes control. Explicit spatial resource loads have a 30-second deadline, including response bodies, and return to a retry state on failure. Native images and videos use browser-managed loading.
-
-The CCPO task trace, annotated OmniCAD assembly, and ViewNeXt reconstruction are checked against the public identities in `assets/spatial-deep/reviewed-assets.js` before their annotated views load. These checks prevent a changed upstream file from silently inheriting the old task, component or camera labels. A mismatch leaves the official source link available.
+Playback is opt-in, with pause, step or reset controls. Reduced-motion settings remove continuous transitions. Timed changes pause when their active comparison leaves view; manual input takes control.
 
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
-Language walkthroughs have a **Copy step link** button. It shares a named guided state as `?step=3#demo` on the public project URL. These links open the explanation at that step without starting playback. Custom control combinations stay local; select a guided step to share one. Keep guided-step order stable when possible so existing links preserve their meaning.
-
-The longer Frontier, symbolic-compression and additive-reward walkthroughs reveal the relevant comparison after a visitor chooses a step. On phones they keep Back/Next and playback controls beside it; reward steps also retain the selected trajectory and settings. Timed changes never scroll and pause when their comparison leaves view. The review-funnel example places its current explanation before the phone diagram, and the market example keeps both sample means with the playback control.
+On phones, OneFlow keeps the current instruction, both input-token comparisons, and playback controls in one compact view. The review-funnel example places its current explanation before the diagram, and the market example keeps both sample means with the playback control.
 
 ## Update share images — optional
 
@@ -90,11 +90,9 @@ For a changed page, also inspect it in a browser:
 2. Use the controls with a mouse and keyboard; check reset and focus after loading.
 3. Start and pause playback, scroll away, and try a reduced-motion setting.
 4. Open the reported source and confirm the metric, version and comparison still match.
-5. For remote media, test both a successful load and the visible retry/source-link fallback.
+5. After changing a destination, confirm that the homepage and any old project address reach the intended official site.
 
-Development checks have included desktop and phone-width visual passes, real OmniCAD/OmniMech/ViewNeXt loading, arithmetic boundary checks, and injected stalled-download and partial-viewer failures. These are separate from the repeatable static checker; repeat the relevant browser checks after a change.
-
-Run `node scripts/check-reviewed-assets.mjs` for the offline content-guard checks. Add `--live` to verify the current official bytes, mesh order and tamper cases; those requests are bounded and keep media in memory rather than saving it. If a reviewed identity changes, inspect the new public source and its task/component/camera mapping before updating its fingerprint and review date. Do not refresh hashes automatically or add downloaded research media to the repository.
+Development checks include desktop and phone visual passes, keyboard control, playback lifecycle and arithmetic boundary checks. These are separate from the repeatable static checker; repeat the relevant checks after a change.
 
 ## Publish
 

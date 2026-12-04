@@ -321,11 +321,13 @@
     "project": null,
     "paper": "https://arxiv.org/abs/2605.15472",
     "pdf": "https://arxiv.org/pdf/2605.15472",
-    "code": null,
+    "code": "https://github.com/sibmike/dynamic-disequilibrium",
     "dataset": null,
     "bibtex": "@misc{estimateddynamicequilibrium2026,\n  title={Estimated Dynamic Equilibrium Model: Supply and Demand as a Sample Path of a Stochastic Process},\n  author={Mikhail L. Arbuzov and Sisong Bei and Alexey Shvets},\n  year={2026},\n  eprint={2605.15472},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2605.15472}\n}",
     "sources": [
-      "https://arxiv.org/abs/2605.15472"
+      "https://arxiv.org/abs/2605.15472",
+      "https://arxiv.org/html/2605.15472v1#S4",
+      "https://github.com/sibmike/dynamic-disequilibrium"
     ],
     "image": "/assets/diagrams/estimated-dynamic-equilibrium.svg",
     "imageAlt": "A loop from estimated values to bids, trade selection, observed transaction price and revised estimates."

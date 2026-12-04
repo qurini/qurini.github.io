@@ -18,25 +18,25 @@ export function routeCheck(route,clearance,layer='same'){
  const r={straight:{gap:-12,connected:true},near:{gap:5,connected:true},wide:{gap:23,connected:true},open:{gap:48,connected:false}}[route];
  return{connected:r.connected,noShort:layer==='other'||r.gap>=0,clear:layer==='other'||r.gap>=clearance,gap:r.gap};
 }
-function playback(box,{get,set,max,interval=1100,ready=()=>true,visibilityTarget=box}){
+function playback(box,{get,set,max,interval=1100,ready=()=>true,visibilityTarget=box,fullScene=false}){
  if(!box)return{pause(){},update(){}};
  const play=q(box,'[data-play]'),step=q(box,'[data-step]'),reset=q(box,'[data-reset]'),status=q(box,'[data-play-status]'),label=play.textContent,reduced=window.matchMedia('(prefers-reduced-motion: reduce)');let timer=null;
  const observed=visibilityTarget||box,bottomClearance=24;
  // Paper pages have two sticky bars; 140px clears both at desktop and phone widths.
  const topClearance=()=>document.querySelector('.project-nav')?140:Math.max(0,document.querySelector('.header')?.getBoundingClientRect().bottom||0);
- const isVisible=()=>{const r=observed.getBoundingClientRect(),visibleHeight=Math.min(r.bottom,window.innerHeight-bottomClearance)-Math.max(r.top,topClearance());return observed.getClientRects().length>0&&r.width>0&&r.height>0&&visibleHeight>=Math.min(40,r.height)&&r.right>0&&r.left<window.innerWidth;};
+ const isVisible=()=>{const r=observed.getBoundingClientRect(),available=window.innerHeight-bottomClearance-topClearance(),visibleHeight=Math.min(r.bottom,window.innerHeight-bottomClearance)-Math.max(r.top,topClearance()),required=fullScene?Math.min(r.height,Math.max(40,available-12)):Math.min(40,r.height);return observed.getClientRects().length>0&&r.width>0&&r.height>0&&visibleHeight>=required&&r.right>0&&r.left<window.innerWidth;};
  const reveal=()=>{if(isVisible())return true;const r=observed.getBoundingClientRect();window.scrollBy({top:r.top-topClearance()-12,behavior:'instant'});return isVisible();};
  const limit=()=>typeof max==='function'?max():max;
  const update=()=>{step.disabled=!ready()||get()>=limit();play.disabled=!ready();reset.disabled=!ready();if(!timer)play.textContent=reduced.matches?'Advance one step':label;const pace=q(box,'[data-play-pace]');if(pace)setContentIfChanged(pace,reduced.matches?'Manual steps · reduced motion':(interval/1000)+' seconds per step');};
  const pause=(message)=>{clearInterval(timer);timer=null;play.textContent=reduced.matches?'Advance one step':label;play.setAttribute('aria-pressed','false');if(message)status.textContent=message;update();};
  const forward=()=>{if(!ready())return;set(Math.min(limit(),get()+1));status.textContent='Step '+(get()+1)+' of '+(limit()+1);if(get()>=limit())pause('Complete · replay or reset');update();};
  play.addEventListener('click',()=>{if(timer){pause('Paused');return;}if(!ready())return;if(!reveal()){status.textContent='Open the visualization to start the tour';return;}if(reduced.matches){if(get()>=limit()){set(0);status.textContent='Step 1 of '+(limit()+1);update();}else forward();return;}if(get()>=limit())set(0);play.textContent='Pause';play.setAttribute('aria-pressed','true');status.textContent='Playing';timer=setInterval(()=>{if(document.hidden||!isVisible()){pause('Paused outside the visible page');return;}forward();},interval);update();});
- step.addEventListener('click',()=>{pause();forward();});reset.addEventListener('click',()=>{pause('Reset');set(0);update();});
+ step.addEventListener('click',()=>{pause();forward();if(fullScene)reveal();});reset.addEventListener('click',()=>{pause('Reset');set(0);update();if(fullScene)reveal();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)pause('Paused while the page is hidden');});
  window.addEventListener('pagehide',()=>pause());reduced.addEventListener('change',()=>pause('Motion preference changed'));
  if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(()=>{if(!isVisible()&&timer)pause('Paused outside the visible page');},{threshold:0,rootMargin:`-${topClearance()}px 0px -${bottomClearance}px 0px`}).observe(observed);
  let details=box.closest('details');while(details){const enclosing=details;enclosing.addEventListener('toggle',()=>{if(!enclosing.open)pause('Paused while the trace is closed');});details=enclosing.parentElement?.closest('details');}
- update();return{pause,update};
+ update();return{pause,update,reveal};
 }
 function manualViewWins(root,controller){
  root.addEventListener('click',event=>{if(event.target.closest('[data-camera]'))controller.pause('Manual camera selected');});
@@ -147,14 +147,15 @@ if(type==='oneflow'){
   q(root,'[data-prefix-value]').textContent=p+' tokens';q(root,'[data-add-value]').textContent=a+' tokens';
   for(const [hook,value] of [['step-separate',state.separateNow],['step-shared',state.sharedNow],['total-separate',state.separate],['total-shared',state.shared]])q(root,'[data-'+hook+']').textContent=value.toLocaleString();
   root.querySelectorAll('[data-oneflow-role]').forEach(button=>{const i=Number(button.dataset.oneflowRole);button.setAttribute('aria-pressed',String(i===step));button.classList.toggle('sd-current',i===step);button.classList.toggle('sd-done',i<step);});
-  q(root,'[data-role-input-kind]').textContent=role.kind;q(root,'[data-role-input-title]').textContent=role.name+': what enters the model?';q(root,'[data-role-input]').textContent=role.input;
+  q(root,'[data-role-input-kind]').textContent=role.kind;q(root,'[data-role-input-title]').textContent=role.name+' input';q(root,'[data-role-input]').textContent=role.input;
   q(root,'[data-separate]').innerHTML=rows.separate;q(root,'[data-shared]').innerHTML=rows.shared;
   q(root,'[data-context-reuse]').textContent=step===1?'Task context processed 1 time in each path.':'The same task context has been processed '+step+' times by separate calls, and once by the continuing conversation.';
-  q(root,'[data-count-role]').textContent='At '+role.name+' · step '+step+' of 4';
+  q(root,'[data-count-role]').textContent='Step '+step+' of 4';
   q(root,'[data-role-caption]').textContent=step===1?'Plan: both paths process the '+p+'-token initial prefix.':role.name+': '+state.separateNow+' input tokens processed now by the separate call; '+state.sharedNow+' by the continuing conversation.';
  };
- const controller=playback(q(root,'[data-playback]'),{get:()=>step-1,set:n=>{step=n+1;update();},max:3,interval:6500,visibilityTarget:q(root,'.sd-oneflow-current')});
- root.querySelectorAll('[data-oneflow-role]').forEach(button=>button.addEventListener('click',()=>{controller.pause('Role selected');step=Number(button.dataset.oneflowRole);update();controller.update();}));
+ const controller=playback(q(root,'[data-playback]'),{get:()=>step-1,set:n=>{step=n+1;update();},max:3,interval:6500,visibilityTarget:q(root,'.sd-oneflow-scene'),fullScene:true});
+ root.querySelectorAll('[data-oneflow-role]').forEach(button=>button.addEventListener('click',()=>{controller.pause('Role selected');step=Number(button.dataset.oneflowRole);update();controller.update();controller.reveal();}));
+ q(root,'.sd-oneflow-scene-heading a').addEventListener('click',()=>controller.pause('Task context selected'));
  ['[data-prefix]','[data-add]'].forEach(selector=>q(root,selector).addEventListener('input',()=>{controller.pause('Token sizes adjusted');update();}));
  const contextToggle=q(root,'[data-highlight-context]');
  contextToggle.addEventListener('input',()=>{const highlighted=contextToggle.checked;q(root,'.sd-oneflow-example').dataset.contextHighlight=String(highlighted);controller.pause('Context highlighting '+(highlighted?'enabled':'disabled'));});update();
