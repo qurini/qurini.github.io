@@ -18,6 +18,8 @@ Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/) and keep the preview proce
 
 Use the preview server instead of opening `dist/index.html` as a file: links and browser modules use site-root paths. `dist/` is generated output; edit the sources below.
 
+The build gives local scripts, styles and module imports a shared content-derived version. This lets returning visitors load the matching code for an updated page. Keep the generated references together when publishing; do not edit version tokens by hand. The build still needs no package installation.
+
 ## Find the right source
 
 | Change | File or folder |
@@ -30,6 +32,7 @@ Use the preview server instead of opening `dist/index.html` as a file: links and
 | Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
 | Optional cell-site patent schematic | `modules/patent-story.mjs` |
 | Shared page layout, metadata and output routes | `build.mjs` |
+| Matching script/style versions across releases | `modules/asset-versioning.mjs` |
 | Official-site versus custom-page destinations | `modules/project-destinations.mjs` |
 | Paper-specific chapter links and direct section arrivals | `modules/project-navigation.mjs`, `assets/project-navigation.css`, `assets/project-navigation.js` |
 | Homepage's publication and patent layout | `assets/home-research.css` |
@@ -64,6 +67,8 @@ The homepage's optional cell-site localization schematic explains the disclosed 
 Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 
 Playback is opt-in, with pause, step or reset controls. Reduced-motion settings remove continuous transitions. Timed changes pause when their active comparison leaves view; manual input takes control.
+
+The five custom paper examples keep their interactive controls disabled until initialization completes. The starting explanations and source links remain readable while loading. If a controller fails to load, a reload link starts a fresh attempt; restored settings are reconciled with the displayed output before controls become available.
 
 Each custom paper has four chapter links to its demonstration, deeper explanation, results and resources. The links target persistent sections so they remain useful as controls update a diagram or table. The homepage's paper catalogue and native patent disclosures remain readable without JavaScript; search, filtering and citation buttons require it.
 

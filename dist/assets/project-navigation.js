@@ -2,10 +2,10 @@
 // arrival after the existing demo startup and first layout have completed.
 async function finishDemoStartup(doc) {
   if (doc.querySelector('[data-systems-demo]')) {
-    const demo = await import('./demos-systems.js');
+    const demo = await import('./demos-systems.js?v=eb71e70fe642069d41de');
     await demo.initializeSystemsDemos(doc);
   } else if (doc.querySelector('[data-spatial-demo="oneflow"]')) {
-    const demo = await import('./oneflow-startup.js');
+    const demo = await import('./oneflow-startup.js?v=eb71e70fe642069d41de');
     await demo.initializeOneflowDemo(doc);
   }
 }

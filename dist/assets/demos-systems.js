@@ -1,4 +1,4 @@
-import {initializeDemoOnce} from './demo-readiness.js';
+import {initializeDemoOnce} from './demo-readiness.js?v=eb71e70fe642069d41de';
 
 // Shared deterministic calculations keep the rendered starting state and controls aligned.
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,7 +138,7 @@ export function calculateReview(input=REVIEW_DEFAULTS) {
 export async function initializeSystemsDemos(scope=document) {
   const roots=[...scope.querySelectorAll('[data-systems-demo]')];
   return Promise.all(roots.map(root=>initializeDemoOnce(root,{readyKey:'systemsReady',initialize:async()=>{
-    const {initializeDeepSystems}=await import('./systems-deep/controller.js');
+    const {initializeDeepSystems}=await import('./systems-deep/controller.js?v=eb71e70fe642069d41de');
     initializeDeepSystems({querySelectorAll:()=>[root]});
   }})));
 }

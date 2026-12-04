@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import { projectHref, hasLocalProject } from './modules/project-destinations.mjs';
+import { createAssetVersioning, moduleSpecifiers } from './modules/asset-versioning.mjs';
 
 // Validate the exported site, independently of the generator. No network calls.
 // These counts describe the reviewed catalogue; update them when adding work.
@@ -123,6 +124,7 @@ function checkSocialAssets(profile,papers,initiatives){
 }
 
 function run() {
+  const assetVersion=createAssetVersioning(root).version;
   const profile = readJSON('content/profile.json');
   const papers = readJSON('content/publications.json');
   const initiatives = readJSON('content/initiatives.json');
@@ -277,6 +279,11 @@ function run() {
   }
   for (const doc of documents.values()) {
     for (const tag of doc.tags) {
+      const entry=tag.name==='script'?tag.attrs.src:tag.name==='link'&&tag.attrs.rel==='stylesheet'?tag.attrs.href:null;
+      if(entry&&/^(?:\.{1,2}\/|\/(?!\/))/.test(entry)) {
+        const url=new URL(entry,origin);
+        check(url.searchParams.getAll('v').length===1&&url.searchParams.get('v')===assetVersion,`${label(doc.file)}: stale or missing asset version on ${entry}`);
+      }
       for (const attr of ['href', 'src', 'poster', 'action', 'xlink:href']) if (tag.attrs[attr] !== undefined) resolveLink(tag.attrs[attr], doc.file, `${label(doc.file)} ${tag.name}[${attr}]`);
       if (tag.attrs.srcset) for (const candidate of tag.attrs.srcset.split(',')) resolveLink(candidate.trim().split(/\s+/)[0], doc.file, `${label(doc.file)} srcset`);
       for (const attr of ['aria-controls', 'aria-labelledby', 'aria-describedby', 'for', 'data-cite']) if (tag.attrs[attr]) for (const id of tag.attrs[attr].split(/\s+/)) check(doc.ids.has(id), `${label(doc.file)}: ${attr} target ${id} missing`);
@@ -354,6 +361,14 @@ function run() {
   check(home.structured.filter(s=>s['@type']==='Person').length===1&&!home.structured.some(s=>s['@type']==='ScholarlyArticle'),'Homepage: expected one Person and no ScholarlyArticle');
   for (const file of files.filter(f => f.endsWith('.css'))) {
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) resolveLink(match[1], file, `${label(file)} url()`);
+  }
+  for(const file of files.filter(f=>/\.m?js$/.test(f))) {
+    for(const item of moduleSpecifiers(fs.readFileSync(file,'utf8'))) {
+      if(!/^(?:\.{1,2}\/|\/(?!\/))/.test(item.value))continue;
+      const url=new URL(item.value,new URL('/'+label(file),origin));
+      check(url.searchParams.getAll('v').length===1&&url.searchParams.get('v')===assetVersion,`${label(file)}: stale or missing module version on ${item.value}`);
+      resolveLink(item.value,file,`${label(file)} module import`);
+    }
   }
   const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => decode(m[1]));
