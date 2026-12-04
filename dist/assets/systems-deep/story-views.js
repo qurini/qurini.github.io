@@ -34,7 +34,7 @@ export function marketUpdateBridge(empty = false) {
   const r = marketEpochUpdate(empty ? MARKET_EPOCH_EXAMPLE.map(row => ({buyer:row.buyer, ratios:[]})) : MARKET_EPOCH_EXAMPLE);
   const ratio = value => number(value, 2);
   return `<section class="sd-epoch-bridge" aria-labelledby="sd-epoch-heading">
-    <div class="sd-block-heading"><div><span class="sd-overline">The full model · Equation 10</span><h4 id="sd-epoch-heading">From held winning bids to the next value.</h4></div><span class="sd-badge">Authored arithmetic example</span></div>
+    <div class="sd-block-heading"><div><span class="sd-overline">Speculative-market update · Equation 10</span><h4 id="sd-epoch-heading">From held winning bids to the next value.</h4></div><span class="sd-badge">Authored arithmetic example</span></div>
     <p>The speculative variant updates home values from bids that buyers hold as winners. Follow the buyer groups through one epoch.</p>
     <div class="sd-stage-tabs" role="group" aria-label="Choose the epoch example"><button type="button" id="sd-epoch-held" data-epoch-example="held" aria-pressed="${!empty}">Some buyers hold winners</button><button type="button" id="sd-epoch-empty" data-epoch-example="empty" aria-pressed="${empty}">No buyer holds a winner</button></div>
     <p class="sd-epoch-summary"><b>${r.participants.length} participating buyers</b><span>Multiplier ${number(r.multiplier, 3)}</span><span>Example value: ${number(r.reference)} → <b>${number(r.nextValue, 2)}</b></span></p>

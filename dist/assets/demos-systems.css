@@ -148,6 +148,18 @@
 }
 /* Focused research bridges: ordinary text carries every quantity. */
 .systems-demo .sd-epoch-bridge h5,.systems-demo .sd-peer-contribution h5,.systems-demo .sd-variance-evidence h5{font-size:18px;line-height:1.4;font-weight:600;margin:0 0 12px}
+/* EDEM's optional recurrence has its own context, without sampling controls. */
+.systems-demo.sd-market .sd-feedback-body{padding-top:12px}
+.systems-demo.sd-market .sd-feedback-context{padding:17px 19px;border-left:3px solid #5978a1;background:#f2f6fa;margin:24px 0}
+.systems-demo.sd-market .sd-feedback-context p{font-size:16px;line-height:1.65;margin:8px 0;color:#38516d}
+.systems-demo.sd-market .sd-feedback-context .sd-overline{font-size:14px;color:#38516d}
+.systems-demo.sd-market .sd-feedback-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+.systems-demo.sd-market .sd-feedback-summary p{display:flex;flex-direction:column;gap:7px;margin:0;font-size:14px;line-height:1.5;color:#38516d}
+.systems-demo.sd-market .sd-feedback-summary b{font-size:30px;line-height:1.2;font-weight:600;color:#315779;font-variant-numeric:tabular-nums}
+.systems-demo.sd-market .sd-feedback-canvas{margin:24px 0;min-width:0}
+.systems-demo.sd-market .sd-feedback-canvas svg{display:block;width:100%;height:auto}
+.systems-demo.sd-market .sd-feedback-rule{padding:15px 17px;background:#f2f6fa;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
+@media(max-width:540px){.systems-demo.sd-market .sd-feedback-context{padding:14px 15px}.systems-demo.sd-market .sd-feedback-summary{gap:14px}.systems-demo.sd-market .sd-feedback-summary b{font-size:27px}.systems-demo.sd-market .sd-feedback-canvas .sd-mobile-chart-heading{flex-wrap:wrap}}
 .systems-demo .sd-epoch-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:16px 18px;border:1px solid #b8c8da;border-radius:8px;background:#edf3f9;color:#344f6f;font-size:16px;line-height:1.5}
 .systems-demo .sd-epoch-chain{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0;padding:0;counter-reset:none}
 .systems-demo .sd-epoch-chain>li{min-width:0;background:#f6f9fc;border:1px solid #cbd7e4;border-radius:9px;padding:18px}

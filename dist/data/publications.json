@@ -314,7 +314,7 @@
       "Sisong Bei",
       "Alexey Shvets"
     ],
-    "summary": "Studies how selecting bids and feeding transaction prices back into valuations can produce systematic price drift from unbiased estimation noise.",
+    "summary": "Studies how noisy bid selection and buyer-side value updates can create price drift, even when valuation errors average to zero.",
     "topic": "systems",
     "status": "Pending review",
     "venue": null,
@@ -330,7 +330,7 @@
       "https://github.com/sibmike/dynamic-disequilibrium"
     ],
     "image": "/assets/diagrams/estimated-dynamic-equilibrium.svg",
-    "imageAlt": "A loop from estimated values to bids, trade selection, observed transaction price and revised estimates."
+    "imageAlt": "The speculative model groups held winning bids by buyer, takes each participating buyer’s minimum bid-to-value ratio, and averages these ratios to update home values."
   },
   {
     "slug": "context-compression-is-not-one-thing",

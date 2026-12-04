@@ -67,6 +67,8 @@ Playback is opt-in, with pause, step or reset controls. Reduced-motion settings 
 
 Each custom paper has four chapter links to its demonstration, deeper explanation, results and resources. The links target persistent sections so they remain useful as controls update a diagram or table. The homepage's paper catalogue and native patent disclosures remain readable without JavaScript; search, filtering and citation buttons require it.
 
+The market page leads from the seller-side analytic selection example to the speculative model’s buyer-side value update and reported results. Its separate expected-factor recurrence is optional and closed initially; opening or closing it pauses auction playback. Reset restores the main example, reported regime and optional settings.
+
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 On phones, OneFlow keeps the current instruction, both input-token comparisons, and playback controls in one compact view. The review-funnel example places its current explanation before the diagram, and the market example keeps both sample means with the playback control.

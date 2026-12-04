@@ -50,14 +50,14 @@
     "related": ["iclr-acceptance","change-the-funnel"],
     "kicker": "Where unbiased estimates become biased observations",
     "question": "What does a market learn when it only remembers the winning bid?",
-    "why": "A market does not observe every estimate equally. Selecting the highest bid changes the distribution of recorded transactions, even when individual errors average to zero.",
+    "why": "Selecting a seller’s highest bid changes the distribution of noisy estimates. The speculative model then updates home values using a separate buyer-side rule.",
     "steps": [
       {
         "title": "Generate noisy valuations",
         "text": "The tractable case uses independent uniform errors around one reference value."
       },
       {
-        "title": "Select a transaction",
+        "title": "Select a winning bid",
         "text": "The expected relative premium is σ(n−1)/(n+1). More bidders and wider errors increase this selection premium."
       },
       {

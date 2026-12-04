@@ -1,5 +1,5 @@
 import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRankings} from '../demos-systems.js';
-import {shopExperience,shopEvidence,marketScene,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js';
+import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js';
 import {marketUpdateBridge} from './story-views.js';
 import {initializeShopReported} from './shop-reported.js';
 
@@ -20,6 +20,7 @@ export function initializeDeepSystems(scope=document) {
     const hasScenePlayback=slug==='estimated-dynamic-equilibrium'||slug==='change-the-funnel';
     const defaults=slug==='estimated-dynamic-equilibrium'?MARKET_DEFAULTS:slug==='change-the-funnel'?FUNNEL_DEFAULTS:REVIEW_DEFAULTS;
     let seed=defaults.seed??7,draws=64,marketStage=0,marketRegime=0,reviewYear=4,funnelCase='finalist',funnelStep=0,budgetStage='summary';
+    let marketFeedbackSignature=null;
     let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},shopPlaybackShown=false,scenePlaybackShown=false,timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
     const animations=new Set();
     const announce=text=>{const out=query('[data-systems-announcement]');if(out&&out.textContent!==text)out.textContent=text;};
@@ -101,8 +102,14 @@ export function initializeDeepSystems(scope=document) {
     };
     const renderShop=()=>{swap('[data-shop-experience]',shopExperience({...shop,playbackShown:shopPlaybackShown}));syncShopPlayback();};
     const renderShopEvidence=()=>swap('[data-shop-chart]',shopEvidence(query('[data-shop-model]').value,query('[data-shop-metric]').value,query('[data-shop-benchmark]').checked));
+    const renderMarketFeedback=(force=false)=>{
+      if(!force&&!query('[data-feedback-settings]')?.open)return;
+      const p=params(),signature=JSON.stringify([p.bidders,p.noise,p.rule,p.feedback,p.epochs]);
+      if(force||signature!==marketFeedbackSignature){swap('[data-market-feedback]',marketFeedback(p));marketFeedbackSignature=signature;}
+    };
     const renderMarket=()=>{
       labels();swap('[data-market-scene-view]',marketScene(params(),marketStage,scenePlaybackShown),'[data-market-phone-summary]');syncScenePlayback();
+      renderMarketFeedback();
       all('[data-market-scene]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.marketScene)===marketStage)));
       const limit=draws>=2048;query('[data-market-batch]').disabled=limit;query('[data-systems-step]').disabled=limit;
       if(limit)pause();
@@ -194,7 +201,10 @@ export function initializeDeepSystems(scope=document) {
       shopPlaybackShown=false;scenePlaybackShown=false;pause();animations.forEach(a=>a.cancel());seed=defaults.seed??7;draws=64;marketStage=0;funnelStep=0;funnelCase='finalist';budgetStage='summary';setInputs(defaults);
       if(slug==='shopcart'){shop={step:0,choices:[null,null,null],revealed:[false,false,false]};query('[data-shop-model]').value='Qwen2.5-7B';query('[data-shop-metric]').value='accuracy';query('[data-shop-benchmark]').checked=true;renderShop();renderShopEvidence();}
       if(slug==='change-the-funnel')query('[data-funnel-case]').value='finalist';
-      if(slug==='estimated-dynamic-equilibrium')swap('[data-market-update]',marketUpdateBridge());
+      if(slug==='estimated-dynamic-equilibrium'){
+        marketRegime=0;query('[data-feedback-settings]').open=false;
+        swap('[data-market-update]',marketUpdateBridge());swap('[data-market-evidence]',marketEvidence(marketRegime));renderMarketFeedback(true);
+      }
       if(slug==='iclr-acceptance')all('[data-review-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));
       update();announce('Restored the initial example.');
     };
@@ -209,7 +219,7 @@ export function initializeDeepSystems(scope=document) {
       if(b.matches('[data-shop-reveal]')){pause();shop.revealed[shop.step]=!shop.revealed[shop.step];renderShop();announce(shop.revealed[shop.step]?`Example action: ${SHOP_STEPS[shop.step].choices[SHOP_STEPS[shop.step].answer].label}.`:'Example action hidden.');}
       if(b.matches('[data-shop-step]')){pause();shop.step=Number(b.dataset.shopStep);renderShop();}
       if(b.matches('[data-shop-next]')){pause();shop.step=Math.min(2,shop.step+1);renderShop();query('[data-shop-reveal]')?.focus({preventScroll:true});}
-      if(b.matches('[data-market-scene]')){pause();marketStage=Number(b.dataset.marketScene);renderMarket();if(marketStage===2)query('[data-feedback-settings]').open=true;}
+      if(b.matches('[data-market-scene]')){pause();marketStage=Number(b.dataset.marketScene)===1?1:0;renderMarket();}
       if(b.matches('[data-market-batch]')){pause();draws=Math.min(2048,draws+64);marketStage=1;renderMarket();announce(`Showing ${draws} auctions and their selected values.`);}
       if(b.matches('[data-epoch-example]')){const empty=b.dataset.epochExample==='empty';swap('[data-market-update]',marketUpdateBridge(empty));query(empty?'#sd-epoch-empty':'#sd-epoch-held')?.focus({preventScroll:true});announce(empty?'No participating buyers: the epoch multiplier is one.':'Average two buyer minima: the epoch multiplier is 1.125.');}
       if(b.matches('[data-market-regime]')){marketRegime=Number(b.dataset.marketRegime);swap('[data-market-evidence]',marketEvidence(marketRegime));query(`[data-market-regime="${marketRegime}"]`)?.focus({preventScroll:true});}
@@ -224,7 +234,11 @@ export function initializeDeepSystems(scope=document) {
       }
     });
     root.addEventListener('input',event=>{
-      if(event.target.matches('[data-param]')){pause();if(slug==='iclr-acceptance')all('[data-review-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));update();}
+      if(event.target.matches('[data-param]')){
+        pause();
+        if(slug==='estimated-dynamic-equilibrium'&&['feedback','epochs'].includes(event.target.dataset.param)){labels();renderMarketFeedback();return;}
+        if(slug==='iclr-acceptance')all('[data-review-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));update();
+      }
     });
     root.addEventListener('keydown',event=>{
       const chip=event.target.closest('[data-review-paper]');if(!chip)return;
@@ -238,7 +252,11 @@ export function initializeDeepSystems(scope=document) {
     root.addEventListener('change',event=>{
       if(event.target.matches('input,select,textarea'))pause();
       if(event.target.matches('[data-review-select]')){pause();setInputs({rank:Number(event.target.value)});renderReview();announce('Following the selected paper in both committee rankings.');}
-      if(event.target.matches('[data-param]')){pause();update();announce('The illustration now uses the displayed assumptions.');}
+      if(event.target.matches('[data-param]')){
+        pause();
+        if(slug==='estimated-dynamic-equilibrium'&&['feedback','epochs'].includes(event.target.dataset.param)){labels();renderMarketFeedback();announce('Expected-factor illustration updated.');return;}
+        update();announce('The illustration now uses the displayed assumptions.');
+      }
       if(event.target.matches('[data-funnel-case]')){pause();funnelCase=event.target.value;funnelStep=0;renderFunnel();announce('A new authored path is ready.');}
       if(event.target.matches('[data-shop-model],[data-shop-metric],[data-shop-benchmark]')){renderShopEvidence();announce('Published comparison updated.');}
     });
@@ -257,6 +275,9 @@ export function initializeDeepSystems(scope=document) {
       query('[data-review-full]').open=!mobileReview.matches;
       mobileReview.addEventListener('change',()=>{pause();query('[data-review-full]').open=!mobileReview.matches;observeScene();});
     }
+    if(slug==='estimated-dynamic-equilibrium')query('[data-feedback-settings]').addEventListener('toggle',()=>{
+      pause();if(query('[data-feedback-settings]').open)renderMarketFeedback();
+    });
     motionNote();
   });
 }

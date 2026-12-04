@@ -438,7 +438,7 @@
       "Sisong Bei",
       "Alexey Shvets"
     ],
-    "summary": "Studies how selecting bids and feeding transaction prices back into valuations can produce systematic price drift from unbiased estimation noise.",
+    "summary": "Studies how noisy bid selection and buyer-side value updates can create price drift, even when valuation errors average to zero.",
     "topic": "systems",
     "status": "Pending review",
     "venue": null,
@@ -454,13 +454,13 @@
       "https://github.com/sibmike/dynamic-disequilibrium"
     ],
     "image": "/assets/diagrams/estimated-dynamic-equilibrium.svg",
-    "imageAlt": "A loop from estimated values to bids, trade selection, observed transaction price and revised estimates.",
+    "imageAlt": "The speculative model groups held winning bids by buyer, takes each participating buyer’s minimum bid-to-value ratio, and averages these ratios to update home values.",
     "projectContent": {
-      "deck": "Studies how selecting bids and feeding transaction prices back into valuations can produce systematic price drift from unbiased estimation noise.",
+      "deck": "Studies how noisy bid selection and buyer-side value updates can create price drift, even when valuation errors average to zero.",
       "question": "Can a market's selection and feedback rules turn unbiased valuation noise into price drift?",
       "figureCaption": "Conceptual overview based on the paper. The diagram is explanatory, not a measured result.",
       "overview": [
-        "Studies how selecting bids and feeding transaction prices back into valuations can produce systematic price drift from unbiased estimation noise."
+        "Studies how noisy bid selection and buyer-side value updates can create price drift, even when valuation errors average to zero."
       ],
       "contributions": [
         {
@@ -468,8 +468,8 @@
           "text": "A stochastic formulation of estimated supply and demand."
         },
         {
-          "title": "Follow transaction selection",
-          "text": "An analysis of the selection effect created by transactions from the upper tail of noisy bids."
+          "title": "Follow bid selection",
+          "text": "An analytic case isolates the effect of selecting a seller’s highest bid from noisy valuations."
         },
         {
           "title": "Study feedback",
@@ -480,7 +480,7 @@
       "method": [
         {
           "title": "Design of the study",
-          "text": "Agent valuations generate bids; selected trades update the information available for subsequent valuations. An analytically tractable case complements the simulations."
+          "text": "The analytic case studies seller-side bid selection. A separate speculative simulation updates home values from participating buyers’ held winning bids."
         }
       ],
       "resultsTitle": "What the analysis reveals",
