@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title description">
+ <title id="title">From an engineering drawing to a solid</title>
+ <desc id="description">Original conceptual illustration, not a benchmark part. A dimensioned plate on the left connects to a shaded solid on the right. The released reference model loads separately.</desc>
+ <defs><linearGradient id="face" x2="0" y2="1"><stop stop-color="#e5f0f4"/><stop offset="1" stop-color="#bdd1dc"/></linearGradient></defs>
+ <rect width="400" height="400" fill="#e9f0f2"/>
+ <g font-family="Arial, sans-serif" font-size="26" fill="#274656" text-anchor="middle"><text x="92" y="67">Drawing</text><text x="299" y="67">Solid</text></g>
+ <g stroke="#a9bcc8" stroke-width="1"><path d="M25 92H165M25 122H165M25 152H165M25 182H165M25 212H165M25 242H165M25 272H165"/><path d="M35 82V282M65 82V282M95 82V282M125 82V282M155 82V282"/></g>
+ <rect x="47" y="118" width="96" height="122" rx="6" fill="#fff" stroke="#346985" stroke-width="3"/>
+ <circle cx="95" cy="179" r="23" fill="#e9f0f2" stroke="#346985" stroke-width="3"/>
+ <path d="M95 102V256M33 179H156" stroke="#7d9bac" stroke-dasharray="5 4"/>
+ <path d="M47 104H143M47 96V111M143 96V111M30 118V240M23 118H37M23 240H37" fill="none" stroke="#176951" stroke-width="2"/>
+ <path d="M174 181H212M202 171L212 181L202 191" fill="none" stroke="#176951" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M234 133L307 103L360 142L286 175Z" fill="url(#face)" stroke="#3b6175" stroke-width="2.5"/>
+ <path d="M234 133L286 175V262L234 220Z" fill="#a6c1ce" stroke="#3b6175" stroke-width="2.5"/>
+ <path d="M286 175L360 142V227L286 262Z" fill="#7fabb8" stroke="#3b6175" stroke-width="2.5"/>
+ <ellipse cx="297" cy="140" rx="22" ry="11" transform="rotate(-12 297 140)" fill="#426b7d" stroke="#2c5368" stroke-width="2"/>
+ <path d="M279 139Q296 126 316 133" fill="none" stroke="#bcd4df" stroke-width="2"/>
+ <path d="M223 286H370" stroke="#b4c7d1" stroke-width="2"/>
+</svg>

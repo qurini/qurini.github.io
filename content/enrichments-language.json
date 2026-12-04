@@ -1,137 +1,712 @@
 {
   "context-compression-is-not-one-thing": {
+    "related": ["telegraph-english","relational-context-compression","what-survives-learned-symbolic-compression"],
     "kicker": "Keep the links that make an answer possible",
     "question": "What should survive when a reader cannot receive the whole document?",
-    "why": "A readable summary can preserve the topic while dropping the relation needed for a particular question. This study compares ways of shortening context through the evidence that remains available to a downstream reader.",
-    "steps": [{"title":"Rewrite relations","text":"Express entities and their connections as short, readable statements."},{"title":"Compare at a budget","text":"Test structured rewriting alongside deletion, truncation, sampling, and a coherent summary."},{"title":"Ask connected questions","text":"Evaluate multi-hop question answering on MuSiQue, TwoWiki, and HotpotQA."}],
-    "findings": [{"title":"Representation matters","text":"The public study reports stronger F1 than its deletion-based comparisons across all three datasets, and a gain over coherent summary on the hardest dataset.","source":"https://arxiv.org/abs/2606.14875"},{"title":"Depth is a separate question","text":"The registered prediction that the advantage grows with reasoning depth was not confirmed within datasets.","source":"https://arxiv.org/abs/2606.14875"}],
-    "takeaway":"Judge a compressed context by the evidence it retains for the reader, as well as its length.",
-    "sourceLinks":[{"label":"Public preprint","url":"https://arxiv.org/abs/2606.14875"}]
+    "why": "A question can depend on a connection that occupies only a few words. If a summary retains the topic but removes that bridge, a fluent reader still lacks the answer. This study asks whether relational rewriting changes the evidence available at a constrained token budget.",
+    "steps": [
+      {
+        "title": "Start from a reader’s evidence path",
+        "text": "Multi-hop questions require linked facts. The object being compressed is not just prose length; it is the set of relationships a reader can follow."
+      },
+      {
+        "title": "Compare different ways to shorten text",
+        "text": "Relational rewriting is tested against deletion-style controls and a coherent prose summary. The comparisons separate organization of content from simply keeping fewer characters."
+      },
+      {
+        "title": "Count the resource actually compared",
+        "text": "Per-row token matching makes the stronger baselines relevant to the same resource question. The reader receives each compressed context and answers the dataset’s questions."
+      },
+      {
+        "title": "Keep dataset and depth effects distinct",
+        "text": "MuSiQue, TwoWiki, and HotpotQA differ in more than reasoning depth. A cross-dataset pattern is not by itself evidence of a within-dataset depth interaction."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Connected evidence survives differently",
+        "text": "The study reports higher reader F1 than deletion-based comparisons on all three datasets and a gain over coherent summary on MuSiQue.",
+        "source": "https://arxiv.org/html/2606.14875v1"
+      },
+      {
+        "title": "The strongest depth claim was tested separately",
+        "text": "The registered within-dataset prediction that the gain increases with reasoning depth was not confirmed. The supported result concerns representation comparisons on the evaluated tasks.",
+        "source": "https://arxiv.org/html/2606.14875v1"
+      }
+    ],
+    "takeaway": "Judge a compressed context by the evidence it retains for the reader, as well as its length.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://arxiv.org/html/2606.14875v1"
+      },
+      {
+        "label": "Public preprint record",
+        "url": "https://arxiv.org/abs/2606.14875"
+      }
+    ]
   },
   "telegraph-english": {
-    "kicker":"Shorter language, explicit relations",
-    "question":"Can compact writing keep the details that a fluent summary would smooth away?",
-    "why":"Compression changes what a model can know. Telegraph English rewrites prose into individually addressable fact lines, with compact relational symbols and a length that adapts to the document.",
-    "steps":[{"title":"Break prose into facts","text":"Separate claims so that each line can carry a specific piece of evidence."},{"title":"Make relations explicit","text":"Use a structured dialect to express connections with fewer words."},{"title":"Read the compressed text","text":"Measure downstream question answering across readers and question difficulty."}],
-    "findings":[{"title":"Compression doubles as organization","text":"The line structure makes individual facts addressable, connecting compact representation with semantic indexing.","source":"https://arxiv.org/abs/2605.04426"},{"title":"Detail recovery is the test","text":"The public preprint compares Telegraph English with token deletion at matched compression ratios on LongBench-v2.","source":"https://arxiv.org/abs/2605.04426"}],
-    "takeaway":"Saving words is useful when the remaining representation still supports the questions people need answered.",
-    "sourceLinks":[{"label":"Public preprint","url":"https://arxiv.org/abs/2605.04426"}]
+    "related": ["context-compression-is-not-one-thing","clarify-then-focus","what-survives-learned-symbolic-compression"],
+    "kicker": "Shorter language, explicit relations",
+    "question": "Can compact writing keep the details that a fluent summary would smooth away?",
+    "why": "A useful compressed document must preserve who did what, under which conditions, and with what exceptions. Telegraph English gives those commitments short, individually addressable lines. Its grammar makes fidelity the priority and lets the achieved length depend on the document.",
+    "steps": [
+      {
+        "title": "Make one fact inspectable",
+        "text": "Split prose into atomic statements so a qualifier, a negation, or a relation has a clear place in the representation."
+      },
+      {
+        "title": "Preserve commitments before shortening",
+        "text": "The compression target is subordinate to semantic fidelity. A shorter representation is not successful if it changes a condition or removes a decisive negative fact."
+      },
+      {
+        "title": "Use the structure as an index",
+        "text": "The same atomic lines that reduce verbal overhead also create handles for selecting and retrieving evidence."
+      },
+      {
+        "title": "Ask questions at different levels of detail",
+        "text": "The public evaluation includes broad facts and fine details across readers, alongside token-deletion comparisons. Compression ratio and question difficulty remain part of each comparison."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Length is an outcome of the representation",
+        "text": "The reported mean compressed-to-original ratio is 0.585, with variation across documents. The dialect does not impose one exact realized ratio on every source.",
+        "source": "https://arxiv.org/html/2605.04426v1"
+      },
+      {
+        "title": "Fine details make the comparison informative",
+        "text": "On the 801-question fine-detail evaluation, GPT-4o accuracy is 0.965 with Telegraph English and 0.933 with the LLMLingua-2 50% baseline; original text scores 0.996.",
+        "source": "https://arxiv.org/html/2605.04426v1"
+      }
+    ],
+    "takeaway": "Saving words is useful when the remaining representation still supports the questions people need answered.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://arxiv.org/html/2605.04426v1"
+      },
+      {
+        "label": "Public preprint record",
+        "url": "https://arxiv.org/abs/2605.04426"
+      }
+    ]
   },
   "architecture-of-errors": {
-    "kicker":"Reliability has a local structure",
-    "question":"If no finite collection of fixes covers everything, what can a deployed system reliably improve?",
-    "why":"A deployment repeats particular tasks with particular tools and schemas. Its recurring failures may be much more manageable than the unbounded universe of possible failures.",
-    "steps":[{"title":"Define the operational patch","text":"Specify the tasks, tools, knowledge sources, and expectations that form the deployment."},{"title":"Discover recurring modes","text":"Treat failures as intervention-relevant categories rather than interchangeable token mistakes."},{"title":"Cover the important modes","text":"Analyze reliability under explicit assumptions about exposure and concentration of failures."}],
-    "findings":[{"title":"Universal coverage is impossible","text":"The paper formalizes why an unbounded family of distinguishable failures cannot be covered by a finite intervention dictionary.","source":"https://arxiv.org/abs/2605.30628"},{"title":"Bounded patches change the problem","text":"Its positive result depends on assumptions about active-mode discovery and head-heavy coverage; it is not a universal deployment guarantee.","source":"https://arxiv.org/abs/2605.30628"}],
-    "takeaway":"A useful reliability programme connects observed failure modes to scoped interventions.",
-    "sourceLinks":[{"label":"Public preprint","url":"https://arxiv.org/abs/2605.30628"}]
+    "related": ["beyond-exponential-decay","frontier-and-localhost"],
+    "kicker": "Build reliability where the work repeats",
+    "question": "What turns a recurring failure into an engineering problem we can solve?",
+    "why": "A broken equation, a malformed object, and a stale answer are observations. Useful fixes depend on the mechanisms behind them. This paper connects those two levels by defining a bounded operational patch, measuring which failures carry the most probability mass, and asking what a targeted intervention library can cover.",
+    "steps": [
+      {
+        "title": "Separate the objects",
+        "text": "Observed failure events, named categories, latent modes, and engineering interventions are distinct. The same mechanism can recur in many events; one capability can address several categories."
+      },
+      {
+        "title": "State the operational patch",
+        "text": "Fix the tasks, schemas, users, sources, evaluation, policy, horizon, and time window. A finite or effectively capped mode catalogue is then an explicit modeling assumption."
+      },
+      {
+        "title": "Allocate intervention coverage",
+        "text": "Weight modes by their error mass. General coverage is a weighted set-cover problem; the simplified ranked-mode model makes its budget relation inspectable."
+      },
+      {
+        "title": "Declare the target",
+        "text": "A residual-error target for one hard decision and a success target for an entire output require different calculations. Ordinary decisions can impose a separate ceiling."
+      }
+    ],
+    "findings": [
+      {
+        "title": "A finite library has a precise boundary",
+        "text": "Under the paper’s open-endedness assumption, no finite dictionary covers every intervention-distinguishable mode. This worst-case statement permits a small expected uncovered tail under a fixed distribution.",
+        "source": "https://arxiv.org/html/2605.30628v1#S3.SS4"
+      },
+      {
+        "title": "Local budgets become calculable under assumptions",
+        "text": "For a capped catalogue and the stated log-head coverage approximation, the paper derives a sufficient ranked-mode budget for a per-hard-decision residual target.",
+        "source": "https://arxiv.org/html/2605.30628v1#A1.SS2"
+      },
+      {
+        "title": "A sequence adds another requirement",
+        "text": "The sequence-level derivation combines hard-decision survival with the survival of all other decisions. Covering hard modes alone cannot exceed that other component’s ceiling.",
+        "source": "https://arxiv.org/html/2605.30628v1#A1.SS3"
+      }
+    ],
+    "takeaway": "A reliability claim becomes useful when its operational boundary, intervention unit, and success target are all visible.",
+    "sourceLinks": [
+      {
+        "label": "Full paper and derivations",
+        "url": "https://arxiv.org/html/2605.30628v1"
+      },
+      {
+        "label": "Public preprint record",
+        "url": "https://arxiv.org/abs/2605.30628"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/architecture-of-errors/"
+      }
+    ]
   },
   "beyond-exponential-decay": {
-    "kicker":"Count consequential decisions",
-    "question":"Does a longer answer necessarily mean proportionally more opportunities for consequential failure?",
-    "why":"Multiplying the same independent failure risk across every token is a strong modeling assumption. This paper asks what changes when difficulty concentrates at a smaller set of semantic decisions.",
-    "steps":[{"title":"Expose the assumption","text":"Start with the familiar independent per-token survival model."},{"title":"Separate decision types","text":"Distinguish consequential choices from the predictable text around them."},{"title":"Target effort","text":"Motivate additional computation and verification where decisions are uncertain."}],
-    "findings":[{"title":"A conceptual account of accumulation","text":"The paper synthesizes research on concentrated error and proposes a decision-sensitive reliability framework.","source":"https://arxiv.org/abs/2505.24187"},{"title":"Length is not the whole explanation","text":"How many critical choices a task contains, and how their errors interact, matters to the reliability story.","source":"https://arxiv.org/abs/2505.24187"}],
-    "takeaway":"State the error model before treating a length–reliability curve as inevitable.",
-    "sourceLinks":[{"label":"Public preprint","url":"https://arxiv.org/abs/2505.24187"}]
+    "related": ["architecture-of-errors","frontier-and-localhost"],
+    "kicker": "Count consequential decisions",
+    "question": "Does a longer answer necessarily mean proportionally more opportunities for consequential failure?",
+    "why": "Text length counts every token equally. Reliability may instead depend on a smaller set of decisions: selecting a premise, choosing an operation, or committing to a plan. The paper asks how those choices change the accumulation model and where verification effort should go.",
+    "steps": [
+      {
+        "title": "Write down the familiar model",
+        "text": "Giving every token the same independent hazard yields exponential survival decay. Its conclusion follows from those assumptions."
+      },
+      {
+        "title": "Separate consequential decisions",
+        "text": "A two-rate expression assigns one hazard to key decisions and another to the remaining text. The number of key decisions becomes an explicit function of length."
+      },
+      {
+        "title": "Compare growth laws",
+        "text": "A fixed fraction still grows linearly. Logarithmic, sublinear, or capped counts require additional task assumptions and yield different curves."
+      },
+      {
+        "title": "Track the background term too",
+        "text": "Even a capped key-decision count does not create a plateau if the other tokens retain a persistent hazard. Both factors contribute to whole-output survival."
+      }
+    ],
+    "findings": [
+      {
+        "title": "A framework for reading length curves",
+        "text": "The paper synthesizes evidence and develops a decision-sensitive account of error accumulation. The illustrative growth laws are not a jointly fitted benchmark result.",
+        "source": "https://arxiv.org/html/2505.24187v2"
+      },
+      {
+        "title": "The intervention target changes",
+        "text": "Concentrating verification or computation on consequential decisions is motivated by their unequal contribution to failure risk.",
+        "source": "https://arxiv.org/html/2505.24187v2"
+      }
+    ],
+    "takeaway": "State the error model before treating a length–reliability curve as inevitable.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://arxiv.org/html/2505.24187v2"
+      },
+      {
+        "label": "Public preprint record",
+        "url": "https://arxiv.org/abs/2505.24187"
+      }
+    ]
   },
   "clarify-then-focus": {
-    "kicker":"Interpret once, ask many questions",
-    "question":"Can the expensive work of understanding a conversation be reused?",
-    "why":"Different analytics tasks repeatedly reconstruct meaning from the same dialogue. Speaker-attributed statements, source references, and semantic tags create a shared preparation layer.",
-    "steps":[{"title":"Clarify","text":"Normalize dialogue into short statements that retain who said what and where it came from."},{"title":"Tag","text":"Attach semantic categories that make evidence selectable."},{"title":"Focus","text":"Give a downstream reader either the full normalized representation or the relevant subset."}],
-    "findings":[{"title":"Preparation and selection differ","text":"On the studied offer-suppression task, normalization helps a supervised classifier without selection; weaker prompted readers benefit from both.","source":"https://arxiv.org/abs/2610.10758"},{"title":"Small models can share the work","text":"The study explores learning normalization with a small model and using lightweight encoders for tagging and decisions.","source":"https://arxiv.org/abs/2610.10758"}],
-    "takeaway":"Make meaning explicit before deciding which evidence a particular question needs.",
-    "sourceLinks":[{"label":"Public preprint","url":"https://arxiv.org/abs/2610.10758"}]
+    "related": ["high-load-call-categorization","clusters-are-proposals","same-family-halo"],
+    "kicker": "Interpret once, ask many questions",
+    "question": "Can the expensive work of understanding a conversation be reused?",
+    "why": "A conversation contains implied references, changing topics, and different speakers’ commitments. Reconstructing those meanings for every analytics task repeats expensive work. The paper prepares a shared layer of attributed statements, then lets each task select the evidence it needs.",
+    "steps": [
+      {
+        "title": "Resolve the local meaning",
+        "text": "Normalize a fragment into a short statement using its conversational context. Only resolve a reference when the required antecedent is available."
+      },
+      {
+        "title": "Keep the evidence address",
+        "text": "Retain the speaker and source turn so a later reader can trace a normalized claim back to the conversation."
+      },
+      {
+        "title": "Attach reusable semantic tags",
+        "text": "Acceptance, refusal, request, and topic tags organize statements without collapsing different offers or turning a request into a commitment."
+      },
+      {
+        "title": "Focus for the downstream task",
+        "text": "Use the full normalized record or select relevant statements. Normalization and selection are evaluated as distinct contributions."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Preparation and selection differ",
+        "text": "On the studied offer-suppression task, normalization helps a supervised classifier without selection; weaker prompted readers benefit from both.",
+        "source": "https://arxiv.org/abs/2610.10758"
+      },
+      {
+        "title": "Small models can share the work",
+        "text": "The study explores learning normalization with a small model and using lightweight encoders for tagging and decisions.",
+        "source": "https://arxiv.org/abs/2610.10758"
+      }
+    ],
+    "takeaway": "Make meaning explicit before deciding which evidence a particular question needs.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://arxiv.org/html/2610.10758v1"
+      },
+      {
+        "label": "Public preprint record",
+        "url": "https://arxiv.org/abs/2610.10758"
+      }
+    ]
   },
   "frontier-and-localhost": {
-    "kicker":"The system learns around the model",
-    "question":"How should prompts, memory, skills, and tools improve after deployment?",
-    "why":"Many production fixes change the scaffold around a model rather than its weights. The paper gives this adaptation layer an explicit cycle of diagnosis, candidate edits, evaluation, persistence, and scoped promotion.",
-    "steps":[{"title":"Locate the recurring failure","text":"Connect a failure mode to an editable instruction, memory, skill, tool, or routing component."},{"title":"Gate the edit","text":"Keep a candidate only when evaluation supports it, with a rollback path."},{"title":"Bound its promotion","text":"Broader reuse requires broader evidence than a successful local patch."}],
-    "findings":[{"title":"Adaptation is distributed","text":"A survey of roughly 130 research and production systems examines six scaffold substrates and their governance.","source":"https://telegrapher.ai/research/frontier-and-localhost/"},{"title":"Local learning and broad promotion separate","text":"The survey identifies a gap between automated local updates and governed promotion across organizations.","source":"https://telegrapher.ai/research/frontier-and-localhost/"}],
-    "takeaway":"Treat external artifacts as evaluated, versioned parts of the learning system.",
-    "sourceLinks":[{"label":"Public project and survey","url":"https://telegrapher.ai/research/frontier-and-localhost/"}]
+    "related": ["architecture-of-errors","oneflow","ripplekb"],
+    "kicker": "The system learns around the model",
+    "question": "How should prompts, memory, skills, and tools improve after deployment?",
+    "why": "A deployed agent’s behavior depends on instructions, memory, skills, tools, and routing as well as its weights. Those external artifacts can accumulate useful experience. The paper asks what turns that accumulation into a governed learning process rather than an untracked sequence of edits.",
+    "steps": [
+      {
+        "title": "Choose an editable coordinate",
+        "text": "Connect a recurring failure to a specific instruction, memory entry, skill, tool, orchestration rule, or governance artifact."
+      },
+      {
+        "title": "Evaluate a candidate update",
+        "text": "The candidate must demonstrate useful behavior within a declared local scope. Keep its lineage and a reversible prior version."
+      },
+      {
+        "title": "Test the destination of reuse",
+        "text": "A local gain supplies local evidence. Promotion to a broader population or organization requires evidence from that destination."
+      },
+      {
+        "title": "Persist the decision, not only the patch",
+        "text": "Record the candidate, evaluation, scope, promotion decision, and rollback path as part of the system’s adaptation state."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Adaptation is distributed",
+        "text": "A survey of roughly 130 research and production systems examines six scaffold substrates and their governance.",
+        "source": "https://telegrapher.ai/research/frontier-and-localhost/"
+      },
+      {
+        "title": "Local learning and broad promotion separate",
+        "text": "The survey identifies a gap between automated local updates and governed promotion across organizations.",
+        "source": "https://telegrapher.ai/research/frontier-and-localhost/"
+      }
+    ],
+    "takeaway": "Treat external artifacts as evaluated, versioned parts of the learning system.",
+    "sourceLinks": [
+      {
+        "label": "Public survey and project",
+        "url": "https://telegrapher.ai/research/frontier-and-localhost/"
+      },
+      {
+        "label": "Full public PDF",
+        "url": "https://telegrapher.ai/papers/frontier-and-localhost/frontier-and-localhost.pdf"
+      }
+    ]
   },
   "what-survives-learned-symbolic-compression": {
-    "kicker":"Consistency is not fidelity",
-    "question":"If compressed code passes its own checker, did it preserve the source?",
-    "why":"A translation can alter a fact and remain perfectly self-consistent. Controlled arithmetic worlds let this study compare a code's consequences with a source-side reference independently of internal checking.",
-    "steps":[{"title":"Fix the reference","text":"Represent the source as equations before producing any compressed code."},{"title":"Decode into shared terms","text":"Map alternative formats into the same consequence language."},{"title":"Separate three measurements","text":"Measure source agreement, internal validity, and what a downstream reader recovers."}],
-    "findings":[{"title":"Passing can hide a changed premise","text":"Constructed and learned examples include checker-valid translations that disagree with the source.","source":"https://telegrapher.ai/research/what-survives-learned-symbolic-compression/"},{"title":"The budget unit matters","text":"Byte-based and token-based comparisons can rank structured formats differently in this controlled domain.","source":"https://telegrapher.ai/research/what-survives-learned-symbolic-compression/"}],
-    "takeaway":"Check a representation against its source, not only against its own equations.",
-    "sourceLinks":[{"label":"Public paper overview","url":"https://telegrapher.ai/research/what-survives-learned-symbolic-compression/"}]
+    "related": ["answer-accuracy-and-trace-verifiability","telegraph-english","context-compression-is-not-one-thing"],
+    "kicker": "Consistency is not fidelity",
+    "question": "If compressed code passes its own checker, did it preserve the source?",
+    "why": "Compressed code can describe a perfectly consistent world that is slightly different from the source. A downstream question may touch only the part that survived. This study builds a source-side reference so consistency, source fidelity, and useful answers can be inspected independently.",
+    "steps": [
+      {
+        "title": "Fix the source world first",
+        "text": "Generate controlled affine systems and define a finite consequence signature before compressing them."
+      },
+      {
+        "title": "Translate into alternative formats",
+        "text": "Learned or constructed representations are decoded into shared semantic objects so the comparison does not reward a particular surface syntax."
+      },
+      {
+        "title": "Compare finite consequence sets",
+        "text": "Explicit equations, uniquely determined values, and pairwise differences yield a canonicalized signature. Set overlap measures agreement with the reference."
+      },
+      {
+        "title": "Measure the consumer separately",
+        "text": "A consumer may recover one answer from a partly faithful code. Byte and token budgets ask different resource questions and can change format rankings."
+      }
+    ],
+    "findings": [
+      {
+        "title": "A one-symbol change exposes the distinction",
+        "text": "In the paper’s worked example, changing y = x + 3 to y = x + 4 preserves consistency but leaves only 2 shared consequences in a union of 12.",
+        "source": "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/read/"
+      },
+      {
+        "title": "Representation rankings depend on the budget unit",
+        "text": "The controlled study reports different byte-based and token-based comparisons. Compact syntax and reader usefulness therefore need their own measurements.",
+        "source": "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/read/"
+      }
+    ],
+    "takeaway": "Check a representation against its source, not only against its own equations.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/"
+      }
+    ]
   },
   "relational-context-compression": {
-    "kicker":"A requested budget is not a delivered budget",
-    "question":"Are two compressors really being compared at the same resource cost?",
-    "why":"A rewriting model can be asked for a target length and return something else. This study follows relational compression from construction through measured output length to downstream answers.",
-    "steps":[{"title":"Request a target","text":"Ask encoders to rewrite multi-hop contexts under stated token ratios."},{"title":"Measure the delivered text","text":"Count actual output length and retain construction failures in the evaluation."},{"title":"Evaluate the reader","text":"Study answers conditional on the representation and budget that actually arrived."}],
-    "findings":[{"title":"Length control is empirical","text":"Only 33 of 9,600 budgeted outputs landed in the study's narrow registered band.","source":"https://telegrapher.ai/research/relational-context-compression/"},{"title":"A hard ceiling solves a different problem","text":"A separate distilled compiler respected its ceiling, but its downstream result did not establish a quality advantage.","source":"https://telegrapher.ai/research/relational-context-compression/"}],
-    "takeaway":"Plot and compare delivered resource use; do not substitute a requested ratio for a measurement.",
-    "sourceLinks":[{"label":"Public paper overview","url":"https://telegrapher.ai/research/relational-context-compression/"}]
+    "related": ["context-compression-is-not-one-thing","telegraph-english","what-survives-learned-symbolic-compression"],
+    "kicker": "A requested budget is not a delivered budget",
+    "question": "Are two compressors really being compared at the same resource cost?",
+    "why": "Two outputs requested at the same length can arrive with very different lengths—or fail the interface before a reader can use them. This study follows the complete delivery path so that representation quality and resource control are not silently conflated.",
+    "steps": [
+      {
+        "title": "Register a target and an interface",
+        "text": "The encoder is asked for a relational representation at a target ratio, inside a specified output envelope."
+      },
+      {
+        "title": "Retain construction outcomes",
+        "text": "Invalid construction belongs in the evaluation denominator. The downstream path must specify what the reader receives when the interface fails."
+      },
+      {
+        "title": "Measure realized token use",
+        "text": "Record delivered length rather than replacing it with the requested target. The study’s narrow target band is 98–100% of that target."
+      },
+      {
+        "title": "Interpret the reader comparison at its actual scope",
+        "text": "A delivered-budget comparison, a descriptive output matrix, and a hard-ceiling compiler each answer a different question about control and quality."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Length control is empirical",
+        "text": "Only 33 of 9,600 budgeted outputs landed in the study's narrow registered band.",
+        "source": "https://telegrapher.ai/research/relational-context-compression/"
+      },
+      {
+        "title": "A hard ceiling solves a different problem",
+        "text": "A separate distilled compiler respected its ceiling, but its downstream result did not establish a quality advantage.",
+        "source": "https://telegrapher.ai/research/relational-context-compression/"
+      }
+    ],
+    "takeaway": "Plot and compare delivered resource use; do not substitute a requested ratio for a measurement.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://telegrapher.ai/research/relational-context-compression/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/relational-context-compression/"
+      }
+    ]
   },
   "ripplekb": {
-    "kicker":"An edit has a footprint",
-    "question":"Which statements across linked documents must be reconsidered when one fact changes?",
-    "why":"Finding a relevant neighbor is easier than finding every consequence. RippleKB constructs linked documents with a known dependency closure so that partial retrieval and complete impact recovery can be distinguished.",
-    "steps":[{"title":"Change one numeric fact","text":"Expose a local edit and a collection of linked document units."},{"title":"Rank affected statements","text":"Return identifiers and faithful copies of the selected units."},{"title":"Evaluate the whole impact set","text":"Score recall, complete closure recovery, and exact-copy fidelity separately."}],
-    "findings":[{"title":"High recall can leave a hole","text":"Systems can recover much of an affected set while failing to retrieve it completely, including missing the directly edited sentence.","source":"https://telegrapher.ai/research/ripplekb/"},{"title":"Ranking metrics can disagree","text":"Embedding reranking slightly raised BM25 recall while lowering complete recovery in the reported constructed benchmark.","source":"https://telegrapher.ai/research/ripplekb/"}],
-    "takeaway":"For maintenance tasks, one missing dependency can matter more than a small gain in average recall.",
-    "sourceLinks":[{"label":"Public benchmark overview","url":"https://telegrapher.ai/research/ripplekb/"}]
+    "related": ["frontier-and-localhost","context-compression-is-not-one-thing","what-survives-learned-symbolic-compression"],
+    "kicker": "An edit has a footprint",
+    "question": "Which statements across linked documents must be reconsidered when one fact changes?",
+    "why": "A small edit can invalidate a statement several documents away. Search relevance is only part of the problem: maintenance needs the full set of statements that depend on the edited fact. RippleKB makes that impact set explicit and tests whether a ranked review recovers all of it.",
+    "steps": [
+      {
+        "title": "Construct a linked document collection",
+        "text": "Numeric facts, aggregates, and comparisons create explicit dependencies. A proposed impact set is validated by the benchmark’s machine checks."
+      },
+      {
+        "title": "Apply one local edit",
+        "text": "The system sees an edit instruction and the original document units. It returns ranked identifiers with source text."
+      },
+      {
+        "title": "Evaluate a fixed review cutoff",
+        "text": "At K = min(|U|, 2|G|), score the fraction of the hidden target set recovered and whether every target appears. Partial coverage and complete recovery remain separate."
+      },
+      {
+        "title": "Check source preservation",
+        "text": "Identifying a unit and copying its original text are different operations. Exact-copy fidelity is evaluated independently from impact selection."
+      }
+    ],
+    "findings": [
+      {
+        "title": "High recall can leave a hole",
+        "text": "Systems can recover much of an affected set while failing to retrieve it completely, including missing the directly edited sentence.",
+        "source": "https://telegrapher.ai/research/ripplekb/"
+      },
+      {
+        "title": "Ranking metrics can disagree",
+        "text": "Embedding reranking slightly raised BM25 recall while lowering complete recovery in the reported constructed benchmark.",
+        "source": "https://telegrapher.ai/research/ripplekb/"
+      }
+    ],
+    "takeaway": "For maintenance tasks, one missing dependency can matter more than a small gain in average recall.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://telegrapher.ai/research/ripplekb/read/"
+      },
+      {
+        "label": "Official benchmark project",
+        "url": "https://telegrapher.ai/research/ripplekb/"
+      }
+    ]
   },
   "telegraph-reasoning": {
-    "kicker":"Turn selected reasoning checks into computation",
-    "question":"Which claims in a reasoning trace can a program recompute?",
-    "why":"Tagged givens, equations, and checks expose structure that prose leaves implicit. A deterministic linter can then test supported arithmetic, variable, unit, and consistency rules.",
-    "steps":[{"title":"Write a structured trace","text":"Give equations and checks explicit tags and identifiers."},{"title":"Lint structure and semantics","text":"Combine structural rules with symbolic algebra for supported claims."},{"title":"Test detection","text":"Compare checkers on clean traces and deliberately injected rule-family errors."}],
-    "findings":[{"title":"Mechanical checking catches targeted slips","text":"The full linter caught 195 of 196 injected errors in the public study.","source":"https://telegrapher.ai/research/telegraph-reasoning/"},{"title":"The instrument has a defined scope","text":"Its result concerns supported trace rules and the constructed error set, rather than unrestricted proof verification.","source":"https://telegrapher.ai/research/telegraph-reasoning/"}],
-    "takeaway":"Use computation for claims whose truth can be determined by a specified calculation.",
-    "sourceLinks":[{"label":"Public paper and grammar overview","url":"https://telegrapher.ai/research/telegraph-reasoning/"}]
+    "related": ["answer-accuracy-and-trace-verifiability","what-survives-learned-symbolic-compression","additive-process-rewards"],
+    "kicker": "Turn selected reasoning checks into computation",
+    "question": "Which claims in a reasoning trace can a program recompute?",
+    "why": "Some reasoning judgments are calculations in disguise: an equation has a value, a variable has a declaration, and a derived quantity has a unit. Telegraph Reasoning puts selected claims into tagged lines so a deterministic program can recompute them.",
+    "steps": [
+      {
+        "title": "Expose the claim",
+        "text": "Seven trace tags separate givens, goals, prose steps, equations, explicit checks, obligations, and the answer."
+      },
+      {
+        "title": "Admit the structure",
+        "text": "Seven structural rules inspect the parse tree. This gives semantic checks a well-defined input rather than treating formatting as proof."
+      },
+      {
+        "title": "Recompute supported semantics",
+        "text": "Four SymPy-backed rules inspect declarations, dimensions, numerical equations, and explicit check claims."
+      },
+      {
+        "title": "Measure detection and false alarms",
+        "text": "The public evaluation mixes 196 single-error traces with 70 clean traces. Both missed errors and flagged clean traces characterize the instrument."
+      }
+    ],
+    "findings": [
+      {
+        "title": "195 of 196 injected errors detected",
+        "text": "The full linter catches 99.5% of the constructed errors. Seven of 70 clean traces are also flagged, a 10.0% false-positive rate.",
+        "source": "https://telegrapher.ai/research/telegraph-reasoning/"
+      },
+      {
+        "title": "A computational check with a defined contract",
+        "text": "The reported median runtime is 9 ms per trace. The result concerns the supported rules and injected-error corpus, rather than unrestricted mathematical proof.",
+        "source": "https://telegrapher.ai/research/telegraph-reasoning/"
+      }
+    ],
+    "takeaway": "Use computation for claims whose truth can be determined by a specified calculation.",
+    "sourceLinks": [
+      {
+        "label": "Public paper and grammar overview",
+        "url": "https://telegrapher.ai/research/telegraph-reasoning/"
+      }
+    ]
   },
   "answer-accuracy-and-trace-verifiability": {
-    "kicker":"Two tests, two answers",
-    "question":"What does an accepted reasoning trace tell us about the final answer?",
-    "why":"A checker evaluates a declared set of rules. A task evaluator checks whether the answer is right. Measuring both on the same outputs reveals what would be hidden by reporting just one success rate.",
-    "steps":[{"title":"Collect paired outcomes","text":"Record answer correctness and checker acceptance for each generated output."},{"title":"Compare interfaces","text":"Study compact traces and free-form reasoning under the reported budget and training comparisons."},{"title":"Inspect the joint table","text":"Keep accepted-but-wrong and correct-but-unaccepted outputs visible."}],
-    "findings":[{"title":"Acceptance does not certify correctness","text":"In the public math study, only about one third of accepted model traces had correct answers.","source":"https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/"},{"title":"An interface changes several things","text":"The trace interface raised acceptance while lowering accuracy in the reported paired comparison; this does not isolate one component of that interface.","source":"https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/"}],
-    "takeaway":"A checker's contract and task correctness should be explicit, independently measured outcomes.",
-    "sourceLinks":[{"label":"Public study overview","url":"https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/"}]
+    "related": ["telegraph-reasoning","what-survives-learned-symbolic-compression","additive-process-rewards"],
+    "kicker": "Two tests, two answers",
+    "question": "What does an accepted reasoning trace tell us about the final answer?",
+    "why": "A trace checker and an answer grader read different evidence. The checker tests statements the model chose to declare; the grader compares the final answer with a task reference. This study pairs their decisions so acceptance can be evaluated as a selection signal rather than assumed to certify the whole answer.",
+    "steps": [
+      {
+        "title": "Name the checker contract",
+        "text": "Separate the v1 checkpoint-panel verdict from later claim-accounting rules. A named version makes the meaning of acceptance inspectable."
+      },
+      {
+        "title": "Score the same outputs twice",
+        "text": "For every output, record final-answer correctness and checker acceptance. Their joint table contains both kinds of disagreement."
+      },
+      {
+        "title": "Ask what a filter keeps and loses",
+        "text": "Accuracy among accepted outputs measures enrichment. The share of correct answers retained measures a different cost of selection."
+      },
+      {
+        "title": "Separate selection from interface adoption",
+        "text": "A paired training study changes the complete generation interface. Its outcome is distinct from filtering a fixed pool of existing outputs."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Acceptance enriches a pool without certifying it",
+        "text": "In the 17,025-output v1 panel, accepted-output accuracy is 35.0%, compared with 18.38% overall. The filter retains 21.8% of the available correct answers.",
+        "source": "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/read/"
+      },
+      {
+        "title": "The interface comparison changes the output pool",
+        "text": "Across six seed pairs, adopting the trace interface lowers held-out accuracy under both reported training-exposure matches. The comparison treats the interface as a complete intervention.",
+        "source": "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/read/"
+      }
+    ],
+    "takeaway": "A checker's contract and task correctness should be explicit, independently measured outcomes.",
+    "sourceLinks": [
+      {
+        "label": "Full public study",
+        "url": "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/"
+      }
+    ]
   },
   "additive-process-rewards": {
-    "kicker":"The reward you add is not the signal the learner sees",
-    "question":"What survives when a group of rewards is centered and standardized?",
-    "why":"GRPO converts rewards into relative advantages. An additive process score must pass through that transformation, so its raw coefficient may not control the effective training signal as expected.",
-    "steps":[{"title":"Compose rewards","text":"Add a weighted process score to the outcome reward for each trajectory."},{"title":"Inspect normalization","text":"Separate groups with identical outcomes from groups with mixed outcomes."},{"title":"Measure signal and endpoints","text":"Track advantages alongside task results, replication, and a within-group shuffle control."}],
-    "findings":[{"title":"Uniform outcomes cancel positive scale","text":"With nonzero process variation and standard deviation normalization, multiplying the process term by a positive coefficient cancels algebraically when outcomes agree.","source":"https://telegrapher.ai/research/additive-process-rewards/"},{"title":"Mixed groups depend on relative spread","text":"Process contributions were small in the measured mixed groups, where outcome variation dominated; that magnitude is empirical, not a universal identity.","source":"https://telegrapher.ai/research/additive-process-rewards/"}],
-    "takeaway":"Inspect the normalized advantage before interpreting a raw reward-weight sweep.",
-    "sourceLinks":[{"label":"Public mechanism and experiments","url":"https://telegrapher.ai/research/additive-process-rewards/"}]
+    "related": ["ccpo","answer-accuracy-and-trace-verifiability","telegraph-reasoning"],
+    "kicker": "The reward you add is not the signal the learner sees",
+    "question": "What survives when a group of rewards is centered and standardized?",
+    "why": "A reward coefficient is a knob on raw scores. GRPO trains on their relative, normalized differences. Following that transformation explains why a process score can activate a group while a larger positive coefficient barely changes the signal it produces.",
+    "steps": [
+      {
+        "title": "Compose trajectory-level rewards",
+        "text": "For each completion, add a weighted process score to the outcome reward. The paper studies this additive construction with a linter-based score."
+      },
+      {
+        "title": "Separate uniform and mixed outcomes",
+        "text": "Equal outcome rewards disappear under centering. With varying process scores and no epsilon, positive process scale then cancels under standardization."
+      },
+      {
+        "title": "Inspect relative spread",
+        "text": "For mixed outcomes, the process effect depends on the size and alignment of its variation relative to outcome variation. Measure the resulting advantages directly."
+      },
+      {
+        "title": "Test an endpoint’s explanation",
+        "text": "Fresh-seed replication and a within-group score shuffle ask whether a candidate gain is stable and whether its content alignment matters."
+      }
+    ],
+    "findings": [
+      {
+        "title": "Uniform groups expose an exact identity",
+        "text": "Under the stated normalization conditions, positive scaling cancels. Setting the process coefficient to zero remains a qualitatively different operation.",
+        "source": "https://telegrapher.ai/research/additive-process-rewards/read/"
+      },
+      {
+        "title": "Mixed-group magnitude is measured",
+        "text": "The study reports process-driven displacement of standardized advantages at 0.3–6% in its measured mixed groups. This scale depends on the reward distributions.",
+        "source": "https://telegrapher.ai/research/additive-process-rewards/read/"
+      }
+    ],
+    "takeaway": "Inspect the normalized advantage before interpreting a raw reward-weight sweep.",
+    "sourceLinks": [
+      {
+        "label": "Full public paper",
+        "url": "https://telegrapher.ai/research/additive-process-rewards/read/"
+      },
+      {
+        "label": "Official mechanism overview",
+        "url": "https://telegrapher.ai/research/additive-process-rewards/"
+      }
+    ]
   },
   "same-family-halo": {
-    "kicker":"Who wrote the answer key?",
-    "question":"Can apparent label quality change when only the source of the reference labels changes?",
-    "why":"Agreement with model-generated labels is not an independent correctness test. This audit fixes a labeler's predictions and varies the model family that supplies the silver reference.",
-    "steps":[{"title":"Freeze the predictions","text":"Keep the evaluated labeler's outputs unchanged."},{"title":"Swap the reference source","text":"Compare sibling-family and cross-family silver keys, excluding self-comparisons."},{"title":"Audit dependence","text":"Measure agreement contrasts and correlated errors across labeler panels."}],
-    "findings":[{"title":"A sibling key changes the score","text":"The reported Haiku comparison shows 3.7–3.9 percentage points more agreement with a sibling-family reference.","source":"https://telegrapher.ai/research/same-family-halo/"},{"title":"Consensus has a source","text":"The gold-free contrast reveals reference dependence on this task; agreement alone does not establish which label is true.","source":"https://telegrapher.ai/research/same-family-halo/"}],
-    "takeaway":"Record reference provenance and model-family dependence whenever agreement is used as evidence.",
-    "sourceLinks":[{"label":"Public audit overview","url":"https://telegrapher.ai/research/same-family-halo/"}]
+    "related": ["clarify-then-focus","iclr-acceptance","shopcart"],
+    "kicker": "Who wrote the answer key?",
+    "question": "Can apparent label quality change when only the source of the reference labels changes?",
+    "why": "A model can look better when a related model writes the answer key. The audit holds predictions fixed while changing the source of silver reference labels, making that dependence visible without confusing agreement with independently established truth.",
+    "steps": [
+      {
+        "title": "Freeze the evaluated predictions",
+        "text": "The labeler’s output stays unchanged, so a score difference cannot be attributed to a new prediction run."
+      },
+      {
+        "title": "Change the reference family",
+        "text": "Compare sibling-family and cross-family silver keys. Exclude exact self-comparisons and remove the evaluated model from relevant vote keys."
+      },
+      {
+        "title": "Measure the agreement contrast",
+        "text": "The contrast identifies reference dependence. Error correlations and panel structure help explain why consensus can share a source."
+      },
+      {
+        "title": "Keep truth identification separate",
+        "text": "Independent truth evidence answers a different question. A gold-free reference swap alone cannot determine which disagreeing key is correct."
+      }
+    ],
+    "findings": [
+      {
+        "title": "A sibling key changes the score",
+        "text": "The reported Haiku comparison shows 3.7–3.9 percentage points more agreement with a sibling-family reference.",
+        "source": "https://telegrapher.ai/research/same-family-halo/"
+      },
+      {
+        "title": "Consensus has a source",
+        "text": "The gold-free contrast reveals reference dependence on this task; agreement alone does not establish which label is true.",
+        "source": "https://telegrapher.ai/research/same-family-halo/"
+      }
+    ],
+    "takeaway": "Record reference provenance and model-family dependence whenever agreement is used as evidence.",
+    "sourceLinks": [
+      {
+        "label": "Full public audit",
+        "url": "https://telegrapher.ai/research/same-family-halo/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/same-family-halo/"
+      }
+    ]
   },
   "high-load-call-categorization": {
-    "kicker":"Spend the large model where ambiguity remains",
-    "question":"How can a high-volume classifier reserve expensive reasoning for difficult calls?",
-    "why":"A small encoder can confidently categorize many calls. Routing only uncertain cases to an LLM changes both the economics and the task the LLM must perform.",
-    "steps":[{"title":"Rank categories cheaply","text":"An encoder scores the call against the full taxonomy."},{"title":"Gate by confidence","text":"Accept a sufficiently separated top label and escalate close cases."},{"title":"Pick from a shortlist","text":"Give the LLM a small candidate set with a prompt designed for that decision."}],
-    "findings":[{"title":"The gate carries the savings","text":"At the reported operating point the encoder handles roughly 87% of calls, with cascade cost more than 90% below the full-list LLM baseline.","source":"https://telegrapher.ai/research/high-load-call-categorization/"},{"title":"Shortlists need their own design","text":"Simply reusing the full-taxonomy prompt on shortlisted cases hurt picker accuracy in the studied hard slice.","source":"https://telegrapher.ai/research/high-load-call-categorization/"}],
-    "takeaway":"Design routing, candidate recall, and the final picker as distinct decisions in one system.",
-    "sourceLinks":[{"label":"Public cascade study","url":"https://telegrapher.ai/research/high-load-call-categorization/"}]
+    "related": ["clarify-then-focus","clusters-are-proposals","change-the-funnel"],
+    "kicker": "Spend the large model where ambiguity remains",
+    "question": "How can a high-volume classifier reserve expensive reasoning for difficult calls?",
+    "why": "Most calls need a fast category decision; a smaller ambiguous slice may justify a more expensive model. A cascade makes that allocation explicit. Its success depends on three linked choices: which calls to escalate, which labels to include, and how the final picker reads those labels.",
+    "steps": [
+      {
+        "title": "Score the full taxonomy cheaply",
+        "text": "An encoder produces a ranked category list and a top-two score gap for each call."
+      },
+      {
+        "title": "Route ambiguous cases",
+        "text": "Accept a sufficiently separated top label; send close cases onward. Gate errors are distinct from errors made by the escalated picker."
+      },
+      {
+        "title": "Preserve the needed option",
+        "text": "A shortlist bounds what the picker can recover. A missing true label creates a failure even for an otherwise ideal selector."
+      },
+      {
+        "title": "Write the prompt for the shortlist task",
+        "text": "The hard routed slice requires a comparison among candidate meanings. Definitions and ranking instructions are evaluated separately from a full-taxonomy prompt."
+      }
+    ],
+    "findings": [
+      {
+        "title": "The gate carries the savings",
+        "text": "At the reported operating point the encoder handles roughly 87% of calls, with cascade cost more than 90% below the full-list LLM baseline.",
+        "source": "https://telegrapher.ai/research/high-load-call-categorization/"
+      },
+      {
+        "title": "Shortlists need their own design",
+        "text": "Simply reusing the full-taxonomy prompt on shortlisted cases hurt picker accuracy in the studied hard slice.",
+        "source": "https://telegrapher.ai/research/high-load-call-categorization/"
+      }
+    ],
+    "takeaway": "Design routing, candidate recall, and the final picker as distinct decisions in one system.",
+    "sourceLinks": [
+      {
+        "label": "Full public cascade study",
+        "url": "https://telegrapher.ai/research/high-load-call-categorization/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/high-load-call-categorization/"
+      }
+    ]
   },
   "clusters-are-proposals": {
-    "kicker":"Discover small distinctions inside large categories",
-    "question":"How do you uncover subtopics that a coarse taxonomy hides?",
-    "why":"A single sample or one clustering pass can miss rare, fine-grained intents. This method makes clustering a candidate-generation stage, then uses definitions and evidence to decide what belongs together.",
-    "steps":[{"title":"Over-split within categories","text":"Recursively propose finer clusters from call-reason embeddings."},{"title":"Confirm duplicates","text":"Use geometric candidates followed by an LLM judgment to merge redundant proposals."},{"title":"Assign by definition","text":"Label calls against written subcategory definitions, leaving unmatched cases unassigned."}],
-    "findings":[{"title":"More proposals reveal finer structure","text":"The study reports 234 subcategories compared with 111 from flat clustering on its enterprise corpus.","source":"https://telegrapher.ai/research/clusters-are-proposals/"},{"title":"Granularity and coverage differ","text":"The method's coherent, detailed categories still leave some calls unassigned; category count is not a completeness certificate.","source":"https://telegrapher.ai/research/clusters-are-proposals/"}],
-    "takeaway":"Treat a cluster as a proposal to examine, and a written definition as the contract for assignment.",
-    "sourceLinks":[{"label":"Public discovery study","url":"https://telegrapher.ai/research/clusters-are-proposals/"}]
+    "related": ["high-load-call-categorization","clarify-then-focus"],
+    "kicker": "Discover small distinctions inside large categories",
+    "question": "How do you uncover subtopics that a coarse taxonomy hides?",
+    "why": "A broad call category can contain common requests, rare requests, and several ways of expressing the same intent. A small sample may hide the rare distinctions; a single clustering pass can blur them. This method uses geometry to propose finer groups and written definitions to decide what those groups mean.",
+    "steps": [
+      {
+        "title": "Search inside the coarse categories",
+        "text": "Recursive clustering explores finer structure in call-reason embeddings rather than asking one global partition to reveal every level of detail."
+      },
+      {
+        "title": "Over-propose before consolidating",
+        "text": "Small groups are candidates for semantic review. Their position and size do not by themselves establish a new intent."
+      },
+      {
+        "title": "Confirm candidate duplicates",
+        "text": "Geometric similarity proposes merge candidates; an LLM judgment determines whether their meanings overlap enough to consolidate."
+      },
+      {
+        "title": "Assign against definitions",
+        "text": "Written definitions become the assignment contract. Calls outside that contract remain explicitly unassigned."
+      }
+    ],
+    "findings": [
+      {
+        "title": "More proposals reveal finer structure",
+        "text": "The study reports 234 subcategories compared with 111 from flat clustering on its enterprise corpus.",
+        "source": "https://telegrapher.ai/research/clusters-are-proposals/"
+      },
+      {
+        "title": "Granularity and coverage differ",
+        "text": "The method's coherent, detailed categories still leave some calls unassigned; category count is not a completeness certificate.",
+        "source": "https://telegrapher.ai/research/clusters-are-proposals/"
+      }
+    ],
+    "takeaway": "Treat a cluster as a proposal to examine, and a written definition as the contract for assignment.",
+    "sourceLinks": [
+      {
+        "label": "Full public discovery study",
+        "url": "https://telegrapher.ai/research/clusters-are-proposals/read/"
+      },
+      {
+        "label": "Official project",
+        "url": "https://telegrapher.ai/research/clusters-are-proposals/"
+      }
+    ]
   }
 }

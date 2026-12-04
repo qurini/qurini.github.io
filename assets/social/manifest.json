@@ -1,0 +1,484 @@
+{
+  "dimensions": [
+    1200,
+    630
+  ],
+  "art": "Original conceptual diagrams; no empirical charts.",
+  "cards": {
+    "home": {
+      "file": "assets/social/home.png",
+      "title": "Bennett (Sisong) Bei",
+      "status": "",
+      "width": 1200,
+      "height": 630,
+      "bytes": 40415,
+      "titleFontSize": 78,
+      "titleLines": [
+        "Bennett",
+        "(Sisong) Bei"
+      ],
+      "alt": "Bennett (Sisong) Bei — Research · Projects · Patents. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "40413b3a3b37e8337e124ed44fb508573ecfee915e466df0dd361b747a453ecf"
+    },
+    "shopcart": {
+      "file": "assets/social/shopcart.png",
+      "title": "Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior Data",
+      "status": "Published · ACL 2026",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53241,
+      "titleFontSize": 53,
+      "titleLines": [
+        "Can LLM Agents Simulate",
+        "Multi-Turn Human Behavior?",
+        "Evidence from Real Online",
+        "Customer Behavior Data"
+      ],
+      "alt": "Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior Data — Published · ACL 2026. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "1434920023708febbf6425e88e4b4f071dca993cc0f66c30237861b2741c62e2"
+    },
+    "omnicad": {
+      "file": "assets/social/omnicad.png",
+      "title": "OmniCAD: A Large-Scale Benchmark for 3D Spatial Reasoning in Robotics Assemblies",
+      "status": "Accepted · AAAI 2027",
+      "width": 1200,
+      "height": 630,
+      "bytes": 55469,
+      "titleFontSize": 56,
+      "titleLines": [
+        "OmniCAD: A Large-Scale",
+        "Benchmark for 3D Spatial",
+        "Reasoning in",
+        "Robotics Assemblies"
+      ],
+      "alt": "OmniCAD: A Large-Scale Benchmark for 3D Spatial Reasoning in Robotics Assemblies — Accepted · AAAI 2027. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "5427453456d0d89a30bfebc79f967ea8339782d0ca3d8aec0299230488c0e7ca"
+    },
+    "omnimech": {
+      "file": "assets/social/omnimech.png",
+      "title": "OmniMech: All-in-one Multimodal Mechanical Benchmark for 3D Reconstruction",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 48634,
+      "titleFontSize": 56,
+      "titleLines": [
+        "OmniMech: All-in-one",
+        "Multimodal Mechanical",
+        "Benchmark for",
+        "3D Reconstruction"
+      ],
+      "alt": "OmniMech: All-in-one Multimodal Mechanical Benchmark for 3D Reconstruction — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "35abfefede2e7071eb4073751c62d293d96feb5d3ae370601320ce9775991b58"
+    },
+    "omnirouting": {
+      "file": "assets/social/omnirouting.png",
+      "title": "OmniRouting: A Semantic-Coupled Multimodal Benchmark for Constraint-Aware Spatial Reasoning in PCB Routing",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 60657,
+      "titleFontSize": 53,
+      "titleLines": [
+        "OmniRouting: A",
+        "Semantic-Coupled",
+        "Multimodal Benchmark for",
+        "Constraint-Aware Spatial",
+        "Reasoning in PCB Routing"
+      ],
+      "alt": "OmniRouting: A Semantic-Coupled Multimodal Benchmark for Constraint-Aware Spatial Reasoning in PCB Routing — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "57611c6758d741ff3ba9ca35be54d48a0a148e9ddda2a1b15555556a8e23787f"
+    },
+    "ccpo": {
+      "file": "assets/social/ccpo.png",
+      "title": "Contextual Credit Policy Optimization",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 37101,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Contextual Credit",
+        "Policy Optimization"
+      ],
+      "alt": "Contextual Credit Policy Optimization — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "e5279c7ea073cbbaf951fce1af1eaff5a4abaf892b8873a1d676a7efa18e7c5c"
+    },
+    "viewnext": {
+      "file": "assets/social/viewnext.png",
+      "title": "ViewNeXt: Diffusion-Based View Synthesis Revisited",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 42457,
+      "titleFontSize": 56,
+      "titleLines": [
+        "ViewNeXt: Diffusion-Based",
+        "View Synthesis Revisited"
+      ],
+      "alt": "ViewNeXt: Diffusion-Based View Synthesis Revisited — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "6ba19edfa5677b66da0b4dee95799dc43a5510780139693d24e182b89a999017"
+    },
+    "rac": {
+      "file": "assets/social/rac.png",
+      "title": "RAC: Rectified Flow Auto Coder",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 34253,
+      "titleFontSize": 56,
+      "titleLines": [
+        "RAC: Rectified Flow",
+        "Auto Coder"
+      ],
+      "alt": "RAC: Rectified Flow Auto Coder — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "8336556a4b2ecd07253d1842c126afb01398e7ac0122e20cc900b1e13a5d21e2"
+    },
+    "oneflow": {
+      "file": "assets/social/oneflow.png",
+      "title": "Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 49881,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Rethinking the Value of",
+        "Multi-Agent Workflow: A",
+        "Strong Single",
+        "Agent Baseline"
+      ],
+      "alt": "Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "b1be382cebe41fd6e33f0b51333101004e5d4ead3617888d6759e1cb486f064f"
+    },
+    "estimated-dynamic-equilibrium": {
+      "file": "assets/social/estimated-dynamic-equilibrium.png",
+      "title": "Estimated Dynamic Equilibrium Model: Supply and Demand as a Sample Path of a Stochastic Process",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 55349,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Estimated Dynamic",
+        "Equilibrium Model: Supply",
+        "and Demand as a Sample",
+        "Path of a Stochastic Process"
+      ],
+      "alt": "Estimated Dynamic Equilibrium Model: Supply and Demand as a Sample Path of a Stochastic Process — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "5e054f75fb1d1c823bdef35fc33e5a57ee6c693162583887f710a0379a0ff35b"
+    },
+    "context-compression-is-not-one-thing": {
+      "file": "assets/social/context-compression-is-not-one-thing.png",
+      "title": "Context Compression Is Not One Thing: Readable Symbolic Re-expression vs. Coherent Summary at Matched Budget",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 61411,
+      "titleFontSize": 53,
+      "titleLines": [
+        "Context Compression Is Not",
+        "One Thing: Readable",
+        "Symbolic Re-expression vs.",
+        "Coherent Summary at",
+        "Matched Budget"
+      ],
+      "alt": "Context Compression Is Not One Thing: Readable Symbolic Re-expression vs. Coherent Summary at Matched Budget — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "7fad5413651023c436ca3444c81080657ef4ecde9e6b923bed18ee583e77eefb"
+    },
+    "telegraph-english": {
+      "file": "assets/social/telegraph-english.png",
+      "title": "Telegraph English: Semantic Prompt Compression via Structured Symbolic Rewriting",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52593,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Telegraph English:",
+        "Semantic Prompt",
+        "Compression via Structured",
+        "Symbolic Rewriting"
+      ],
+      "alt": "Telegraph English: Semantic Prompt Compression via Structured Symbolic Rewriting — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "81cd44a4ac04aad52df921031de3d92ff45d21ccf881d137eeb853e02f224098"
+    },
+    "architecture-of-errors": {
+      "file": "assets/social/architecture-of-errors.png",
+      "title": "The Architecture of Errors: From Universal Impossibility to Patch-Local LLM Reliability",
+      "status": "Accepted · COLM 2026 CBW",
+      "width": 1200,
+      "height": 630,
+      "bytes": 54685,
+      "titleFontSize": 56,
+      "titleLines": [
+        "The Architecture of Errors:",
+        "From Universal",
+        "Impossibility to Patch-Local",
+        "LLM Reliability"
+      ],
+      "alt": "The Architecture of Errors: From Universal Impossibility to Patch-Local LLM Reliability — Accepted · COLM 2026 CBW. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "b81bcc1b8633d4b00148de41287b4c6761216b73d4221a8577eafc05c621ef3e"
+    },
+    "beyond-exponential-decay": {
+      "file": "assets/social/beyond-exponential-decay.png",
+      "title": "Beyond Exponential Decay: Rethinking Error Accumulation in Large Language Models",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 55367,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Beyond Exponential Decay:",
+        "Rethinking Error",
+        "Accumulation in Large",
+        "Language Models"
+      ],
+      "alt": "Beyond Exponential Decay: Rethinking Error Accumulation in Large Language Models — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "97635e6e3134221c3308a21c78a17cef4b54f73998111f46136e33e49fe3bb75"
+    },
+    "clarify-then-focus": {
+      "file": "assets/social/clarify-then-focus.png",
+      "title": "Clarify, Then Focus: Statement Normalization for Conversation Analytics at Scale",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 48443,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Clarify, Then Focus:",
+        "Statement Normalization",
+        "for Conversation Analytics",
+        "at Scale"
+      ],
+      "alt": "Clarify, Then Focus: Statement Normalization for Conversation Analytics at Scale — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "213c5f5211cfaca47d68e3aeea3a520d313e6739a684ba834fcb31f65628c121"
+    },
+    "change-the-funnel": {
+      "file": "assets/social/change-the-funnel.png",
+      "title": "Change the Funnel, Not Who May Submit: Engineering Peer Review for the Flood",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 52441,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Change the Funnel, Not",
+        "Who May Submit:",
+        "Engineering Peer Review for",
+        "the Flood"
+      ],
+      "alt": "Change the Funnel, Not Who May Submit: Engineering Peer Review for the Flood — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "11427a7f84fb38f4a1022017235e3989fba9cc02f377c01afa18d1debea5ded1"
+    },
+    "iclr-acceptance": {
+      "file": "assets/social/iclr-acceptance.png",
+      "title": "An ICLR Acceptance Says Less Than It Used To",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 43080,
+      "titleFontSize": 56,
+      "titleLines": [
+        "An ICLR Acceptance Says",
+        "Less Than It Used To"
+      ],
+      "alt": "An ICLR Acceptance Says Less Than It Used To — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "214f2b5ecd4e5dfb54ad07c20d926ee9312077d6f64b8bde44c4134b7b8d0fd2"
+    },
+    "frontier-and-localhost": {
+      "file": "assets/social/frontier-and-localhost.png",
+      "title": "Frontier and Localhost: How Production AI Learns Outside the Weights",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 47850,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Frontier and Localhost:",
+        "How Production AI Learns",
+        "Outside the Weights"
+      ],
+      "alt": "Frontier and Localhost: How Production AI Learns Outside the Weights — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "7bbd7b02996534a99169670c88a95bb845f03ea9ddf46712e2b98426304e30a3"
+    },
+    "what-survives-learned-symbolic-compression": {
+      "file": "assets/social/what-survives-learned-symbolic-compression.png",
+      "title": "What Survives Learned Symbolic Compression?",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 41989,
+      "titleFontSize": 56,
+      "titleLines": [
+        "What Survives Learned",
+        "Symbolic Compression?"
+      ],
+      "alt": "What Survives Learned Symbolic Compression? — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "3cbd083e4b26e3db1c80ff465533a0f04dc7300ec8096dfff03975e3edf65211"
+    },
+    "relational-context-compression": {
+      "file": "assets/social/relational-context-compression.png",
+      "title": "Evaluating Relational Context Compression at Realized Token Budgets",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 44364,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Evaluating Relational",
+        "Context Compression at",
+        "Realized Token Budgets"
+      ],
+      "alt": "Evaluating Relational Context Compression at Realized Token Budgets — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "32df8199075ece4191555723366b490e917b3f70666a5c3a3ad9b9757c64a47b"
+    },
+    "ripplekb": {
+      "file": "assets/social/ripplekb.png",
+      "title": "RippleKB: Finding What an Edit Changes Across Linked Documents",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 46676,
+      "titleFontSize": 56,
+      "titleLines": [
+        "RippleKB: Finding What an",
+        "Edit Changes Across",
+        "Linked Documents"
+      ],
+      "alt": "RippleKB: Finding What an Edit Changes Across Linked Documents — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "804ef5e782d05047168d9bb99f8810409eb52302708a5f53e01fec389d1b3b34"
+    },
+    "telegraph-reasoning": {
+      "file": "assets/social/telegraph-reasoning.png",
+      "title": "Telegraph Reasoning: Lintable Traces for Mechanically Verified Chain-of-Thought",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53457,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Telegraph Reasoning:",
+        "Lintable Traces for",
+        "Mechanically Verified",
+        "Chain-of-Thought"
+      ],
+      "alt": "Telegraph Reasoning: Lintable Traces for Mechanically Verified Chain-of-Thought — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "0ea60f9b2c1ae5c07246994ebde70b537dc6f985c0f8fb0db5e64507d533248c"
+    },
+    "answer-accuracy-and-trace-verifiability": {
+      "file": "assets/social/answer-accuracy-and-trace-verifiability.png",
+      "title": "Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning",
+      "status": "Preprint",
+      "width": 1200,
+      "height": 630,
+      "bytes": 53277,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Measuring Answer Accuracy",
+        "and Trace Verifiability in",
+        "Mathematical Reasoning"
+      ],
+      "alt": "Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning — Preprint. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "c4db3fbac962a39935c878e3d28c7d86822c1e4a4597ccb7a374d2a6c924474b"
+    },
+    "additive-process-rewards": {
+      "file": "assets/social/additive-process-rewards.png",
+      "title": "Why Additive Process Rewards Wash Out in Group-Normalized Reinforcement Learning — and What It Takes to Measure It",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 62052,
+      "titleFontSize": 51,
+      "titleLines": [
+        "Why Additive Process Rewards",
+        "Wash Out in",
+        "Group-Normalized",
+        "Reinforcement Learning — and",
+        "What It Takes to Measure It"
+      ],
+      "alt": "Why Additive Process Rewards Wash Out in Group-Normalized Reinforcement Learning — and What It Takes to Measure It — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "44f8d131a29ca117b8b81bb1b236530920e0c979133bc7cf75bdd3ea6b64ed05"
+    },
+    "same-family-halo": {
+      "file": "assets/social/same-family-halo.png",
+      "title": "The Same-Family Halo: A Gold-Free Audit of Source-Dependent Agreement in LLM Silver Labeling",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 56795,
+      "titleFontSize": 53,
+      "titleLines": [
+        "The Same-Family Halo: A",
+        "Gold-Free Audit of",
+        "Source-Dependent",
+        "Agreement in LLM",
+        "Silver Labeling"
+      ],
+      "alt": "The Same-Family Halo: A Gold-Free Audit of Source-Dependent Agreement in LLM Silver Labeling — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "514de6507366969f0017f5b231ace5833df49a8053ecbcb1364832233eefd61e"
+    },
+    "high-load-call-categorization": {
+      "file": "assets/social/high-load-call-categorization.png",
+      "title": "High-Load Budgeted Categorization of Customer Care Calls: An Encoder-LLM Cascade Solution",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 57675,
+      "titleFontSize": 55,
+      "titleLines": [
+        "High-Load Budgeted",
+        "Categorization of Customer",
+        "Care Calls: An Encoder-LLM",
+        "Cascade Solution"
+      ],
+      "alt": "High-Load Budgeted Categorization of Customer Care Calls: An Encoder-LLM Cascade Solution — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "2b98ef948f97b88ba05acf1fae8fbb56bc5c3b270298698e316c59659a8fbe9f"
+    },
+    "clusters-are-proposals": {
+      "file": "assets/social/clusters-are-proposals.png",
+      "title": "Clusters Are Proposals: Discovering Hidden Subcategories in Pre-Categorized Text",
+      "status": "Pending review",
+      "width": 1200,
+      "height": 630,
+      "bytes": 51402,
+      "titleFontSize": 56,
+      "titleLines": [
+        "Clusters Are Proposals:",
+        "Discovering Hidden",
+        "Subcategories in",
+        "Pre-Categorized Text"
+      ],
+      "alt": "Clusters Are Proposals: Discovering Hidden Subcategories in Pre-Categorized Text — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "fc86f2978c0db2c911308416478197b777ee69ce617dd2b70e72b6a0311a1c75"
+    },
+    "telegrapher": {
+      "file": "assets/social/telegrapher.png",
+      "title": "Telegrapher",
+      "status": "",
+      "width": 1200,
+      "height": 630,
+      "bytes": 33804,
+      "titleFontSize": 76,
+      "titleLines": [
+        "Telegrapher"
+      ],
+      "alt": "Telegrapher — Research Collaboration. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "25a883fcc777d30fe89d64135a6aa50c4f51b895f38d84097981d64f2250feda"
+    },
+    "skillfed": {
+      "file": "assets/social/skillfed.png",
+      "title": "SkillFed",
+      "status": "",
+      "width": 1200,
+      "height": 630,
+      "bytes": 30497,
+      "titleFontSize": 76,
+      "titleLines": [
+        "SkillFed"
+      ],
+      "alt": "SkillFed — Agent Tooling. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "4aeb809fe02a5819e0f631202d4f147b16f5bb54d9cc9ace47127ed313d53065"
+    }
+  }
+}

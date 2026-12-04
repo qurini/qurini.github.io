@@ -1,20 +1,21 @@
+import { renderDeepSpatial } from '../assets/spatial-deep/renderers.mjs';
 const src={cad:'https://www.omnieda.com/omnicad/',views:'https://phai-lab.github.io/ViewNext/',mech:'https://omnimech.dev/',rac:'https://world-snapshot.github.io/RAC/'};
 const note=t=>'<p class="sd-note">'+t+'</p>';
 const btn=(v,t,active=false)=>'<button type="button" data-choice="'+v+'" aria-pressed="'+active+'">'+t+'</button>';
 const svg=(title,body)=>'<svg viewBox="0 0 660 300" role="img" aria-label="'+title+'">'+body+'</svg>';
 const wrap=(slug,title,body)=>'<section class="spatial-demo" data-spatial-demo="'+slug+'" aria-label="'+title+'"><div class="sd-head"><span class="sd-eyebrow">Explore the idea</span><h3>'+title+'</h3></div>'+body+'<noscript><p class="sd-note">The initial example and source links remain available. Enable JavaScript to change the controls.</p></noscript></section>';
-export function renderSpatialDemo(slug){
+function renderLegacySpatial(slug){
 if(slug==='omnicad') return wrap(slug,'Look beyond the silhouette',
 '<p>Choose a question to guide your inspection, then open the released 3D examples. Rotate an assembly and compare its parts and connections.</p>'+
 '<div class="sd-switches" role="group" aria-label="Assembly evidence lens">'+btn('identity','Which parts?',true)+btn('pose','Where do they go?')+btn('mates','How do they connect?')+'</div>'+
 '<div class="sd-insight" aria-live="polite" data-lens><strong>Identity: count instances, not just shapes.</strong><p>Repeated copies share geometry but need separate positions and relationships. The official ColorView results report 95.1% average identification for non-repeated components, versus 26.4% for repeated instances.</p></div>'+
-'<div class="sd-embed" data-viewer><img src="'+src.cad+'public/media/overview.png" alt="Released OmniCAD examples of industrial assemblies" loading="lazy"><button type="button" data-load-viewer>Open interactive 3D examples</button></div>'+
+'<div class="sd-embed" data-viewer><img data-zoomable src="'+src.cad+'public/media/overview.png" alt="Released OmniCAD examples of industrial assemblies" loading="lazy"><button type="button" data-load-viewer>Open interactive 3D examples</button></div>'+
 note('Official, precomputed examples. The viewer loads from <a href="'+src.cad+'public/media/qualitative_3d/index.html?v=viewer-v6" target="_blank" rel="noopener">OmniCAD’s project</a>; no inference runs here. Use the direct link if embedding is unavailable.')+
 '<details><summary>Watch the official introduction</summary><video controls playsinline preload="none" src="https://www.omnieda.com/media/omnicad-introduction.mp4">Your browser cannot play this video.</video><p><a href="https://www.omnieda.com/media/omnicad-introduction.mp4">Open released video</a></p></details>');
 if(slug==='viewnext') return wrap(slug,'Travel through a released scene',
 '<p>Compare the input evidence with a generated camera trajectory. Change scenes, play the clip, or scrub to inspect one viewpoint.</p>'+
 '<label class="sd-control" for="viewnext-scene">Scene<select id="viewnext-scene" data-scene><option value="dl3dv">DL3DV · three source views</option><option value="robot">Robot lab · two source views</option><option value="painting">Van Gogh’s Bedroom · one source image</option></select></label>'+
-'<div class="sd-view-grid"><div><h4>Input evidence</h4><div class="sd-inputs" data-inputs>'+[0,1,2].map(i=>'<img src="'+src.views+'v/n_dl3dv_o_165f5af8_in'+i+'.jpg" alt="DL3DV source view '+(i+1)+'" loading="lazy">').join('')+'</div></div><div><h4>Released generated trajectory</h4><video data-video controls playsinline preload="none" poster="'+src.views+'v/n_dl3dv_o_165f5af8_in0.jpg" src="'+src.views+'v/n_dl3dv_o_165f5af8.mp4"></video></div></div>'+
+'<div class="sd-view-grid"><div><h4>Input evidence</h4><div class="sd-inputs" data-inputs>'+[0,1,2].map(i=>'<img data-zoomable src="'+src.views+'v/n_dl3dv_o_165f5af8_in'+i+'.jpg" alt="DL3DV source view '+(i+1)+'" loading="lazy">').join('')+'</div></div><div><h4>Released generated trajectory</h4><video data-video controls playsinline preload="none" poster="'+src.views+'v/n_dl3dv_o_165f5af8_in0.jpg" src="'+src.views+'v/n_dl3dv_o_165f5af8.mp4"></video></div></div>'+
 '<label class="sd-control" for="viewnext-time">Inspect the trajectory <output data-frame>0%</output><input id="viewnext-time" data-scrub type="range" min="0" max="100" value="0" step="1"></label>'+
 '<p data-scene-note aria-live="polite">Three posed source images condition this DL3DV trajectory. The generated video can reveal surfaces absent from an individual input.</p>'+
 note('Media reproduced by direct embedding from the <a href="'+src.views+'">official ViewNeXt project</a>. These are existing outputs; changing the controls does not generate new frames. All playback starts on your action.'));
@@ -31,7 +32,7 @@ if(slug==='omnimech')return wrap(slug,'A plausible shape can miss a dimension',
 '<p>Adjust the hole in this illustrative plate. The drawing asks for a centered hole of diameter 12 mm. Check dimensional agreement separately from the recognizable outline.</p>'+
 '<div class="sd-workbench"><div class="sd-stage">'+svg('Illustrative dimensioned plate with a movable circular hole',
 '<rect x="85" y="65" width="480" height="180" rx="8" fill="#dce8ef" stroke="#284c64" stroke-width="3"/><path d="M325 48V260M70 155H580" stroke="#5e7c8f" stroke-dasharray="6 6"/><circle data-hole cx="325" cy="155" r="36" fill="white" stroke="#1f6f68" stroke-width="4"/><path d="M85 35H565M85 28V45M565 28V45" stroke="#284c64" stroke-width="2"/><text x="325" y="25" text-anchor="middle">80 mm</text><text x="325" y="285" text-anchor="middle" data-dimension>Hole centre x = 40 mm · diameter = 12 mm</text>')+'</div><div class="sd-controls"><label for="omnimech-x">Hole centre x <output data-x-value>40 mm</output><input id="omnimech-x" data-hole-x type="range" min="20" max="60" step="0.5" value="40"></label><label for="omnimech-d">Hole diameter <output data-d-value>12 mm</output><input id="omnimech-d" data-hole-d type="range" min="6" max="20" step="0.5" value="12"></label><button type="button" data-reset-mech>Match the drawing</button><div class="sd-insight" data-mech-check aria-live="polite"><strong>Both dimensions agree.</strong><p>Centre tolerance: ±1 mm. Diameter tolerance: ±0.5 mm.</p></div></div></div>'+
-'<details><summary>See real benchmark representations</summary><img src="'+src.mech+'public/media/benchmark.png" alt="Official OmniMech example linking an engineering drawing, CAD model and rendered views" loading="lazy"><p><a href="'+src.mech+'">Explore the released interactive models</a></p></details>'+
+'<details><summary>See real benchmark representations</summary><img data-zoomable src="'+src.mech+'public/media/benchmark.png" alt="Official OmniMech example linking an engineering drawing, CAD model and rendered views" loading="lazy"><p><a href="'+src.mech+'">Explore the released interactive models</a></p></details>'+
 note('The adjustable plate and tolerances are an illustrative teaching example, not a benchmark sample or a CAD solver. Real benchmark imagery above comes from the official OmniMech project.'));
 if(slug==='omnirouting')return wrap(slug,'Find a route that is connected and clear',
 '<p>Connect the two blue pads without touching the green net. Then increase the required clearance: a path can remain connected while becoming invalid.</p>'+
@@ -59,4 +60,5 @@ if(slug==='oneflow')return wrap(slug,'Watch the shared prefix grow',
 note('Illustrative accounting of input-prefill work only, not measured latency, cost, or live execution. Each increment is newly appended instructions or tool input. Generated response tokens and their processing costs are excluded from this toy accounting. The shared-prefix construction assumes one base model.'));
 return '';
 }
+export function renderSpatialDemo(slug){return renderDeepSpatial(slug,renderLegacySpatial(slug));}
 

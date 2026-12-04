@@ -212,12 +212,13 @@
     "paper": "https://arxiv.org/abs/2608.05539",
     "pdf": "https://arxiv.org/pdf/2608.05539",
     "code": null,
-    "dataset": null,
+    "dataset": "https://huggingface.co/datasets/OmniEDA/OmniMech",
     "bibtex": "@misc{omnimech2026,\n  title={OmniMech: All-in-one Multimodal Mechanical Benchmark for 3D Reconstruction},\n  author={Taiting Lu and Runze Liu and Ziwei Dong and Sisong Bei and Jingying Zeng and Mingjia Wang and Zhenghao Li and Kaiyuan Lin and Yi-Shan Wu and Yangshoudu Zheng and Hongxing Pan and Kai Zhang and Guoliang Shi and Ling Ma and Yifan Yang and Jiaying Lu and Qi He and Sung-Liang Chen and Yi-Chao Chen and Yincheng Jin and Mahanth Gowda},\n  year={2026},\n  eprint={2608.05539},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2608.05539}\n}",
     "sources": [
       "https://arxiv.org/abs/2608.05539",
       "https://omnimech.dev/"
-    ]
+    ],
+    "datasetLabel": "5K dataset release"
   },
   {
     "slug": "omnirouting",
@@ -350,7 +351,7 @@
     "project": "https://world-snapshot.github.io/RAC/",
     "paper": "https://arxiv.org/abs/2603.05925",
     "pdf": "https://arxiv.org/pdf/2603.05925",
-    "code": null,
+    "code": "https://github.com/World-Snapshot/RAC",
     "dataset": null,
     "bibtex": "@misc{rac2026,\n  title={RAC: Rectified Flow Auto Coder},\n  author={Sen Fang and Yalin Feng and Yanxin Zhang and Yihao Quan and Juyi Lin and Yifan Shen and Ziwei Dong and Sisong Bei and Dimitris N. Metaxas},\n  year={2026},\n  eprint={2603.05925},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2603.05925}\n}",
     "sources": [

@@ -1,20 +1,21 @@
 {
   "omnicad": {
+    "related": ["omnimech","omnirouting"],
     "kicker": "From recognizing parts to assembling them",
     "question": "Knowing which parts are present is only the beginning. Can a model put them together?",
-    "why": "Mechanical assemblies demand agreement between identity, position and relationships. A visually plausible arrangement can still place a repeated part incorrectly or connect the wrong components.",
+    "why": "A robotic arm can reuse one library shape at several joints. Each copy needs a distinct identity, pose and set of connections. OmniCAD makes that assembly structure an explicit prediction target.",
     "steps": [
       {
         "title": "Identify instances",
-        "text": "Select components from a library, retaining separate identities for repeated copies."
+        "text": "Recover component instances from a deduplicated library. The released arm explored here uses seven library shapes for ten instances."
       },
       {
         "title": "Recover placement",
-        "text": "Predict each component’s position and orientation from visual and geometric evidence."
+        "text": "Place every instance in the assembly coordinate frame: identifying the right shape does not determine where its copies belong."
       },
       {
         "title": "Recover constraints",
-        "text": "Infer mate relationships, then use visual or conflict feedback to revise the assembly."
+        "text": "Predict the mate graph that connects instances through mechanical relationships. The evaluation scores this structure separately from placement."
       }
     ],
     "findings": [
@@ -42,17 +43,18 @@
     ],
     "media": [
       {
-        "type": "iframe",
-        "url": "https://www.omnieda.com/omnicad/public/media/qualitative_3d/index.html?v=viewer-v6",
+        "type": "model",
+        "url": "https://www.omnieda.com/omnicad/public/media/qualitative_3d/models/case-01_ground_truth.glb",
         "source": "https://www.omnieda.com/omnicad/",
-        "caption": "Released interactive assembly examples; loaded from the official project."
+        "caption": "Released case-01 reference assembly. Geometry remains hosted by the official project; the local workbench adds inspection controls."
       }
     ]
   },
   "viewnext": {
+    "related": ["rac","omnimech"],
     "kicker": "A camera path through a few images",
     "question": "Can a few posed images become a consistent sequence of new viewpoints?",
-    "why": "A novel view must agree with both the scene and the requested camera. A convincing frame alone does not establish a coherent journey through space.",
+    "why": "Moving a camera reveals surfaces absent from the source image. ViewNeXt couples those new views to camera poses and connects sparse anchors into a dense trajectory.",
     "steps": [
       {
         "title": "Condition on posed inputs",
@@ -74,12 +76,12 @@
         "source": "https://phai-lab.github.io/ViewNext/"
       },
       {
-        "title": "More source views improve the reconstruction",
-        "text": "On Mip-NeRF 360, moving from one input view to three improves ViewNeXt’s LPIPS from 0.523 to 0.298 and raises PSNR from 12.33 to 16.36.",
+        "title": "Input evidence improves perceptual agreement",
+        "text": "On Mip-NeRF 360, ViewNeXt’s LPIPS decreases from 0.523 with one source view to 0.298 with three and 0.234 with six; lower is better.",
         "source": "https://phai-lab.github.io/ViewNext/"
       }
     ],
-    "takeaway": "Inspect camera-following and scene consistency alongside pixel and perceptual metrics. The released clips are existing outputs, not live generation.",
+    "takeaway": "Use the camera explorer to connect a generated image to its viewpoint, then inspect the released clips for scene consistency along the whole path.",
     "sourceLinks": [
       {
         "label": "Official project and full comparisons",
@@ -92,9 +94,10 @@
     ]
   },
   "ccpo": {
+    "related": ["additive-process-rewards","oneflow","shopcart"],
     "kicker": "Same observation, different progress",
     "question": "Which past experiences should decide how much credit an action receives?",
-    "why": "Two agents can see the same room after very different histories. Uniformly treating their outcomes as equivalent comparisons can blur productive actions and detours.",
+    "why": "An agent can return to the same countertop after making progress or taking a detour. CCPO uses the history surrounding an observation to decide which peer outcomes form its comparison baseline.",
     "steps": [
       {
         "title": "Find peers",
@@ -106,7 +109,7 @@
       },
       {
         "title": "Credit outcome and progress",
-        "text": "Combine a contextual return residual with a future value change estimated from collected training rollouts."
+        "text": "Add historical return credit to a standardized value change over a short realized continuation, then normalize within the task for the policy update."
       }
     ],
     "findings": [
@@ -138,17 +141,18 @@
     ]
   },
   "omnimech": {
+    "related": ["omnicad","viewnext","rac"],
     "kicker": "A shape must satisfy its drawing",
     "question": "Can a model recover an editable mechanical part, including the dimensions that make it useful?",
-    "why": "A reconstruction can look right while putting a hole in the wrong place. Engineering drawings encode constraints that visual similarity alone does not capture.",
+    "why": "The slotted-seat example specifies its outer dimensions, threaded holes and interior section in different views. Reconstructing the part means making those statements agree in one editable solid.",
     "steps": [
       {
         "title": "Read the drawing",
-        "text": "Recover dimensions, feature callouts and relationships between orthographic views."
+        "text": "Combine orthographic views, section views and feature callouts into a shared geometric specification."
       },
       {
         "title": "Construct a program",
-        "text": "Generate executable CAD operations rather than only a surface approximation."
+        "text": "Produce executable CAD operations whose dimensions and features can be inspected and revised."
       },
       {
         "title": "Check the result",
@@ -180,6 +184,7 @@
     ]
   },
   "omnirouting": {
+    "related": ["omnicad","ccpo","answer-accuracy-and-trace-verifiability"],
     "kicker": "A route must connect—and obey constraints",
     "question": "Can a routing agent preserve electrical intent while producing physically valid connections?",
     "why": "A short path between pads may intersect another net. Avoiding that intersection may require a different corridor or layer, so geometric path finding and electrical correctness must be evaluated together.",
@@ -222,6 +227,7 @@
     ]
   },
   "rac": {
+    "related": ["viewnext","omnimech","what-survives-learned-symbolic-compression"],
     "kicker": "Make decoding a path",
     "question": "What changes when an image decoder can refine its answer over several steps?",
     "why": "A conventional decoder commits to a single mapping from a latent. RAC instead learns a time-dependent flow, giving reconstruction a path that can be traversed and refined.",
@@ -247,7 +253,7 @@
       },
       {
         "title": "One field for two directions",
-        "text": "The paper reports approximately 41% fewer parameters through the bidirectional design. Integration steps still have a computational cost.",
+        "text": "The paper reports approximately 41% fewer parameters through the bidirectional design: encoding and decoding reuse a time-conditioned field.",
         "source": "https://arxiv.org/html/2603.05925v2"
       }
     ],
@@ -264,6 +270,7 @@
     ]
   },
   "oneflow": {
+    "related": ["ccpo","frontier-and-localhost","shopcart"],
     "kicker": "Keep the workflow. Reuse the context.",
     "question": "Does a multi-agent workflow need separate model instances to gain from its decomposition?",
     "why": "When every role uses the same base model, much of the shared task context is processed repeatedly. OneFlow asks how far a single continuing conversation can carry the same workflow.",
@@ -283,13 +290,13 @@
     ],
     "findings": [
       {
-        "title": "A competitive baseline, not a universal winner",
-        "text": "With GPT-4o mini, Table 1 reports HumanEval pass@1 of 91.6±0.8 for OneFlow versus 90.1±0.0 for AFlow; on MATH the values are 53.4±1.4 versus 55.6±0.3.",
+        "title": "Preserve the workflow’s capability",
+        "text": "With GPT-4o mini, the same OneFlow workflow scores 91.6±0.8 HumanEval pass@1 as separate calls and 92.1±0.4 as single-agent execution, over three runs.",
         "source": "https://arxiv.org/html/2601.12307v1"
       },
       {
-        "title": "The scope matters",
-        "text": "The study spans seven benchmarks. Its shared-model simulation argument relies on matching model behavior, visible history, routing and tool conditions.",
+        "title": "Design and execution are separate choices",
+        "text": "The study spans seven benchmarks and evaluates both workflow design and execution style. OneFlow’s designer–critic search balances task performance with the cost of the resulting workflow.",
         "source": "https://arxiv.org/html/2601.12307v1"
       }
     ],

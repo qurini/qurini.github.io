@@ -1,84 +1,101 @@
 # Bennett (Sisong) Bei — research you can explore
 
-Public website: **https://qurini.github.io/**
+[Public website](https://qurini.github.io/) · [Source repository](https://github.com/qurini/qurini.github.io)
 
-Source repository: **https://github.com/qurini/qurini.github.io**
+A static research homepage with 26 public paper records, 26 interactive paper explanations, and two initiative pages. Published and accepted work appears first; public preprints retain their individual status. Each paper page connects an explorable idea to its method, evidence, public sources and citation.
 
-The homepage leads with published and accepted work. All 26 public research records have a local project page, an interactive explanation, a method narrative, source-linked findings, and citation metadata. Two additional pages introduce Telegrapher and SkillFed through controlled demonstrations and link to Bennett's documented contributions. Official project sites remain linked.
+## Run locally
 
-## Start here
+Use Node.js 22 or newer. The normal build needs no package installation.
 
-The homepage's Space, Language, and Agents controls introduce three research questions. Strong starting points for visitors:
+```sh
+node build.mjs
+node check.mjs
+node preview.mjs
+```
 
-- **OmniCAD:** inspect real released 3D assemblies and compare component, pose, and connection evidence.
-- **ShopCART:** predict the next action in an authored shopping session, then explore all 23 published Table 1 rows.
-- **ViewNeXt:** choose released scenes and scrub real generated camera trajectories.
-- **RippleKB:** change a source fact and see which linked statements change.
-- **CCPO:** change a query history and inspect the resulting peer weights and return baseline.
-- **OneFlow:** step through newly appended inputs and compare context-prefill accounting.
+Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/) and keep the preview process running. After editing a source, run the build and check again, then reload the browser. Stop the preview with Ctrl+C.
 
-Other pages include constraint-aware routing, source-fidelity checks, reward-normalization calculators, classification cascades, and transparent peer-review simulations.
+Use the preview server instead of opening `dist/index.html` as a file: links and browser modules use site-root paths. `dist/` is generated output; edit the sources below.
 
-**Telegrapher** follows facts and relationships through a compact rewrite. **SkillFed** follows a documented task through catalogue matches and back to their publishers. Both pages offer play, step and reset controls; neither calls a live model. The homepage's three scenes are also animated on request. Animation pauses when its explanation leaves view or the tab is hidden, and reduced-motion preferences remove continuous transitions.
+## Find the right source
 
-## Make a small edit
-
-| What to change | File |
+| Change | File or folder |
 | --- | --- |
-| Name, public email, profile links, canonical domain | `content/profile.json` |
-| Publication title, author order, status, resources, BibTeX | `content/publications.json` |
-| Per-paper story, source-linked findings, takeaway | `content/enrichments-spatial.json`, `enrichments-language.json`, `enrichments-systems.json` |
-| Patent grants and application records | `content/patents.json` |
-| Shared page structure | `build.mjs` |
-| Homepage wording, selected experiences and illustrations | `modules/homepage.mjs`, `modules/project-art.mjs` |
-| Telegrapher and SkillFed metadata and explanations | `content/initiatives.json`, `modules/initiatives.mjs`, `assets/initiatives.js` |
-| Homepage playground | `modules/home-lab.mjs`, `assets/home-lab.js` |
-| Demo HTML | `modules/render-*.mjs` |
-| Demo interactions and calculations | `assets/demos-*.js` |
-| Layout and colors | `assets/experience.css`, `assets/home-lab-refined.css`, `assets/initiatives*.css`, and each `assets/demos-*.css` |
+| Name, public contact links, canonical domain | `content/profile.json` |
+| Paper title, authors, status, public resources, BibTeX | `content/publications.json` |
+| Each paper's question, method, findings, takeaway and related reading | `content/enrichments-spatial.json`, `content/enrichments-language.json`, `content/enrichments-systems.json` |
+| Patent grants and published application records | `content/patents.json` |
+| Telegrapher and SkillFed descriptions and contribution sources | `content/initiatives.json` |
+| Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
+| Shared page layout, metadata and output routes | `build.mjs` |
+| Homepage's three animated examples | `modules/home-lab.mjs`, `assets/home-lab.js` |
+| Initiative walkthroughs | `modules/initiatives.mjs`, `assets/initiatives.js` |
+| Paper demo markup | `modules/render-*.mjs`; deeper spatial markup in `assets/spatial-deep/renderers.mjs` |
+| Paper interactions and calculations | `assets/demos-*.js`, `assets/systems-deep/`, `assets/spatial-deep/` |
+| Shared styles | `assets/style.css`, `assets/revamp.css`, `assets/experience.css` |
+| Scoped demo and homepage styles | `assets/demos-*.css`, `assets/home-lab-refined.css`, `assets/initiatives*.css` |
+| Share images | `assets/social/`, generated by `scripts/social_cards.py` |
 
-The style in `assets/style.css` supplies the base components. `revamp.css` supplies the original component layout; `experience.css` refines the shared editorial layout. Each demo stylesheet is scoped to its component and loaded only on the relevant pages. Large media remain optional.
+For a wording or publication-status update, change the relevant JSON first. Keep the public source URL beside each factual finding. If a paper title or status changes, regenerate its share image as well.
 
-Edit sources, not `dist`: the build recreates the website from source. Adding a new paper also requires its story/demo and updating the expected catalogue counts at the top of `check.mjs`.
+To add a paper, give it a unique slug in `content/publications.json`, add its narrative and interactive explanation in the appropriate family, and choose its related-reading slugs. Update the expected catalogue totals in `check.mjs`. The share-image generator also has a catalogue-count assertion, per-paper accent colors and original artwork branches to extend. Build, check and inspect the new page before publishing.
 
-## Preview on your computer
+## What the demos do
 
-Install Node.js 22 or newer if it is not already installed. No package installation is needed.
+- **Spatial work:** OmniCAD loads a released assembly with component selection and an exploded view. OmniMech pairs a real engineering drawing with its reference solid and a separate dimension exercise. ViewNeXt connects released camera poses, reconstructed points and generated images, with additional source/video comparisons. OmniRouting teaches connectivity, layer separation and clearance. RAC shows a reversible field alongside reported comparisons.
+- **Agent behavior:** CCPO explores contextual peer weights and an actual released evaluation trace; OneFlow compares input-prefill accounting for separate calls and one continuing conversation.
+- **Language and reliability:** Guided examples expose preserved facts, relation paths, checker decisions, conditional error models, reward normalization and conversation-analysis stages.
+- **Systems:** ShopCART combines an authored shopping session with all 23 rows of its published Table 1. The market and peer-review pages separate illustrative simulations from the papers' reported results.
+- **Initiatives:** Telegrapher follows information through two compact rewrites. SkillFed walks through a documented public catalogue example and links back to its publishers.
 
-1. Open a terminal in the repository folder.
-2. Run `node build.mjs`.
-3. Run `node check.mjs`.
-4. Run `node preview.mjs`.
-5. Open http://127.0.0.1:4173/ and keep the terminal open while previewing.
+The examples run in the browser; there is no model inference, private endpoint, analytics service or database. Every authored example is distinguished from released media or reported measurements.
 
-Do not open `dist/index.html` directly as a file: the site uses root-relative links.
+Three.js and its required addons are vendored locally under the MIT license. They load only when a visitor requests a 3D workbench. Research geometry, images, videos and trace data stay on their official hosts, apart from the credited local OmniCAD overview image. See [ASSET_CREDITS.md](ASSET_CREDITS.md).
 
-## Publish an update
+Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 
-Commit and push the source changes to `main`. The **Publish research homepage** GitHub Actions workflow builds the site, checks it, and deploys `dist` to GitHub Pages. No third-party API keys, database, or paid inference service are required.
+Playback is opt-in, with pause, step or reset controls where applicable. Reduced-motion settings remove continuous transitions; the paper walkthroughs provide discrete states. Spatial tours pause when their active visual leaves view, and manual viewer interaction takes control. Explicit spatial resource loads have a 30-second deadline, including response bodies, and return to a retry state on failure. Native images and videos use browser-managed loading.
 
-If an update fails, open the repository's **Actions** tab and select the latest run. A failed build/check leaves the preceding published site in place. Fix the reported problem and push again. To undo a published change, revert its commit and push the revert.
+## Update share images — optional
 
-For a custom domain, configure the domain in GitHub Pages, update `siteUrl` in `content/profile.json`, and add the appropriate `CNAME` build output. The current address is the GitHub-provided domain.
+The checked-in PNG images already work with the Node build. Python is needed only to regenerate them.
 
-## Evidence and demonstration policy
+```sh
+python -m pip install Pillow
+python scripts/social_cards.py
+node build.mjs
+node check.mjs
+```
 
-Published numerical results link to their public paper or official project table. Authored interactions are labeled as illustrations and compute locally; they do not call a model or claim to reproduce a training run. Released videos and the OmniCAD 3D viewer load from their official project sites only when needed. ViewNeXt playback and video seeking begin on user action.
+The generator currently uses Windows-installed Segoe UI, Georgia and Consolas fonts. On another operating system, first adapt `FONT` and the font-name mapping in the script to locally available fonts. No font files are distributed with the site.
 
-Keep method illustrations separate from empirical results when editing. Preserve exact metric names, model/training settings, source versions, and author order. For example, ShopCART action accuracy and purchase F1 answer different questions. OneFlow's toy accounting concerns newly appended input, excluding response generation costs.
+It writes original 1200 × 630 conceptual cards and `assets/social/manifest.json`, which records titles, dimensions and hashes. Review the generated PNGs after changing a title, status or illustration. The ordinary GitHub Pages build copies these images; it does not run Python.
 
-The source includes public papers and preprints only. No local review files, rebuttals, hidden manuscript revisions, credentials, or private submission details are included. Publication status follows the owner's confirmed status and accessible publication records: ShopCART is published at ACL 2026; OmniCAD is accepted at AAAI 2027; The Architecture of Errors is accepted at COLM 2026 CBW. The original answer/trace paper uses the neutral Preprint label. Related earlier and later compression records are cross-linked.
+## Validate an edit
 
-Patents are grouped by title: seven granted U.S. patents and eighteen published application documents in twelve display groups. Groups without a grant are labeled “Published — pending review.” These are not asserted to be twelve legal patent families or twenty-five separate inventions.
+`node check.mjs` checks the generated catalogue, local routes and assets, unique identifiers, control-label references, citation metadata, structured data and public exports. It performs no network calls and does not exercise browser controls.
 
-The full Scholar and LinkedIn profiles could not be retrieved during catalogue assembly; paper metadata was checked against public papers and official projects. Current employer and job title are intentionally unspecified. Add newly accepted or missing work in the public catalogue as appropriate.
+For a changed page, also inspect it in a browser:
 
-## Checks completed
+1. Check the initial view and the narrow layout at 390 and 320 pixels.
+2. Use the controls with a mouse and keyboard; check reset and focus after loading.
+3. Start and pause playback, scroll away, and try a reduced-motion setting.
+4. Open the reported source and confirm the metric, version and comparison still match.
+5. For remote media, test both a successful load and the visible retry/source-link fallback.
 
-- Static checks of every page, local link, image reference, unique identifier, citation, metadata field, and public catalogue export.
-- Browser interactions exercised across all 26 paper explainers; source math independently checked at control boundaries.
-- Desktop inspection plus all 26 pages checked at phone widths of 390 and 320 pixels.
-- Official OmniCAD iframe loads; ViewNeXt media and queued seek work.
-- Search/filter recovery, keyboard-accessible controls, navigation, citations, reduced-motion styling, and mobile page overflow checked.
+Development checks have included desktop and phone-width visual passes, real OmniCAD/OmniMech/ViewNeXt loading, arithmetic boundary checks, and injected stalled-download and partial-viewer failures. These are separate from the repeatable static checker; repeat the relevant browser checks after a change.
 
-Some official media remain hosted by their original projects; their availability can change independently. Direct official links remain available. See `ASSET_CREDITS.md` for provenance.
+## Publish
+
+Push the reviewed source changes to `main`. The [Publish research homepage workflow](.github/workflows/pages.yml) builds, checks and deploys `dist/` to GitHub Pages. It requires no application API keys or paid inference service.
+
+If a run fails, inspect the repository's **Actions** tab. The preceding deployment remains available when the build or check fails. Fix the source and push again; to undo a published change, revert its commit and push the revert.
+
+The current address is the GitHub-provided domain. A custom domain also requires the GitHub Pages domain setting, an updated `siteUrl` in `content/profile.json`, and an appropriate `CNAME` in the build output.
+
+## Keep the evidence clear
+
+Preserve author order, exact metric names, model/training conditions and public source versions. Publication status must follow a public record or the author's confirmed acceptance, rather than the existence of a preprint. A constructed example is not a measured benchmark result. For example, ShopCART action accuracy differs from purchase F1; OneFlow's toy accounting excludes response-generation costs.
+
+Use public research material in this repository. Keep credentials, reviews, submission records and unpublished manuscript revisions outside it. Patent display groups are organized by title; they are not assertions of legal family membership or a count of distinct inventions.

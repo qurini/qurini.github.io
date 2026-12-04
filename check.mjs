@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { createHash } from 'node:crypto';
 
 // Validate the exported site, independently of the generator. No network calls.
 // These counts describe the reviewed catalogue; update them when adding work.
@@ -56,6 +57,70 @@ function publicURL(value, context) {
   } catch { check(false, `${context}: malformed URL`); return null; }
 }
 
+// Read the actual PNG container, rather than trusting its filename or manifest.
+function pngInfo(file, context) {
+  check(fs.existsSync(file), `${context}: missing PNG`);
+  if (!fs.existsSync(file)) return null;
+  const bytes = fs.readFileSync(file);
+  const signature = Buffer.from([137,80,78,71,13,10,26,10]);
+  check(bytes.length >= 33 && bytes.subarray(0,8).equals(signature), `${context}: invalid PNG signature`);
+  if (bytes.length < 33 || !bytes.subarray(0,8).equals(signature)) return null;
+  check(bytes.readUInt32BE(8) === 13 && bytes.toString('ascii',12,16) === 'IHDR', `${context}: missing PNG image header`);
+  const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
+  let offset=8,headers=0,dataBytes=0,ended=false;
+  while(offset+12<=bytes.length){
+    const length=bytes.readUInt32BE(offset),type=bytes.toString('ascii',offset+4,offset+8),end=offset+length+12;
+    if(end>bytes.length){check(false,`${context}: truncated PNG chunk`);break;}
+    if(type==='IHDR')headers++;
+    if(type==='IDAT')dataBytes+=length;
+    if(type==='IEND'){ended=true;check(length===0&&end===bytes.length,`${context}: invalid PNG ending`);break;}
+    offset=end;
+  }
+  check(headers===1&&dataBytes>0&&ended,`${context}: incomplete PNG image data`);
+  return {bytes,width,height,sha256:createHash('sha256').update(bytes).digest('hex')};
+}
+
+function checkSocialAssets(profile,papers,initiatives){
+  const manifest=readJSON('assets/social/manifest.json');
+  const expectedCards=new Map([
+    ['home',{title:profile.name,status:''}],
+    ...papers.map(p=>[p.slug,{title:p.title,status:p.status+(p.venue?` · ${p.venue}`:'')}]),
+    ...initiatives.map(p=>[p.slug,{title:p.name,status:''}])
+  ]);
+  const cards=manifest.cards||{};
+  check(isDeepStrictEqual(Object.keys(cards).sort(),[...expectedCards.keys()].sort()),'Social cards: missing or unrecognized page card');
+  check(isDeepStrictEqual(manifest.dimensions,[1200,630]),'Social cards: declared dimensions differ from 1200×630');
+  const sourceFiles=fs.readdirSync(path.join(root,'assets/social')).filter(f=>f.endsWith('.png')).sort();
+  check(isDeepStrictEqual(sourceFiles,[...expectedCards.keys()].map(k=>k+'.png').sort()),'Social cards: source PNG inventory contains missing or orphan images');
+  const exportedFiles=fs.readdirSync(path.join(dist,'assets/social')).filter(f=>f.endsWith('.png')).sort();
+  check(isDeepStrictEqual(exportedFiles,sourceFiles),'Social cards: exported PNG inventory is incomplete or contains unlisted images');
+  check(isDeepStrictEqual(readJSON('dist/assets/social/manifest.json'),manifest),'Social cards: exported manifest is stale');
+  const actual=new Map();let total=0;
+  for(const [slug,expectedCard]of expectedCards){
+    const card=cards[slug];if(!card)continue;
+    const context=`Social card ${slug}`;
+    check(card.title===expectedCard.title,`${context}: title differs from public catalogue`);
+    check(card.status===expectedCard.status,`${context}: status or venue differs from public catalogue`);
+    check(card.file===`assets/social/${slug}.png`,`${context}: destination does not match page identity`);
+    check(Array.isArray(card.titleLines)&&card.titleLines.join(' ').replace(/\s+/g,' ').trim()===expectedCard.title.replace(/\s+/g,' ').trim(),`${context}: laid-out title omits or changes words`);
+    check(Number.isFinite(card.titleFontSize)&&card.titleFontSize>=40,`${context}: declared title text is too small for sharing`);
+    check(nonempty(card.alt)&&card.alt.includes(expectedCard.title),`${context}: missing title in alternative text`);
+    const png=pngInfo(path.join(root,'assets/social',slug+'.png'),context);
+    if(!png)continue;
+    check(png.width===1200&&png.height===630,`${context}: actual PNG must be 1200×630`);
+    check(card.width===png.width&&card.height===png.height,`${context}: manifest dimensions do not match image`);
+    check(card.bytes===png.bytes.length,`${context}: manifest byte count does not match image`);
+    check(card.sha256===png.sha256,`${context}: image checksum differs from approved manifest`);
+    check(png.bytes.length<=512*1024,`${context}: image exceeds 512 KiB`);
+    const exported=path.join(dist,'assets/social',slug+'.png');
+    check(fs.existsSync(exported),`${context}: absent from exported site`);
+    if(fs.existsSync(exported))check(png.bytes.equals(fs.readFileSync(exported)),`${context}: exported image is stale`);
+    total+=png.bytes.length;actual.set(slug,{...card,...png});
+  }
+  check(total<4*1024*1024,'Social cards: combined image size exceeds the 4 MiB delivery budget');
+  return {cards:actual,total};
+}
+
 function run() {
   const profile = readJSON('content/profile.json');
   const papers = readJSON('content/publications.json');
@@ -89,6 +154,19 @@ function run() {
   }
   check(nonempty(profile.name) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email), 'Profile: name or email missing/invalid');
   publicURL(profile.linkedin, 'Profile LinkedIn'); publicURL(profile.scholar, 'Profile Scholar');
+  const site=publicURL(profile.siteUrl,'Profile site URL');
+  const social=checkSocialAssets(profile,papers,initiatives);
+  const enrichmentSources=['language','spatial','systems'].map(group=>readJSON(`content/enrichments-${group}.json`));
+  const enrichments=Object.assign({},...enrichmentSources),paperSlugs=new Set(papers.map(p=>p.slug));
+  for(const p of papers){
+    const related=enrichments[p.slug]?.related;
+    check(Array.isArray(related)&&related.length>0&&related.length<=3,`${p.slug}: expected one to three curated related papers`);
+    if(Array.isArray(related)){
+      unique(related,`${p.slug}: duplicate related destination`);
+      for(const slug of related)check(slug!==p.slug&&paperSlugs.has(slug),`${p.slug}: related destination ${slug} is missing or self-referential`);
+    }
+    if(p.relatedVersion)check(p.relatedVersion.slug!==p.slug&&paperSlugs.has(p.relatedVersion.slug),`${p.slug}: invalid related-version destination`);
+  }
 
   const groups = patents.groups;
   unique(groups.map(g => g.id), 'Patents: duplicate group ID');
@@ -131,13 +209,33 @@ function run() {
     check(canonical.length === 1, `${label(file)}: expected one canonical URL`);
     const url = publicURL(canonical[0]?.attrs.href, `${label(file)} canonical`);
     if (url) check(meta('og:url') === url.href, `${label(file)}: Open Graph URL and canonical disagree`);
+    for(const key of ['og:type','og:title','og:description','og:url','og:image','og:image:width','og:image:height','og:image:alt','twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt']){
+      const entries=parsed.filter(t=>t.name==='meta'&&(t.attrs.name===key||t.attrs.property===key));
+      check(entries.length===1&&nonempty(entries[0]?.attrs.content),`${label(file)}: expected exactly one nonempty ${key}`);
+    }
+    check(meta('og:title')===decode(title)&&meta('twitter:title')===decode(title),`${label(file)}: social and browser titles disagree`);
+    check(meta('og:description')===meta('description')&&meta('twitter:description')===meta('description'),`${label(file)}: social descriptions disagree with page description`);
+    check(meta('twitter:card')==='summary_large_image',`${label(file)}: incorrect Twitter card format`);
+    check(meta('og:image')===meta('twitter:image'),`${label(file)}: Open Graph and Twitter point to different previews`);
+    if(url&&site)check(url.origin===site.origin,`${label(file)}: canonical origin differs from profile site URL`);
     for (const img of parsed.filter(t => t.name === 'img')) check('alt' in img.attrs, `${label(file)}: image missing alt attribute`);
-    documents.set(path.resolve(file), { file, text, tags: parsed, ids: new Set(ids), canonical: url });
+    documents.set(path.resolve(file), { file, text, tags: parsed, ids: new Set(ids), canonical: url, meta, title:decode(title),structured:[] });
   }
   const home = documents.get(path.join(dist, 'index.html'));
   check(Boolean(home), 'Output: missing homepage');
   if (!home?.canonical) throw new Error('Cannot resolve links without a valid homepage canonical URL');
   const origin = home.canonical.origin;
+  function checkSocialRoute(doc,slug,isPaper,title){
+    const card=social.cards.get(slug),context=label(doc.file);
+    check(Boolean(card),`${context}: no social asset for route`);if(!card)return;
+    const image=publicURL(doc.meta('og:image'),`${context} preview`);
+    if(image)check(image.href===new URL('/'+card.file,origin).href,`${context}: preview belongs to a different page`);
+    check(Number(doc.meta('og:image:width'))===card.width&&Number(doc.meta('og:image:height'))===card.height,`${context}: advertised preview dimensions differ from PNG`);
+    check(doc.meta('og:type')===(isPaper?'article':'website'),`${context}: incorrect social page type`);
+    check(doc.title.includes(title),`${context}: page title omits its paper or project name`);
+    check(doc.meta('og:image:alt')?.includes(title)&&doc.meta('twitter:image:alt')?.includes(title),`${context}: social image alternatives omit the page identity`);
+  }
+  checkSocialRoute(home,'home',false,profile.name);
 
   function resolveLink(value, from, source) {
     if (value.startsWith('mailto:')) { check(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+/.test(value), `${source}: invalid email link`); return; }
@@ -168,6 +266,7 @@ function run() {
     for (const match of doc.text.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
       try {
         const data = JSON.parse(match[1]);
+        doc.structured.push(data);
         check(data['@context'] === 'https://schema.org' && nonempty(data['@type']), `${label(doc.file)}: malformed structured data`);
         if (data['@type'] === 'Person') check(data.name === profile.name && data.email === profile.email && data.url === origin, `${label(doc.file)}: Person metadata disagrees with profile`);
       } catch { check(false, `${label(doc.file)}: invalid JSON-LD`); }
@@ -179,23 +278,41 @@ function run() {
     const doc = documents.get(path.join(dist, 'projects', p.slug, 'index.html'));
     check(Boolean(doc), `Output: missing project ${p.slug}`);
     if (!doc) continue;
+    checkSocialRoute(doc,p.slug,true,p.title);
     check(doc.tags.some(t => ["data-language-demo", "data-spatial-demo", "data-systems-demo"].some(k => k in t.attrs)), `${p.slug}: missing interactive explainer`);
     check(doc.canonical?.pathname === `/projects/${p.slug}/`, `${p.slug}: canonical path does not match project`);
     const citations = name => doc.tags.filter(t => t.name === 'meta' && t.attrs.name === name).map(t => t.attrs.content);
+    for(const key of ['citation_title','citation_publication_date',...(p.pdf?['citation_pdf_url']:[])])check(citations(key).length===1,`${p.slug}: duplicate or missing ${key}`);
     check(isDeepStrictEqual(citations('citation_author'), p.authors), `${p.slug}: scholarly author metadata differs from catalogue`);
     check(citations('citation_title')[0] === p.title, `${p.slug}: scholarly title metadata differs from catalogue`);
     check(citations('citation_publication_date')[0] === String(p.year), `${p.slug}: scholarly year metadata differs from catalogue`);
     if (p.pdf) check(citations('citation_pdf_url')[0] === p.pdf, `${p.slug}: scholarly PDF metadata differs from catalogue`);
+    const articles=doc.structured.filter(s=>s['@type']==='ScholarlyArticle');
+    check(articles.length===1,`${p.slug}: expected exactly one ScholarlyArticle`);
+    if(articles.length===1){
+      const a=articles[0];
+      check(a.name===p.title&&a.headline===p.title,`${p.slug}: structured article title differs from catalogue`);
+      check(a.description===p.summary,`${p.slug}: structured article description differs from catalogue`);
+      check(a.url===doc.canonical?.href,`${p.slug}: structured article URL differs from canonical`);
+      check(Array.isArray(a.author)&&a.author.every(x=>x['@type']==='Person')&&isDeepStrictEqual(a.author.map(x=>x.name),p.authors),`${p.slug}: structured authors or author order differ from catalogue`);
+      check([p.paper,p.project].filter(Boolean).includes(a.sameAs),`${p.slug}: structured article identity does not resolve to its public source`);
+      if(p.pdf)check(a.encoding?.['@type']==='MediaObject'&&a.encoding.contentUrl===p.pdf&&a.encoding.encodingFormat==='application/pdf',`${p.slug}: structured PDF resource differs from catalogue`);
+      if(a.datePublished)check(String(a.datePublished).startsWith(String(p.year)),`${p.slug}: structured publication year differs from catalogue`);
+    }
+    for(const slug of enrichments[p.slug]?.related||[])check(doc.tags.some(t=>t.name==='a'&&t.attrs.href===`/projects/${slug}/`),`${p.slug}: curated related paper ${slug} is not linked in output`);
   }
   for (const item of initiatives) {
     const doc = documents.get(path.join(dist, 'projects', item.slug, 'index.html'));
     check(Boolean(doc), `Output: missing initiative ${item.slug}`);
     if (!doc) continue;
+    checkSocialRoute(doc,item.slug,false,item.name);
+    check(!doc.structured.some(s=>s['@type']==='ScholarlyArticle')&&!doc.tags.some(t=>t.name==='meta'&&t.attrs.name?.startsWith('citation_')),`${item.slug}: initiative incorrectly marked as a scholarly paper`);
     check(doc.canonical?.pathname === `/projects/${item.slug}/`, `${item.slug}: initiative canonical path mismatch`);
     check(doc.tags.some(t => t.attrs['data-initiative-demo'] === item.slug), `${item.slug}: missing initiative explanation`);
     for (const control of ['data-story-play', 'data-story-next', 'data-story-reset']) check(doc.tags.some(t => t.name === 'button' && control in t.attrs), `${item.slug}: missing ${control} control`);
     check(doc.text.includes(item.roleSource), `${item.slug}: missing contribution source`);
   }
+  check(home.structured.filter(s=>s['@type']==='Person').length===1&&!home.structured.some(s=>s['@type']==='ScholarlyArticle'),'Homepage: expected one Person and no ScholarlyArticle');
   for (const file of files.filter(f => f.endsWith('.css'))) {
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) resolveLink(match[1], file, `${label(file)} url()`);
   }
@@ -223,7 +340,7 @@ function run() {
     const isVendoredLibrary=label(file).startsWith('assets/spatial-deep/vendor/');
     check(!/\[ANON-CONCURRENT\]|OWNER-INSERT/.test(text) && (isVendoredLibrary || !/\bTODO\b|\bTBD\b/.test(text)), `${label(file)}: unresolved draft marker in public output`);
   }
-  return { htmlPages: htmlFiles.length, localProjects: outputProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
+  return { htmlPages: htmlFiles.length, localProjects: outputProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, socialCards:social.cards.size,socialBytes:social.total,patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
 }
 
 try {

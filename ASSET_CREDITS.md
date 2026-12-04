@@ -1,21 +1,42 @@
 # Asset and evidence credits
 
-## Official project media
+This site combines original explanations with public research outputs. Reported results link to their paper or official project table; conceptual controls and illustrations are labeled separately. The site does not run the research models or regenerate their released outputs.
 
-- OmniCAD overview image: https://www.omnieda.com/omnicad/public/media/overview.png, from the coauthored [OmniCAD project](https://www.omnieda.com/omnicad/). A local copy is used on the homepage.
-- OmniCAD interactive assembly viewer: https://www.omnieda.com/omnicad/public/media/qualitative_3d/index.html?v=viewer-v6. Embedded on request from the official project.
-- OmniCAD introduction: https://www.omnieda.com/media/omnicad-introduction.mp4. Directly embedded, user-controlled playback.
-- ViewNeXt source images and generated videos: the public `v/` media collection at https://phai-lab.github.io/ViewNext/. These are released outputs, directly embedded with scene controls; the homepage does not regenerate them.
-- OmniMech benchmark illustration: embedded from https://omnimech.dev/. The adjustable plate is an independent authored teaching example.
+## Browser library
 
-These media remain credited to their original authors. Hosting this homepage does not change their original licenses. Public papers, code, datasets, and patents retain their original rights and citation instructions.
+The local 3D workbenches use **Three.js r170 (0.170.0)** and the matching `OrbitControls`, `GLTFLoader` and `BufferGeometryUtils` addons from the [Three.js project](https://github.com/mrdoob/three.js/tree/r170). Addon import paths have been adapted for the local module layout.
 
-## Original explanatory material
+These files are in `assets/spatial-deep/vendor/`. Their **MIT license**, including the copyright notice for the Three.js authors, is retained in [assets/spatial-deep/vendor/LICENSE](assets/spatial-deep/vendor/LICENSE). The library is loaded on demand; the workbench interface and loading code are original site code. The Three.js license does not relicense the research assets below.
 
-The homepage assembly, text-compression example, reward arithmetic, paper illustrations and interaction interfaces were authored for this site. All illustrative scenarios are labeled; none are presented as new benchmark measurements. All measured values have linked sources in `content/enrichments-*.json` or in the demo itself.
+## Released research media and data
 
-The Telegrapher project page uses two original teaching examples about a refund condition and parent relations. Its project description and contribution statement link to [Telegrapher](https://telegrapher.ai/about/) and [Sisong Bei's project profile](https://telegrapher.ai/people/sisong-bei/). The SkillFed walkthrough uses the three matches in [SkillFed's public monorepo example](https://skillfed.io/); each match links to its catalogue entry and originating repository. The contribution statement follows [SkillFed's About page](https://skillfed.io/about). These are explanations with local controls, not live retrieval or inference results.
+| Work | Official source used | How it appears here |
+| --- | --- | --- |
+| OmniCAD | [Project](https://www.omnieda.com/omnicad/), [overview image](https://www.omnieda.com/omnicad/public/media/overview.png) | The overview has a credited local copy at `assets/images/omnicad-overview.png`. |
+| OmniCAD | [Reference assembly GLB](https://www.omnieda.com/omnicad/public/media/qualitative_3d/models/case-01_ground_truth.glb), [reference rendering](https://www.omnieda.com/omnicad/public/media/qualitative_3d/reference_views/case-01_v01.png) | The local Three.js interface fetches the released geometry on request. Colors, selection and the exploded display are site presentation choices, not model predictions or inferred mates. |
+| OmniCAD | [Official introduction](https://www.omnieda.com/media/omnicad-introduction.mp4) | Direct video embedding with native, user-controlled playback. |
+| OmniMech | [Project](https://omnimech.dev/), [case 01 drawing](https://omnimech.dev/drawings/case-01.png), [reference solid](https://omnimech.dev/models/case-01-gt.glb) | The drawing is linked and displayed remotely; the solid loads into the local workbench on request. The lightweight loading illustration and adjustable plate are separate original examples. |
+| ViewNeXt | [Official project](https://phai-lab.github.io/ViewNext/), [cow scene manifest](https://phai-lab.github.io/ViewNext/mv/cow/scene.json), its `pts.bin`, `col.bin` and referenced JPEGs | The manifest supplies camera poses and image roles; the point cloud reconstructs generated views and is not a ground-truth scan. The local explorer fetches these assets on request. |
+| ViewNeXt | The project's [`v/` media collection](https://phai-lab.github.io/ViewNext/) | Direct source-image/video pairs for DL3DV, the robot lab and *The Bedroom*. Scene selection and seeking inspect existing outputs. |
+| CCPO | [Official analysis](https://agent-ccpo.github.io/#analysis), [released figure data](https://agent-ccpo.github.io/static/js/figure-data.js?v=20261019a) | The `game42` location/action sequences for GiGPO, HGPO, G2PO and CCPO are parsed as data, not executed as third-party script. These are one released case, separate from the hand-authored weighting example and aggregate results. |
+| OmniRouting | [Official project](https://www.omnieda.com/routing/), [reference board image](https://www.omnieda.com/routing/gifs/ground-truth.png?v=adafruit-bluefruit-uart-v18) | The reference layout is displayed remotely. The route/clearance exercise is an independent simplified example. |
+| RAC | [Paper version 2](https://arxiv.org/html/2603.05925v2), [reconstruction figure](https://arxiv.org/html/2603.05925v2/rec_demo.png), [trajectory figure](https://arxiv.org/html/2603.05925v2/trajectory_perspective.png) | Figures are displayed from the public paper. The adjustable bidirectional diagram is conceptual; reported gFID comparisons retain their table source. |
 
-ShopCART's chart transcribes the 23 rows of Table 1 from the final ACL publication. The authored shopping walkthrough uses invented products and actions. CCPO/OneFlow, routing/dimension controls, linguistic examples, and peer-review simulations explain mechanisms rather than running the original models.
+These works remain credited to their original authors. Remote hosting and public availability are not a new license grant from this website. Papers, research assets, code, datasets and patent documents retain their own rights, licenses and citation instructions. Except for the identified OmniCAD overview, research media are referenced at their official hosts rather than redistributed in this repository.
 
-The mathematical helper functions and rendered starting states are shared where possible so controls and initial displays agree. Source files are human-editable and have no external package dependencies. System fonts are used; no external font or analytics requests are made.
+## Original material
+
+The homepage assembly, source-fidelity examples, process-weight arithmetic, paper schematics, interaction interfaces and social cards were created for this site. The local ShopCART product drawings in `assets/systems-deep/` depict invented products in a fixed authored session. The OmniMech SVG loading preview in `assets/spatial-deep/omnimech-preview.svg` is a conceptual drawing-to-solid illustration, not a benchmark sample.
+
+CCPO's peer positions and toy returns, OmniMech's adjustable plate and tolerances, routing's simplified nets, RAC's mechanism diagram, OneFlow's input-prefill blocks, and the language/system fixtures explain specific mechanisms. They are not additional training runs, model predictions or empirical measurements.
+
+Share cards in `assets/social/` are original conceptual illustrations without empirical chart axes or performance claims. Their optional generator uses Pillow and installed system fonts; no font binaries are bundled. The website itself uses system font stacks and makes no external font or analytics requests.
+
+## Results and initiative provenance
+
+- **ShopCART:** all 23 chart/table rows come from Table 1 of the [final ACL publication](https://aclanthology.org/2026.acl-long.2034/). Action accuracy and purchase-prediction F1 remain distinct. The interactive shopping example is authored.
+- **Other paper results:** source URLs accompany findings in `content/enrichments-*.json` and the relevant demo. Citation and public-resource metadata are in `content/publications.json`. Simulated or model-derived results are identified as such.
+- **Telegrapher:** the project description follows its [About page](https://telegrapher.ai/about/); Bennett's contribution links to [Sisong Bei's profile](https://telegrapher.ai/people/sisong-bei/). The refund-condition and parent-relation walkthroughs are original examples.
+- **SkillFed:** the three catalogue matches follow the [public monorepo example](https://skillfed.io/) and retain links to their catalogue entries and source repositories. The contribution statement follows the [About page](https://skillfed.io/about). The animated explanation does not perform a live search.
+
+When updating a result, check the linked version, metric and experimental condition before changing a value. When replacing a remote asset or vendored library, preserve its attribution and applicable license notice.

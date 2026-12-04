@@ -1,5 +1,10 @@
 const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
-if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}})}
+if(menu&&nav){
+ const closeMenu=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');};
+ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{const wasOpen=menu.getAttribute('aria-expanded')==='true';closeMenu();if(wasOpen){const destination=new URL(a.href,location.href);if(destination.pathname===location.pathname&&destination.hash){const target=document.getElementById(destination.hash.slice(1));if(target){target.tabIndex=-1;requestAnimationFrame(()=>target.focus({preventScroll:true}));}}}}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){const returnFocus=nav.contains(document.activeElement);closeMenu();if(returnFocus)menu.focus();}});
+}
 const filterButtons=[...document.querySelectorAll('[data-filter]')],papers=[...document.querySelectorAll('[data-paper]')],search=document.querySelector('#paper-search'),count=document.querySelector('#result-count'),empty=document.querySelector('#empty-papers');let selected='all';
 function filterPapers(){const q=(search?.value||'').trim().toLowerCase();let shown=0;for(const p of papers){const match=(selected==='all'||p.dataset.topic===selected)&&p.dataset.search.includes(q);p.hidden=!match;if(match)shown++}if(count)count.textContent=`${shown} of ${papers.length} records`;if(empty)empty.hidden=shown>0}
 filterButtons.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterPapers()}));search?.addEventListener('input',filterPapers);
@@ -8,3 +13,116 @@ const modal=document.querySelector('#citation-dialog');
 document.querySelectorAll('[data-cite]').forEach(b=>b.addEventListener('click',()=>{const source=document.getElementById(b.dataset.cite);if(!source||!modal)return;modal.querySelector('pre').textContent=(source.content?.textContent||source.textContent);modal.querySelector('[data-copy-status]').textContent='';modal.showModal()}));
 modal?.querySelector('.close-dialog')?.addEventListener('click',()=>modal.close());modal?.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const container=b.closest('dialog')||b.closest('section');const text=container.querySelector('pre').textContent;const status=container.querySelector('[data-copy-status]');try{await navigator.clipboard.writeText(text);status.textContent='Citation copied.'}catch{const range=document.createRange();range.selectNodeContents(container.querySelector('pre'));window.getSelection().removeAllRanges();window.getSelection().addRange(range);status.textContent='Citation selected. Copy with your keyboard.'}}));
+
+// Detailed figures remain linked to their sources and can also be inspected here.
+const detailedFigures = [...document.querySelectorAll('img[data-zoomable]')];
+if (detailedFigures.length) {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'figure-viewer';
+  viewer.setAttribute('aria-labelledby', 'figure-viewer-title');
+  viewer.setAttribute('aria-describedby', 'figure-viewer-caption');
+  viewer.innerHTML = `<header class="figure-viewer-head"><h2 id="figure-viewer-title">Figure detail</h2><button type="button" data-figure-close aria-label="Close figure">Close</button></header><div class="figure-viewer-tools"><button type="button" data-figure-scale aria-pressed="false">Original size</button><a data-figure-source target="_blank" rel="noopener noreferrer">Open image</a><span data-figure-status role="status"></span></div><div class="figure-viewer-viewport" tabindex="0" aria-label="Figure image; scroll to inspect when enlarged"><img alt=""></div><p id="figure-viewer-caption"></p>`;
+  document.body.append(viewer);
+  const image = viewer.querySelector('img');
+  const viewport = viewer.querySelector('.figure-viewer-viewport');
+  const scale = viewer.querySelector('[data-figure-scale]');
+  const status = viewer.querySelector('[data-figure-status]');
+  let trigger = null;
+  let originalSize = false;
+
+  function fit() {
+    originalSize = false;
+    viewport.classList.remove('is-original-size');
+    image.style.width = '';
+    scale.textContent = 'Original size';
+    scale.setAttribute('aria-pressed', 'false');
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+  }
+
+  const figureButtons = new WeakMap();
+  function enableFigure(source) {
+    if (figureButtons.has(source)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'figure-enlarge';
+    button.textContent = 'Enlarge figure';
+    button.setAttribute('aria-label', `Enlarge figure: ${source.alt || 'research illustration'}`);
+    const figure = source.closest('figure');
+    const anchor = source.closest('a');
+    if (source.closest('[data-inputs]')) {
+      button.className = 'figure-thumbnail-button';
+      button.textContent = '';
+      source.before(button);
+      button.append(source);
+      const hint = document.createElement('span');
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = 'Enlarge';
+      button.append(hint);
+    }
+    else if (figure) figure.append(button);
+    else (anchor || source).after(button);
+    figureButtons.set(source, button);
+    button.addEventListener('click', () => {
+      trigger = button;
+      fit();
+      image.alt = source.alt;
+      image.src = source.currentSrc || source.src;
+      const caption = figure?.querySelector('figcaption')?.textContent.trim();
+      viewer.querySelector('#figure-viewer-caption').textContent = caption || source.alt;
+      viewer.querySelector('[data-figure-source]').href = image.src;
+      status.textContent = 'Fit to screen';
+      document.body.classList.add('figure-viewer-open');
+      viewer.showModal();
+      viewer.querySelector('[data-figure-close]').focus();
+    });
+  }
+  detailedFigures.forEach(enableFigure);
+  const figureChanges = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        const button = figureButtons.get(record.target);
+        if (button) button.setAttribute('aria-label', `Enlarge figure: ${record.target.alt || 'research illustration'}`);
+        continue;
+      }
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element)) continue;
+        if (node.matches('img[data-zoomable]')) enableFigure(node);
+        node.querySelectorAll('img[data-zoomable]').forEach(enableFigure);
+      }
+    }
+  });
+  figureChanges.observe(document.querySelector('main'), {childList: true, subtree: true, attributes: true, attributeFilter: ['alt']});
+
+  scale.addEventListener('click', () => {
+    if (originalSize) {
+      fit();
+      status.textContent = 'Fit to screen';
+      return;
+    }
+    if (!image.naturalWidth) {
+      status.textContent = 'The image is still loading.';
+      return;
+    }
+    originalSize = true;
+    viewport.classList.add('is-original-size');
+    image.style.width = `${image.naturalWidth}px`;
+    scale.textContent = 'Fit to screen';
+    scale.setAttribute('aria-pressed', 'true');
+    status.textContent = 'Original size · scroll to inspect';
+    viewport.focus();
+  });
+  image.addEventListener('error', () => {
+    status.textContent = 'The image could not load. You can open its source or close this view.';
+  });
+  viewer.querySelector('[data-figure-close]').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('figure-viewer-open');
+    trigger?.focus({preventScroll: true});
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+}
