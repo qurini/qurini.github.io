@@ -79,7 +79,7 @@ export const REVIEW_VARIANCE_REPORTED = Object.freeze([
 
 export function reviewVarianceEvidence() {
   const panels = [{key:'within', title:'Within one paper’s reviews', type:'Observed within-paper variance'}, {key:'between', title:'Between papers', type:'Corrected variance estimate'}];
-  return `<section class="sd-variance-evidence sd-demo-block" aria-labelledby="sd-variance-heading">
+  return `<section class="sd-variance-evidence sd-demo-block project-chapter-target" id="review-ratings" tabindex="-1" aria-labelledby="sd-variance-heading">
     <span class="sd-overline">Same-scale evidence · Appendix D, Table 8</span><h4 id="sd-variance-heading">Papers drew closer on the rating scale.</h4>
     <p>These three cycles used the same rating scale. Review spread within a paper changed modestly; estimated differences between papers narrowed more sharply.</p>
     <div class="sd-variance-panels">${panels.map(panel => `<div class="sd-variance-panel"><span>${panel.type}</span><h5>${panel.title}</h5><ol>${REVIEW_VARIANCE_REPORTED.map(row => `<li><span>${row.year}</span><div aria-hidden="true"><i style="width:${row[panel.key] / 2.5 * 100}%"></i></div><b>${row[panel.key].toFixed(2)}</b></li>`).join('')}</ol><p>Variance · squared rating points</p></div>`).join('')}</div>

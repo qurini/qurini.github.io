@@ -182,6 +182,7 @@
 .spatial-demo .sd-playback-meta [data-play-pace]:not(:empty)::before{content:'·';margin-right:6px}
 
 /* OneFlow's design-time search and reported execution evidence. */
+.spatial-demo .sd-oneflow-scene [data-step][aria-disabled="true"]{opacity:.55;cursor:default}
 .spatial-demo .sd-oneflow-search{margin-top:30px;padding:24px;background:#fff;border:1px solid #ccd8e3;border-radius:12px}
 .spatial-demo .sd-oneflow-search>.sd-subhead{margin-top:0}
 .spatial-demo .sd-oneflow-search>.sd-subhead>span{font-size:14px}

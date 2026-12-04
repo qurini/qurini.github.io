@@ -11,14 +11,14 @@
       "status": "",
       "width": 1200,
       "height": 630,
-      "bytes": 40415,
-      "titleFontSize": 78,
+      "bytes": 44444,
+      "titleFontSize": 70,
       "titleLines": [
         "Bennett",
         "(Sisong) Bei"
       ],
-      "alt": "Bennett (Sisong) Bei — Research · Projects · Patents. Bennett (Sisong) Bei. Original topic schematic.",
-      "sha256": "40413b3a3b37e8337e124ed44fb508573ecfee915e466df0dd361b747a453ecf"
+      "alt": "Bennett (Sisong) Bei — publications and patents. Selected work: ShopCART, OmniCAD, The Architecture of Errors. 7 granted U.S. patents as a co-inventor.",
+      "sha256": "0f6d6fc102252073fb73195a8a2b31b7698b97f72af608157239d0af722a5748"
     },
     "shopcart": {
       "file": "assets/social/shopcart.png",

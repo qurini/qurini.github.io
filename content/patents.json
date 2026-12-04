@@ -8,8 +8,9 @@
     {
       "id": "wireless-localization",
       "title": "Localization of wireless equipment based on network usage data",
-      "short_title": "Wireless-device localization",
-      "summary": "Locating wireless equipment from its network usage patterns.",
+      "short_title": "Cell-site localization",
+      "summary": "Uses connection histories and existing maps to find likely errors in cell-site locations and estimate corrected coordinates.",
+      "summary_source": "https://patents.google.com/patent/US20250220456A1/en",
       "inventors": [
         "Dmitry Dimov",
         "Mikhail Leonidovich Arbuzov",
@@ -44,7 +45,8 @@
       "id": "network-interaction-embedding",
       "title": "Creating an embedding associated with a data representing an interaction between a mobile device and a wireless telecommunication network",
       "short_title": "Network-interaction embeddings",
-      "summary": "Representing device–network interactions as learned embeddings.",
+      "summary": "Turns device usage and call records into compact learned representations that other models can use for network analysis.",
+      "summary_source": "https://patents.google.com/patent/US20240187878A1/en",
       "inventors": [
         "Christine Chu",
         "Kalleri Faizel Rehiman",
@@ -128,7 +130,8 @@
       "id": "bandwidth-prediction",
       "title": "Predicting a bandwidth usage associated with a mobile device operating on a wireless telecommunication network",
       "short_title": "Mobile bandwidth prediction",
-      "summary": "Predicting device bandwidth needs to inform wireless-plan allocation.",
+      "summary": "Predicts demand across devices and selects bandwidth plans to cover it, choosing the final plan to minimize excess capacity.",
+      "summary_source": "https://patents.google.com/patent/US12413677B2/en",
       "inventors": [
         "Christine Chu",
         "Kalleri Faizel Rehiman",

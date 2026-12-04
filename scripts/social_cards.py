@@ -227,6 +227,37 @@ def save(c,path):
     im=im.quantize(colors=192,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
     im.save(path,optimize=True)
 
+def make_home_card(profile,papers,patents):
+    """A publication-led preview matching the homepage's editorial layout."""
+    c=Canvas();accent='#285b42';ink='#172b24';muted='#53625b';line='#d7dfd9'
+    c.rect((0,0,W,H),'#fdfefd');c.rect((0,0,W,7),accent)
+    c.rect((60,44,94,80),accent,None,r=3);c.text(77,62,'B',24,'#ffffff','bold','mm')
+    c.text(108,49,'RESEARCH & INVENTIONS',19,accent,'bold')
+    c.text(62,142,'Bennett',70,ink,'bold')
+    c.text(64,229,'(Sisong) Bei',51,ink,'sans')
+    c.text(65,330,'AI methods, benchmarks,',27,muted)
+    c.text(65,370,'and connected systems.',27,muted)
+    c.line([(65,433),(599,433)],line)
+    count=patents['counts']['granted_us_patents']
+    c.text(65,457,str(count),49,accent,'bold')
+    c.text(111,464,'granted U.S. patents',23,ink)
+    c.text(111,495,'as a co-inventor',18,muted)
+    c.text(700,106,'PUBLISHED & ACCEPTED WORK',18,accent,'bold')
+    selected=[p for p in papers if p['status'] in ('Published','Accepted')]
+    assert len(selected)==3, 'Revise the preview layout if the featured set changes.'
+    titles=[]
+    for i,p in enumerate(selected):
+        y=151+i*122;label=p.get('shortTitle') or p['title'];titles.append(label)
+        if c.width(label,23,'bold')>420:raise ValueError('Home preview title overflows: '+label)
+        c.line([(700,y-9),(1140,y-9)],line)
+        c.text(700,y+7,label,23,ink,'bold')
+        c.text(700,y+47,p['venue']+' · '+p['status'],18,muted)
+    c.line([(64,552),(1140,552)],line)
+    c.text(64,580,'Publications · Patents · Interactive explanations',20,muted)
+    c.text(1140,580,'qurini.github.io',22,ink,anchor='rt')
+    path=OUT/'home.png';save(c,path)
+    return {'file':'assets/social/home.png','title':profile['name'],'status':'','width':W,'height':H,'bytes':path.stat().st_size,'titleFontSize':70,'titleLines':['Bennett','(Sisong) Bei'],'alt':profile['name']+' — publications and patents. Selected work: '+', '.join(titles)+'. '+str(count)+' granted U.S. patents as a co-inventor.'}
+
 def make_card(slug,title,kind,status,footer,home=False):
     c=Canvas();accent=COLORS[slug]
     c.rect((0,0,W,7),accent)
@@ -263,7 +294,9 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     papers=json.loads((ROOT/'content/publications.json').read_text(encoding='utf-8-sig'))
     initiatives=json.loads((ROOT/'content/initiatives.json').read_text(encoding='utf-8-sig'))
-    cards={'home':make_card('home','Bennett (Sisong) Bei','RESEARCH · PROJECTS · PATENTS','', 'Publications, projects, and ideas.',True)}
+    profile=json.loads((ROOT/'content/profile.json').read_text(encoding='utf-8-sig'))
+    patents=json.loads((ROOT/'content/patents.json').read_text(encoding='utf-8-sig'))
+    cards={'home':make_home_card(profile,papers,patents)}
     for p in papers:
         status=p['status']+(f" · {p['venue']}" if p.get('venue') else '')
         cards[p['slug']]=make_card(p['slug'],p['title'],TOPICS[p['topic']],status,'Explore the paper and its ideas.')

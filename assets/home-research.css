@@ -74,6 +74,8 @@
 .home-page .accepted-work .feature-visual svg { display: block; width: 100%; height: 100%; padding: 0; }
 .home-page .accepted-work .feature-content,
 .home-page .accepted-work .feature-card:last-child .feature-content { display: flex; flex-direction: column; padding: 0; min-width: 0; }
+.home-page .accepted-work .feature-content { grid-column: 2; grid-row: 1; }
+.home-page .accepted-work .feature-visual { grid-column: 1; grid-row: 1; }
 .home-page .accepted-work .meta-line { margin-bottom: 8px; }
 .home-page .accepted-work .project-short { font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 650; letter-spacing: 0; color: var(--green); margin: 0 0 6px; }
 .home-page .accepted-work h3 { max-width: 57ch; font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; margin: 0 0 11px; }
@@ -272,6 +274,11 @@
   .home-page .section-title h2 { font-size: 27px; }
   .home-page .experience-copy,.home-page .initiative-copy { padding-inline: 17px; }
   .home-page .patent-highlight { padding-inline: 18px; }
+}
+
+@media (max-width: 600px) {
+  .home-page .accepted-work .feature-content { grid-column: 1; grid-row: 1; }
+  .home-page .accepted-work .feature-visual { grid-column: 1; grid-row: 2; }
 }
 
 @media print {

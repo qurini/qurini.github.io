@@ -51,7 +51,7 @@ function reportedCase(record, index, prefix) {
 /** Include inside the ShopCART .systems-demo, before its aggregate evidence. */
 export function renderShopReportedCases(idPrefix = 'shop-reported') {
   const prefix = prefixID(idPrefix);
-  return `<section class="shop-reported" data-shop-reported aria-labelledby="${prefix}-heading">
+  return `<section class="shop-reported project-chapter-target" id="${prefix}" tabindex="-1" data-shop-reported aria-labelledby="${prefix}-heading">
     <header class="shop-reported-heading"><span class="shop-reported-kicker">Reported examples · Table 3</span><h4 id="${prefix}-heading">What happened after the search?</h4><p>Compare the person’s next action with the two model predictions in the published paper.</p></header>
     <div class="shop-reported-selector" data-shop-reported-selector hidden><label for="${prefix}-select">Choose a reported case</label><select id="${prefix}-select" data-shop-reported-select aria-controls="${prefix}-cases">${SHOP_REPORTED_CASES.map((record, index) => `<option value="${index}">${escapeHTML(record.label)} · ${escapeHTML(record.previous)}</option>`).join('')}</select></div>
     <div id="${prefix}-cases">${SHOP_REPORTED_CASES.map((record, index) => reportedCase(record, index, prefix)).join('')}</div>
@@ -62,7 +62,7 @@ export function renderShopReportedCases(idPrefix = 'shop-reported') {
 /** Include after the published results. The guide describes public fields; it embeds no released rows. */
 export function renderShopDatasetGuide(idPrefix = 'shop-dataset-guide') {
   const prefix = prefixID(idPrefix);
-  return `<details class="shop-dataset-guide" aria-labelledby="${prefix}-summary">
+  return `<details class="shop-dataset-guide project-chapter-target" id="${prefix}" tabindex="-1" aria-labelledby="${prefix}-summary">
     <summary id="${prefix}-summary"><span>Inside the public dataset</span><small>Records, action fields, and where to start</small></summary>
     <div class="shop-dataset-body">
       <p>The public viewer exposes a session’s order, structured actions, simplified page HTML, and synthesized rationales.</p>

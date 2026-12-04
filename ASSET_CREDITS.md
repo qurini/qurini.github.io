@@ -32,7 +32,7 @@ The homepage assembly, source-fidelity examples, process-weight arithmetic, pape
 
 CCPO's peer positions and toy returns, OmniMech's adjustable plate and tolerances, routing's simplified nets, RAC's mechanism diagram, OneFlow's input-prefill blocks, and the language/system fixtures explain specific mechanisms. They are not additional training runs, model predictions or empirical measurements.
 
-Share cards in `assets/social/` are original conceptual illustrations without empirical chart axes or performance claims. Their optional generator uses Pillow and installed system fonts; no font binaries are bundled. The website itself uses system font stacks and makes no external font or analytics requests.
+Share cards in `assets/social/` are original artwork. Paper cards use conceptual illustrations without empirical chart axes or performance claims; the homepage card summarizes the featured publications and granted-patent count in the content catalogue. Their optional generator uses Pillow and installed system fonts; no font binaries are bundled. The website itself uses system font stacks and makes no external font or analytics requests.
 
 ## Results and initiative provenance
 

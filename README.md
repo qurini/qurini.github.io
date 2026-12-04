@@ -30,6 +30,7 @@ Use the preview server instead of opening `dist/index.html` as a file: links and
 | Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
 | Shared page layout, metadata and output routes | `build.mjs` |
 | Official-site versus custom-page destinations | `modules/project-destinations.mjs` |
+| Paper-specific chapter links and direct section arrivals | `modules/project-navigation.mjs`, `assets/project-navigation.css`, `assets/project-navigation.js` |
 | Homepage's publication and patent layout | `assets/home-research.css` |
 | Initiative walkthroughs | `modules/initiatives.mjs`, `assets/initiatives.js` |
 | Paper demo markup | `modules/render-*.mjs`; deeper spatial markup in `assets/spatial-deep/renderers.mjs` |
@@ -61,6 +62,8 @@ Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enl
 
 Playback is opt-in, with pause, step or reset controls. Reduced-motion settings remove continuous transitions. Timed changes pause when their active comparison leaves view; manual input takes control.
 
+Each custom paper has four chapter links to its demonstration, deeper explanation, results and resources. The links target persistent sections so they remain useful as controls update a diagram or table. The homepage's paper catalogue and native patent disclosures remain readable without JavaScript; search, filtering and citation buttons require it.
+
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 On phones, OneFlow keeps the current instruction, both input-token comparisons, and playback controls in one compact view. The review-funnel example places its current explanation before the diagram, and the market example keeps both sample means with the playback control.
@@ -78,7 +81,7 @@ node check.mjs
 
 The generator currently uses Windows-installed Segoe UI, Georgia and Consolas fonts. On another operating system, first adapt `FONT` and the font-name mapping in the script to locally available fonts. No font files are distributed with the site.
 
-It writes original 1200 × 630 conceptual cards and `assets/social/manifest.json`, which records titles, dimensions and hashes. Review the generated PNGs after changing a title, status or illustration. The ordinary GitHub Pages build copies these images; it does not run Python.
+It writes original 1200 × 630 cards and `assets/social/manifest.json`, which records titles, dimensions and hashes. The homepage card draws the featured publication statuses and grant count from the content catalogue; paper cards use conceptual illustrations. Review the generated PNGs after changing a title, status, patent count or illustration. The ordinary GitHub Pages build copies these images; it does not run Python.
 
 ## Validate an edit
 
