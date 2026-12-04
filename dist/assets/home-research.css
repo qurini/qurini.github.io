@@ -1,0 +1,281 @@
+/* Homepage-only editorial layer. Project pages keep their own visual language. */
+.home-page {
+  --paper: #fdfefd;
+  --white: #fff;
+  --ink: #172b24;
+  --muted: #53625b;
+  --line: #d7dfd9;
+  --blue: #285b42;
+  --green: #285b42;
+  --accent: #285b42;
+  --accent-soft: #f1f5f0;
+  --rust: #775139;
+  --max: 1240px;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --serif: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.home-page .wrap { padding-inline: 40px; }
+.home-page button { min-height: 44px; }
+.home-page :is(h1,h2,h3,h4) { font-family: var(--sans); text-wrap: pretty; }
+.home-page :is(a,button,input,summary):focus-visible { outline: 3px solid #94701f; outline-offset: 5px; }
+.home-page a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.home-page a:hover { color: #143d29; }
+.home-page .header { background: #fdfefdf5; border-color: var(--line); }
+.home-page .header-inner { height: 76px; gap: 24px; }
+.home-page .wordmark { color: var(--ink); font-size: 16px; font-weight: 650; gap: 11px; min-height: 44px; }
+.home-page .wordmark-note { display: none; }
+.home-page .monogram { width: 33px; height: 35px; border-radius: 3px; background: var(--green); color: #fff; font: 650 23px/1 var(--sans); }
+.home-page .nav { gap: 24px; }
+.home-page .nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--muted); }
+.home-page .nav a:hover { color: var(--ink); }
+.home-page .menu-toggle { min-height: 44px; padding: 8px 14px; border-radius: 4px; font-size: 15px; color: var(--ink); }
+
+.home-page .home-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: start; padding: 42px 0 36px; }
+.home-page .home-identity { min-width: 0; }
+.home-page .home-kicker { margin: 0 0 12px; font-size: 14px; line-height: 1.5; font-weight: 650; letter-spacing: .035em; color: var(--green); }
+.home-page .home-identity h1 { margin: 0 0 19px; font-size: clamp(48px,4.5vw,62px); font-weight: 640; line-height: 1.08; letter-spacing: -.045em; }
+.home-page .home-identity h1 span { display: block; margin-top: 6px; font-size: .66em; letter-spacing: -.035em; font-weight: 500; }
+.home-page .social { gap: 6px 22px; font-size: 14px; }
+.home-page .social a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.home-page .social a:hover { color: var(--green); }
+.home-page .home-intro-copy { padding-top: 2px; min-width: 0; }
+.home-page .home-intro-copy .home-lead { margin: 0 0 13px; max-width: 30ch; font-size: 24px; font-weight: 560; line-height: 1.4; letter-spacing: -.022em; color: var(--ink); }
+.home-page .home-intro-copy>p:not(.home-lead) { margin: 0; max-width: 59ch; font-size: 17px; line-height: 1.75; color: var(--muted); }
+.home-page .home-actions { display: flex; gap: 12px 18px; flex-wrap: wrap; margin-top: 23px; }
+.home-page .home-actions a { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--green); border-radius: 4px; font-size: 15px; font-weight: 600; line-height: 1.5; text-decoration: none; }
+.home-page .home-actions .home-action-primary { background: var(--green); color: #fff; }
+.home-page .home-actions .home-action-primary:hover { background: #1d4933; }
+.home-page .home-actions .home-action-secondary { border-color: #bccbc0; background: transparent; color: var(--green); }
+.home-page .home-actions .home-action-secondary:hover { background: #f0f4ef; }
+
+.home-page .section { padding: 62px 0; border-color: var(--line); }
+.home-page .published { padding-top: 28px; }
+.home-page .section-title { align-items: end; gap: 24px; margin-bottom: 28px; }
+.home-page .section-title h2 { font-size: clamp(29px,2.7vw,36px); font-weight: 600; line-height: 1.22; letter-spacing: -.035em; }
+.home-page .section-title p { font-size: 16px; line-height: 1.7; margin-top: 10px; color: var(--muted); max-width: 65ch; }
+.home-page .section-title .home-kicker { font-size: 14px; margin: 0 0 10px; color: var(--green); }
+.home-page .section-title .quiet-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+
+/* Full publication titles lead; artwork supports the same row. */
+.home-page .accepted-work { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+.home-page .accepted-work .feature-card,
+.home-page .accepted-work .feature-card:last-child { display: grid; grid-template-columns: minmax(240px,31%) minmax(0,1fr); grid-column: auto; gap: 34px; padding: 30px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; overflow: visible; box-shadow: none; transform: none; }
+.home-page .accepted-work .feature-card:hover { transform: none; border-color: var(--line); }
+.home-page .accepted-work .feature-card:last-child { padding-bottom: 0; }
+.home-page .accepted-work .feature-visual,
+.home-page .accepted-work .feature-card:last-child .feature-visual { align-self: start; height: auto; min-height: 0; aspect-ratio: 3/2; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; }
+.home-page .accepted-work .feature-visual img { display: block; width: 100%; height: 100%; padding: 13px; object-fit: contain; max-height: none; }
+.home-page .accepted-work .feature-visual svg { display: block; width: 100%; height: 100%; padding: 0; }
+.home-page .accepted-work .feature-content,
+.home-page .accepted-work .feature-card:last-child .feature-content { display: flex; flex-direction: column; padding: 0; min-width: 0; }
+.home-page .accepted-work .meta-line { margin-bottom: 8px; }
+.home-page .accepted-work .project-short { font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 650; letter-spacing: 0; color: var(--green); margin: 0 0 6px; }
+.home-page .accepted-work h3 { max-width: 57ch; font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: -.025em; margin: 0 0 11px; }
+.home-page .accepted-work h3 a { color: var(--ink); }
+.home-page .accepted-work .summary { font-size: 16px; line-height: 1.7; max-width: 70ch; margin: 0 0 10px; }
+.home-page .accepted-work .authors { font-size: 14px; line-height: 1.7; margin: 0 0 8px; }
+.home-page .accepted-work .paper-links { padding-top: 0; margin-top: 0; }
+.home-page .status,
+.home-page .experience-meta .status { background: #f0f4ef; color: #315740; border-radius: 3px; padding: 4px 8px; font-size: 14px; line-height: 1.5; font-weight: 550; letter-spacing: 0; }
+.home-page .status.accepted { background: #f0f4ef; color: #315740; }
+.home-page .status.pending { background: #f7f3ec; color: #775139; }
+.home-page .paper-links { gap: 4px 22px; }
+.home-page .paper-links :is(a,button) { display: inline-flex; align-items: center; min-height: 44px; padding: 5px 0; border: 0; border-radius: 0; font-size: 14px; color: var(--green); text-decoration: underline; text-decoration-color: #a4b9aa; text-underline-offset: 5px; }
+.home-page .paper-links :is(a,button):hover { text-decoration-color: var(--green); }
+
+/* Granted inventions are a first-class section, before the long archive. */
+.home-page .patent-number { margin: 0; gap: 16px; flex: 0 0 auto; }
+.home-page .patent-number strong { color: var(--green); font-family: var(--sans); font-size: 62px; font-weight: 550; letter-spacing: -.05em; }
+.home-page .patent-number span { max-width: 150px; font-size: 14px; line-height: 1.6; }
+.home-page .patent-highlight-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.home-page .patent-highlight { display: flex; flex-direction: column; min-width: 0; padding: 22px; background: #fff; border: 1px solid var(--line); border-top: 2px solid #486e55; border-radius: 0 0 4px 4px; }
+.home-page .patent-highlight-status { font-size: 14px; font-weight: 550; line-height: 1.6; color: var(--green); margin: 0 0 11px; }
+.home-page .patent-highlight h3 { font-size: 21px; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; margin: 0 0 12px; }
+.home-page .patent-highlight h3 a { color: var(--ink); text-decoration: none; }
+.home-page .patent-highlight h3 a:hover { text-decoration: underline; }
+.home-page .patent-highlight>p:not(.patent-highlight-status) { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0 0 15px; }
+.home-page .patent-highlight-records { display: flex; flex-wrap: wrap; gap: 3px 16px; margin-top: auto; }
+.home-page .patent-highlight-records a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.home-page .patent-archive { margin-top: 25px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.home-page .patent-archive>summary { padding: 20px 0; cursor: pointer; font-size: 17px; line-height: 1.6; font-weight: 600; list-style-position: inside; }
+.home-page .patent-archive>summary>span:last-child { display: block; padding-left: 22px; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.home-page .patent-archive .patent-list { border-bottom: 0; }
+.home-page .patent summary { grid-template-columns: 160px minmax(0,1fr) 20px; gap: 22px; align-items: start; padding: 23px 0; }
+.home-page .patent h3 { font-family: var(--sans); font-size: 18px; font-weight: 550; line-height: 1.5; }
+.home-page .patent .patent-kind { font-size: 14px; }
+.home-page .patent-details { padding: 0 35px 24px 182px; font-size: 16px; line-height: 1.7; }
+.home-page .patent-docs { gap: 3px 17px; align-items: baseline; }
+.home-page .patent-docs a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.home-page .year-note { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+/* Long exact titles remain complete in the bespoke-paper cards. */
+.home-page :is(.feature-card,.experience-card,.initiative-card) { --accent: #285b42; --accent-soft: #f1f5f0; }
+.home-page .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px; }
+.home-page .experience-card { border: 1px solid var(--line); border-radius: 4px; background: #fff; box-shadow: none; min-width: 0; }
+.home-page .experience-art { display: block; background: #fff; border-bottom: 1px solid var(--line); }
+.home-page .experience-art .project-art { display: block; width: 100%; height: auto; }
+.home-page .experience-copy { display: flex; flex-direction: column; padding: 25px 26px 22px; min-width: 0; }
+.home-page .experience-meta { margin: 0 0 13px; font-size: 14px; gap: 8px 14px; color: var(--green); }
+.home-page .experience-copy h3 { max-width: none; font-family: var(--sans); font-size: 24px; font-weight: 600; line-height: 1.38; letter-spacing: -.025em; margin: 0 0 15px; }
+.home-page .experience-copy h3 a { color: var(--ink); }
+.home-page .experience-copy>p { max-width: none; font-size: 16px; line-height: 1.75; color: var(--muted); margin: 0 0 20px; }
+.home-page .experience-resources { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 22px; margin-top: auto; }
+.home-page .experience-resources a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--green); margin: 0; }
+.home-page .experience-resources .experience-link { font-weight: 650; }
+
+.home-page .initiative-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px; }
+.home-page .initiative-card { min-width: 0; border-color: var(--line); border-radius: 4px; background: #fff; }
+.home-page .initiative-art { background: #fff; border-bottom: 1px solid var(--line); }
+.home-page .initiative-copy { padding: 25px 26px; }
+.home-page .initiative-copy h3 { font-family: var(--sans); font-size: 29px; line-height: 1.25; font-weight: 600; letter-spacing: -.03em; margin: 8px 0 13px; }
+.home-page .initiative-kind { font-size: 14px; color: var(--green); }
+.home-page .initiative-copy>p:not(.initiative-kind) { max-width: none; font-size: 16px; line-height: 1.75; color: var(--muted); }
+.home-page .initiative-copy .paper-links { margin-top: 16px; }
+
+.home-page .toolbar { align-items: flex-start; gap: 22px; margin-bottom: 20px; }
+.home-page .filters { gap: 8px; }
+.home-page .filter { min-height: 44px; font-size: 14px; line-height: 1.5; border-radius: 4px; padding: 9px 12px; border-color: var(--line); background: #fff; color: var(--muted); }
+.home-page .filter[aria-pressed=true] { color: #fff; background: var(--green); border-color: var(--green); }
+.home-page .search { min-width: 0; min-height: 46px; border-color: #bbc9be; border-radius: 4px; padding: 7px 12px; }
+.home-page .search input { font-size: 16px; min-height: 30px; }
+.home-page .search input::placeholder { color: #5e6a63; opacity: 1; }
+.home-page .count-line { font-size: 14px; }
+.home-page .research-library .paper-row { grid-template-columns: 175px minmax(0,1fr); gap: 28px; padding: 26px 0; border-color: var(--line); }
+.home-page .paper-row .row-meta { min-width: 0; }
+.home-page .paper-row .year { font-size: 14px; }
+.home-page .paper-row h3 { font-family: var(--sans); font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -.018em; }
+.home-page .paper-row h3 a { color: var(--ink); }
+.home-page .paper-row .summary { font-size: 16px; line-height: 1.7; }
+.home-page .paper-row .authors { font-size: 14px; line-height: 1.75; }
+.home-page .paper-row .related-version { font-size: 14px; }
+.home-page .paper-row .paper-links { margin-top: 3px; }
+.home-page .empty-state { border-color: var(--line); }
+.home-page .empty-state button { min-height: 44px; font-size: 15px; }
+.home-page .about-grid { grid-template-columns: 1.25fr .85fr; gap: 65px; }
+.home-page .about-grid h2 { font-family: var(--sans); font-size: 34px; line-height: 1.25; font-weight: 600; letter-spacing: -.03em; }
+.home-page .about-grid p { font-size: 16px; line-height: 1.8; }
+.home-page .about-grid .home-kicker { font-size: 14px; line-height: 1.5; }
+.home-page .about-aside { padding: 24px 0 24px 30px; background: transparent; border: 0; border-left: 1px solid var(--line); border-radius: 0; align-self: start; }
+.home-page .about-aside h3 { font-family: var(--sans); font-size: 25px; font-weight: 550; line-height: 1.35; letter-spacing: -.02em; }
+.home-page .about-aside .contact-email { font-size: 18px; overflow-wrap: anywhere; }
+.home-page .footer { background: #f7f9f5; border-color: var(--line); font-size: 14px; }
+.home-page .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 1000px) {
+  .home-page .wrap { padding-inline: 30px; }
+  .home-page .header-inner { height: 70px; }
+  .home-page .menu-toggle { display: inline-flex; align-items: center; }
+  .home-page .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 14px 30px 20px; background: var(--paper); border-bottom: 1px solid var(--line); gap: 6px 26px; flex-wrap: wrap; }
+  .home-page .nav.is-open { display: flex; }
+  .home-page .home-intro { gap: 42px; padding: 45px 0 42px; }
+  .home-page .home-identity h1 { font-size: 50px; }
+  .home-page .home-intro-copy .home-lead { font-size: 22px; }
+  .home-page .home-intro-copy>p:not(.home-lead) { font-size: 16px; }
+  .home-page .accepted-work .feature-card,
+  .home-page .accepted-work .feature-card:last-child { grid-template-columns: minmax(190px,29%) minmax(0,1fr); gap: 26px; }
+  .home-page .accepted-work h3 { font-size: 21px; }
+  .home-page .patent-highlight-grid { gap: 16px; }
+  .home-page .patent-highlight { padding: 20px 17px; }
+  .home-page .patent-highlight h3 { font-size: 20px; }
+  .home-page .experience-grid,.home-page .initiative-grid { gap: 22px; }
+  .home-page .experience-copy,.home-page .initiative-copy { padding: 22px; }
+  .home-page .experience-copy h3 { font-size: 22px; }
+  .home-page .toolbar { flex-direction: column; }
+  .home-page .search { width: 100%; flex: 0 0 auto; }
+  .home-page .about-grid { gap: 36px; }
+}
+
+@media (max-width: 760px) {
+  .home-page .home-intro { grid-template-columns: 1fr; gap: 23px; padding: 34px 0 38px; }
+  .home-page .home-identity h1 { font-size: 47px; margin-bottom: 12px; }
+  .home-page .home-identity h1 span { display: inline; font-size: .67em; margin: 0 0 0 7px; white-space: nowrap; }
+  .home-page .home-intro-copy .home-lead { max-width: 35ch; }
+  .home-page .home-actions { margin-top: 19px; }
+  .home-page .section { padding: 46px 0; }
+  .home-page .published { padding-top: 30px; }
+  .home-page .section-title { display: flex; flex-wrap: wrap; align-items: start; gap: 14px 24px; margin-bottom: 22px; }
+  .home-page .section-title h2 { font-size: 30px; }
+  .home-page .section-title .quiet-link { margin: 0; }
+  .home-page .patent-highlight-grid { grid-template-columns: 1fr; gap: 15px; }
+  .home-page .patent-highlight { padding: 21px; }
+  .home-page .patent-highlight h3 { font-size: 22px; }
+  .home-page .patent-number strong { font-size: 52px; }
+  .home-page .patent summary { grid-template-columns: minmax(0,1fr) 20px; gap: 7px 15px; }
+  .home-page .patent .patent-kind,.home-page .patent h3 { grid-column: 1; }
+  .home-page .patent summary::after { grid-row: 1/3; grid-column: 2; align-self: center; }
+  .home-page .patent-details { padding: 0 0 23px; }
+  .home-page .experience-grid,.home-page .initiative-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .home-page .experience-copy h3 { font-size: 24px; }
+  .home-page .research-library .paper-row { grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .home-page .paper-row .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .home-page .paper-row .row-meta .year { margin: 0; }
+  .home-page .about-grid { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .home-page .about-aside { padding: 25px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 600px) {
+  .home-page .wrap { padding-inline: 22px; }
+  .home-page .header-inner { height: 68px; }
+  .home-page .nav { top: 68px; padding-inline: 22px; }
+  .home-page .wordmark { font-size: 15px; gap: 9px; }
+  .home-page .monogram { width: 30px; height: 32px; font-size: 21px; }
+  .home-page .home-intro { padding-top: 27px; padding-bottom: 32px; gap: 19px; }
+  .home-page .home-identity h1 { font-size: 44px; }
+  .home-page .home-identity h1 span { display: block; font-size: .68em; margin: 5px 0 0; }
+  .home-page .home-kicker { margin-bottom: 10px; }
+  .home-page .social { gap: 2px 19px; }
+  .home-page .home-intro-copy .home-lead { font-size: 21px; line-height: 1.45; max-width: none; margin-bottom: 10px; }
+  .home-page .home-intro-copy>p:not(.home-lead) { line-height: 1.7; }
+  .home-page .home-actions { gap: 10px; }
+  .home-page .home-actions a { font-size: 14px; padding-inline: 14px; }
+  .home-page .section-title h2 { font-size: 28px; line-height: 1.27; }
+  .home-page .section-title p { font-size: 16px; line-height: 1.7; }
+  .home-page .accepted-work .feature-card,
+  .home-page .accepted-work .feature-card:last-child { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 26px 0; }
+  .home-page .accepted-work .feature-visual,
+  .home-page .accepted-work .feature-card:last-child .feature-visual { order: 2; width: 100%; aspect-ratio: 2/1; height: auto; min-height: 0; }
+  .home-page .accepted-work .feature-content,
+  .home-page .accepted-work .feature-card:last-child .feature-content { order: 1; padding: 0; }
+  .home-page .accepted-work h3 { font-size: 21px; line-height: 1.4; letter-spacing: -.022em; }
+  .home-page .accepted-work .project-short { font-size: 15px; }
+  .home-page .paper-links { gap: 3px 19px; }
+  .home-page .patent-number { gap: 14px; }
+  .home-page .patent-number strong { font-size: 49px; }
+  .home-page .patent-highlight { padding: 20px; }
+  .home-page .patent-archive>summary { font-size: 16px; padding-block: 18px; }
+  .home-page .experience-copy,.home-page .initiative-copy { padding: 22px 20px 19px; }
+  .home-page .experience-copy h3 { font-size: 22px; line-height: 1.4; }
+  .home-page .experience-meta { gap: 8px 12px; }
+  .home-page .experience-meta .status { font-size: 14px; }
+  .home-page .experience-resources { gap: 3px 18px; }
+  .home-page .initiative-copy h3 { font-size: 28px; }
+  .home-page .filter { font-size: 14px; padding-inline: 10px; }
+  .home-page .paper-row h3 { font-size: 20px; }
+  .home-page .about-grid h2 { font-size: 29px; }
+  .home-page .footer .wrap { display: block; }
+}
+
+@media (max-width: 360px) {
+  .home-page .wrap { padding-inline: 18px; }
+  .home-page .nav { padding-inline: 18px; gap: 6px 20px; }
+  .home-page .home-identity h1 { font-size: 41px; }
+  .home-page .home-identity h1 span { font-size: 29px; }
+  .home-page .social { gap: 2px 15px; }
+  .home-page .home-actions { gap: 8px; }
+  .home-page .home-actions a { padding-inline: 12px; }
+  .home-page .section-title h2 { font-size: 27px; }
+  .home-page .experience-copy,.home-page .initiative-copy { padding-inline: 17px; }
+  .home-page .patent-highlight { padding-inline: 18px; }
+}
+
+@media print {
+  .home-page .home-intro { padding-block: 20px; }
+  .home-page .section { padding-block: 25px; }
+  .home-page .accepted-work .feature-card { break-inside: avoid; }
+}

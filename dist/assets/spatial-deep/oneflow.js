@@ -38,3 +38,50 @@ export function renderOneflowExample(){
   <div class="sd-workbench sd-oneflow-workbench"><div class="sd-oneflow-ledger"><div class="sd-prefix-row"><h4>Separate calls</h4><p>Reprocess all visible input at each role.</p><div data-separate class="sd-blocks">${rows.separate}</div></div><div class="sd-prefix-row"><h4>One continuing conversation</h4><p>Keep the prefix cached; append the new input.</p><div data-shared class="sd-blocks">${rows.shared}</div></div><p class="sd-context-reuse" data-context-reuse>Task context processed 1 time in each path.</p></div><div class="sd-controls"><h4>Choose illustrative token sizes</h4><label for="oneflow-prefix">Initial prefix <output data-prefix-value>200 tokens</output><input id="oneflow-prefix" data-prefix type="range" min="100" max="600" step="50" value="200"></label><label for="oneflow-add">New input at each later role <output data-add-value>50 tokens</output><input id="oneflow-add" data-add type="range" min="20" max="120" step="10" value="50"></label></div></div>
   </div>`;
 }
+
+// Public paper v1: Table 1 scores and Table 10 reported benchmark cost estimates.
+// Single-agent costs use the ideal KV-cache assumption in Section 4.1.
+export const ONEFLOW_BENCHMARKS={
+  HumanEval:{metric:'pass@1 (%)',score:[91.6,.8,92.1,.4],cost:[.026,.000,.020,.000]},
+  MBPP:{metric:'pass@1 (%)',score:[81.1,.4,81.4,.6],cost:[.070,.005,.063,.004]},
+  GSM8K:{metric:'Solve rate (%)',score:[93,.4,93.3,.1],cost:[.623,.001,.387,.000]},
+  MATH:{metric:'Solve rate (%)',score:[53.4,1.4,54.1,.7],cost:[.819,.007,.677,.002]},
+  HotpotQA:{metric:'F1 (%)',score:[73.5,.5,73.5,.5],cost:[.278,.000,.278,.000]},
+  DROP:{metric:'F1 (%)',score:[81.1,.8,81.7,.7],cost:[.322,.000,.284,.001]}
+};
+
+export const ONEFLOW_SEARCH_STAGES=[
+  {key:'select',label:'Select',actor:'Search rule',title:'Choose a workflow to expand.',
+   text:'Keep the initial workflow in the candidate pool alongside up to three leading workflows. Selection mixes exploration with score-based preference.',
+   input:['Initial input–output workflow','Leading explored workflows'],output:['One workflow to expand'],handoff:'Its validation errors guide the next proposal.'},
+  {key:'design',label:'Design',actor:'Designer meta-model',title:'Propose a code change.',
+   text:'The designer uses the selected workflow and its failed validation cases to propose a new arrangement of prompts, tools and routing.',
+   input:['Selected workflow code','Validation failure cases'],output:['Proposed workflow code'],handoff:'The proposal passes to a separate critic.'},
+  {key:'critique',label:'Critique',actor:'Critic meta-model',title:'Refine the proposed code.',
+   text:'The critic inspects the proposal and compares it with candidate workflows, then revises the code and records the reasoning behind its changes.',
+   input:['Designer’s proposal','Candidate comparisons'],output:['Runnable workflow.py','Comments explaining revisions'],handoff:'The revised workflow is ready for validation.'},
+  {key:'evaluate',label:'Evaluate and record',actor:'Validation runner',title:'Validate and record.',
+   text:'Run validation cases and record performance, cost and failures. Attach the new workflow to the tree and record its comparison with its parent.',
+   input:['Runnable workflow','Validation cases'],output:['Performance and cost','Failure cases and parent comparison'],handoff:'The next selection uses the updated record. The final choice balances performance and cost.'}
+];
+
+export function renderOneflowSearchDetail(key='select'){
+  const stage=ONEFLOW_SEARCH_STAGES.find(x=>x.key===key)||ONEFLOW_SEARCH_STAGES[0];
+  const list=items=>items.map(item=>`<li>${item}</li>`).join('');
+  return `<span class="sd-oneflow-search-actor">${stage.actor}</span><h5>${stage.title}</h5><div class="sd-oneflow-search-transfer"><section><h6>Takes in</h6><ul>${list(stage.input)}</ul></section><section><h6>Produces</h6><ul>${list(stage.output)}</ul></section></div><p class="sd-oneflow-search-handoff">${stage.handoff}</p><details><summary>How this stage works</summary><p>${stage.text}</p></details>`;
+}
+
+export function renderOneflowSearch(){
+  return `<section class="sd-oneflow-search" aria-labelledby="oneflow-search-title"><div class="sd-subhead"><span>Design the workflow</span><h4 id="oneflow-search-title">The roles are designed before they are executed.</h4></div><p>A designer and a critic revise workflow code during search. A single base model can then execute the chosen workflow’s task roles.</p><div class="sd-oneflow-search-phases" role="group" aria-label="Inspect a workflow-design stage">${ONEFLOW_SEARCH_STAGES.map((stage,i)=>`<button type="button" data-oneflow-search="${stage.key}" aria-pressed="${i===0}" aria-controls="oneflow-search-detail"><span>${i+1}</span>${stage.label}</button>`).join('')}</div><div class="sd-oneflow-search-detail" id="oneflow-search-detail" data-oneflow-search-detail aria-live="polite">${renderOneflowSearchDetail()}</div><p class="sd-note">Original method diagram based on Algorithm 1 and Appendix A.2–A.3; the controls inspect stages, not a recorded search run. <a href="https://arxiv.org/html/2601.12307v1#S3.F2">Published Figure 2</a> · <a href="https://arxiv.org/html/2601.12307v1#A1.SS2">Search procedure</a></p></section>`;
+}
+
+export function renderOneflowResultsTable(key='HumanEval'){
+  if(!Object.hasOwn(ONEFLOW_BENCHMARKS,key))key='HumanEval';
+  const item=ONEFLOW_BENCHMARKS[key];
+  const value=(mean,std,digits,money=false)=>`<span class="sd-oneflow-result-mean">${money?'$':''}${mean.toFixed(digits)}</span><span class="sd-oneflow-result-sd">± ${std.toFixed(digits)}</span>`;
+  return `<table class="sd-oneflow-results-table" aria-describedby="oneflow-cost-assumption"><caption>${key} · GPT-4o mini</caption><thead><tr><th scope="col">Measure</th><th scope="col">Separate calls</th><th scope="col">Continuing execution</th></tr></thead><tbody><tr><th scope="row">${item.metric}</th><td>${value(item.score[0],item.score[1],1)}</td><td>${value(item.score[2],item.score[3],1)}</td></tr><tr><th scope="row">Cost estimate <span>(USD)</span></th><td>${value(item.cost[0],item.cost[1],3,true)}</td><td>${value(item.cost[2],item.cost[3],3,true)}</td></tr></tbody></table>`;
+}
+
+export function renderOneflowEvidence(){
+  return `<section class="sd-evidence sd-oneflow-evidence" aria-labelledby="oneflow-evidence-title"><h4 id="oneflow-evidence-title">Performance and estimated cost, together.</h4><p>The same OneFlow-designed workflow is evaluated as separate calls and as one continuing conversation.</p><label for="oneflow-benchmark">Benchmark<select id="oneflow-benchmark" data-oneflow-benchmark>${Object.keys(ONEFLOW_BENCHMARKS).map(key=>`<option>${key}</option>`).join('')}</select></label><div data-oneflow-results aria-live="polite">${renderOneflowResultsTable()}</div><p class="sd-oneflow-cost-assumption" id="oneflow-cost-assumption">Reported benchmark values are means ± standard deviations over three runs. For closed-model single-agent execution, the paper estimates costs from final conversations under ideal KV-cache reuse, counting prompts as input and responses as output.</p><p class="sd-note"><a href="https://arxiv.org/html/2601.12307v1#S4.T1">Table 1: performance</a> · <a href="https://arxiv.org/html/2601.12307v1#A1.T10">Table 10: reported cost estimates</a> · <a href="https://arxiv.org/html/2601.12307v1#S4.SS1">Cost-estimation assumption</a>. The simulation argument additionally holds model behavior, visible history, routing and tool conditions fixed.</p></section>`;
+}

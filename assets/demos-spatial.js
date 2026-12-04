@@ -1,6 +1,6 @@
 import {REVIEWED_ASSETS} from './spatial-deep/reviewed-assets.js';
 import {verifyCCPOCase,reviewedFailureMessage,viewSceneSummary} from './spatial-deep/reviewed-content.js';
-import { ONEFLOW_ROLES, prefillAccounting, oneflowState, oneflowTokenRows } from './spatial-deep/oneflow.js';
+import { ONEFLOW_ROLES, prefillAccounting, oneflowState, oneflowTokenRows,renderOneflowSearchDetail,renderOneflowResultsTable } from './spatial-deep/oneflow.js';
 export { prefillAccounting };
 import {withResourceDeadline,readRemoteResource} from './spatial-deep/resources.js';
 function pressed(root,value){root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===value)));}
@@ -159,7 +159,8 @@ if(type==='oneflow'){
  ['[data-prefix]','[data-add]'].forEach(selector=>q(root,selector).addEventListener('input',()=>{controller.pause('Token sizes adjusted');update();}));
  const contextToggle=q(root,'[data-highlight-context]');
  contextToggle.addEventListener('input',()=>{const highlighted=contextToggle.checked;q(root,'.sd-oneflow-example').dataset.contextHighlight=String(highlighted);controller.pause('Context highlighting '+(highlighted?'enabled':'disabled'));});update();
- const evidence={HumanEval:[91.6,.8,92.1,.4,'pass@1 (%)'],MBPP:[81.1,.4,81.4,.6,'pass@1 (%)'],GSM8K:[93,.4,93.3,.1,'solve rate (%)'],MATH:[53.4,1.4,54.1,.7,'solve rate (%)'],HotpotQA:[73.5,.5,73.5,.5,'F1 (%)'],DROP:[81.1,.8,81.7,.7,'F1 (%)']};q(root,'[data-oneflow-benchmark]').addEventListener('change',e=>{const [m1,s1,m2,s2,metric]=evidence[e.target.value];q(root,'[data-oneflow-pair]').innerHTML=`<div><span>Separate calls</span><strong>${m1.toFixed(1)} <small>± ${s1.toFixed(1)}</small></strong></div><i>↔</i><div><span>Single-agent execution</span><strong>${m2.toFixed(1)} <small>± ${s2.toFixed(1)}</small></strong></div>`;q(root,'[data-oneflow-metric]').textContent=e.target.value+' '+metric;});
+ root.querySelectorAll('[data-oneflow-search]').forEach(button=>button.addEventListener('click',()=>{controller.pause('Design stage selected');root.querySelectorAll('[data-oneflow-search]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));q(root,'[data-oneflow-search-detail]').innerHTML=renderOneflowSearchDetail(button.dataset.oneflowSearch);}));
+ q(root,'[data-oneflow-benchmark]').addEventListener('change',e=>{controller.pause('Benchmark selected');q(root,'[data-oneflow-results]').innerHTML=renderOneflowResultsTable(e.target.value);});
 }
  root.querySelectorAll('video').forEach(video=>{document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause();}).observe(video);});
 }

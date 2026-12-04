@@ -35,8 +35,8 @@ export const SHOP_STEPS = [
     choices:[{label:'Open Trail Mini',type:'click',target:'product-trail',attribute:'—'}, {label:'Open City Pack',type:'click',target:'product-city',attribute:'—'}, {label:'Open Weekender',type:'click',target:'product-weekender',attribute:'—'}, {label:'End the session',type:'terminate',target:'—',attribute:'—'}],answer:1,
     explanation:'“The lightest pack will be easiest to carry” sounds sensible, but it would predict Trail Mini. The fixed example instead opens City Pack.'},
   {name:'Product details',history:['Typed “daypack under $80”.','Opened City Pack.'],page:'City Pack · $72 · choose a color',scene:'product',
-    choices:[{label:'Choose slate',type:'select',target:'color-picker',attribute:'slate'}, {label:'Choose moss',type:'select',target:'color-picker',attribute:'moss'}, {label:'Buy now',type:'click',target:'buy-now',attribute:'—'}],answer:0,
-    explanation:'Both color choices have the same action type and target. Their attribute values differ: selecting moss does not exactly match selecting slate.'},
+    choices:[{label:'Choose slate',type:'click',target:'color-picker.slate',attribute:'—'}, {label:'Choose moss',type:'click',target:'color-picker.moss',attribute:'—'}, {label:'Buy now',type:'click',target:'buy-now',attribute:'—'}],answer:0,
+    explanation:'Both color choices are clicks, but they target different controls. Clicking moss does not exactly match clicking slate.'},
   {name:'Final decision',history:['Typed “daypack under $80”.','Opened City Pack.','Selected slate.'],page:'City Pack · slate · ready to buy',scene:'checkout',
     choices:[{label:'Buy now',type:'click',target:'buy-now',attribute:'—'}, {label:'Open delivery details',type:'click',target:'delivery-details',attribute:'—'}, {label:'End the session',type:'terminate',target:'—',attribute:'—'}],answer:2,
     explanation:'Viewing a product and choosing a color do not guarantee a purchase. This authored session ends without buying.'}
@@ -130,7 +130,7 @@ export function calculateReview(input=REVIEW_DEFAULTS) {
   const setA=new Set(orderA.slice(0,k).map(p=>p.rank)),setB=new Set(orderB.slice(0,k).map(p=>p.rank));
   const overlap=[...setA].filter(rank=>setB.has(rank)).length;
   papers.forEach(p=>{p.acceptA=setA.has(p.rank);p.acceptB=setB.has(p.rank);});
-  return {N,m,k,papers,overlap,overlapPct:100*overlap/k,signalMatch:100*papers.filter(p=>p.acceptA&&p.rank<=k).length/k,rho:s*s/(s*s+noise*noise/m),cutA:(orderA[k-1].a+orderA[k].a)/2,cutB:(orderB[k-1].b+orderB[k].b)/2,selected:papers[clamp(Math.round(p.rank),1,N)-1]};
+  return {N,m,k,signalScale:s,noiseScale:noise,papers,overlap,overlapPct:100*overlap/k,signalMatch:100*papers.filter(p=>p.acceptA&&p.rank<=k).length/k,rho:s*s/(s*s+noise*noise/m),cutA:(orderA[k-1].a+orderA[k].a)/2,cutB:(orderB[k-1].b+orderB[k].b)/2,selected:papers[clamp(Math.round(p.rank),1,N)-1]};
 }
 
 export async function initializeSystemsDemos(scope=document) {

@@ -285,7 +285,7 @@
       },
       {
         "title": "Optimize the workflow",
-        "text": "A designer and critic explore workflows with tree search, balancing task performance and cost."
+        "text": "Before execution, a designer proposes workflow-code changes and a critic refines them. Validation records performance, cost and failures to guide the next search step."
       }
     ],
     "findings": [
@@ -298,6 +298,11 @@
         "title": "Design and execution are separate choices",
         "text": "The study spans seven benchmarks and evaluates both workflow design and execution style. OneFlow’s designer–critic search balances task performance with the cost of the resulting workflow.",
         "source": "https://arxiv.org/html/2601.12307v1"
+      },
+      {
+        "title": "Compare performance with the cost assumption in view",
+        "text": "For HumanEval, the paper reports benchmark cost estimates of $0.026±0.000 for separate calls and $0.020±0.000 for single-agent execution, over three runs. The latter assumes ideal KV-cache reuse from final conversation tokens.",
+        "source": "https://arxiv.org/html/2601.12307v1#A1.T10"
       }
     ],
     "takeaway": "Compare new multi-agent systems with a strong single-model execution of the same workflow before attributing gains to agent multiplicity.",
@@ -305,6 +310,14 @@
       {
         "label": "Paper and experiment tables",
         "url": "https://arxiv.org/html/2601.12307v1"
+      },
+      {
+        "label": "Workflow-design method and Figure 2",
+        "url": "https://arxiv.org/html/2601.12307v1#S3.F2"
+      },
+      {
+        "label": "Cost-estimation assumption",
+        "url": "https://arxiv.org/html/2601.12307v1#S4.SS1"
       }
     ]
   }

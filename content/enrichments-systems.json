@@ -7,7 +7,7 @@
     "steps": [
       {
         "title": "Observe the history",
-        "text": "Each prediction receives the observed page and prior session actions."
+        "text": "Each prediction receives the observed page and prior session history. The reasoning-augmented system also receives synthetic rationales for past actions."
       },
       {
         "title": "Predict a structured action",
@@ -15,7 +15,7 @@
       },
       {
         "title": "Learn from behavior",
-        "text": "Fine-tuning compares action supervision with added synthetic reasoning. Those explanations are training signals, not recorded human intentions."
+        "text": "The reasoning-augmented system learns from synthetic rationales and generates a rationale before its next action. These explanations are model-generated."
       }
     ],
     "findings": [
@@ -58,7 +58,7 @@
       },
       {
         "title": "Select a transaction",
-        "text": "The expected maximum exceeds the reference by σ(n−1)/(n+1). More bidders and wider errors increase this selection premium."
+        "text": "The expected relative premium is σ(n−1)/(n+1). More bidders and wider errors increase this selection premium."
       },
       {
         "title": "Study feedback separately",
@@ -93,7 +93,7 @@
     "related": ["iclr-acceptance","same-family-halo","high-load-call-categorization"],
     "kicker": "Spend deep attention where it changes a decision",
     "question": "How can a reviewing system compare more work without asking everyone for more full reads?",
-    "why": "A reviewing system allocates both attention and opportunity. The paper studies a sequence of readiness screening, short-summary ranking and full review of finalists.",
+    "why": "A reviewing system allocates both attention and opportunity. The paper studies readiness screening, short-summary ranking and full review of finalists, with each submission contributing a peer to the reviewing effort.",
     "steps": [
       {
         "title": "Screen readiness",
