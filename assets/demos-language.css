@@ -389,6 +389,20 @@
 .language-demo .ld-adjustments>summary{cursor:pointer;padding:15px clamp(20px,3vw,36px);font-size:.9rem;font-weight:650;color:#416673}
 .language-demo .ld-adjustments>summary>span{font-weight:400;font-size:.8125rem;color:#52646c;margin-left:16px}
 .language-demo .ld-adjustments[open]>summary{border-bottom:1px solid #dce7ec}
+.language-demo .ld-focused-phone-bar{display:none}
+@media(max-width:650px){
+ .language-demo.has-focused-targets{overflow:visible}
+ .language-demo.has-focused-targets .ld-heading{border-radius:21px 21px 0 0}
+ .language-demo.has-focused-playback .ld-focused-phone-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;position:sticky;top:140px;z-index:5;background:#fff;border:1px solid #c4d7df;border-radius:7px;padding:11px 12px;margin:12px 18px 0;box-shadow:0 3px 8px #1838460d}
+ .language-demo .ld-focused-phone-bar>div{min-width:0}
+ .language-demo .ld-focused-phone-bar span{display:block;font-size:.8125rem;line-height:1.4;color:#4b6571}
+ .language-demo .ld-focused-phone-bar strong{display:block;margin-top:3px;font-size:.9375rem;line-height:1.35;color:#245360;font-weight:600}
+ .language-demo .ld-focused-phone-context{display:grid;gap:2px}
+ .language-demo .ld-focused-phone-context span{font-size:.875rem;line-height:1.4;color:#4b6571}
+ .language-demo .ld-focused-phone-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .language-demo .ld-focused-phone-bar button{min-height:44px;min-width:44px;padding:9px 5px;border:1px solid #b8ced8;border-radius:5px;background:#f7fafb;color:#245360;font-size:.875rem;font-weight:600;line-height:1.4}
+ .language-demo .ld-focused-phone-bar [data-focused-phone-play]{background:#245e6c;color:#fff;border-color:#245e6c}
+}
 .language-demo .ld-adjustments .ld-controls{border-bottom:0;padding-top:21px}
 @media(max-width:650px){.language-demo .ld-heading{padding:23px 18px}.language-demo .ld-tour{padding:17px 18px}.language-demo .ld-tour-top{display:grid;grid-template-columns:1fr;gap:12px}.language-demo .ld-tour-select-label{max-width:none}.language-demo .ld-tour-actions{justify-content:flex-start}.language-demo .ld-tour-actions button{font-size:.875rem;flex:1;padding:8px 5px}.language-demo .ld-tour-cue{margin-top:14px}.language-demo .ld-adjustments>summary{padding:14px 18px}.language-demo .ld-adjustments>summary>span{display:none}}
 .language-demo .ld-reported-label{display:inline-block;padding:8px 11px;margin:0 0 19px;background:#e5f1e9;border:1px solid #b7d4c2;border-radius:5px;font-size:.8125rem;color:#3a6b50;font-weight:650;line-height:1.5}

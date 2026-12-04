@@ -415,15 +415,64 @@ export function languageResultVisible(rect,viewportHeight,topClearance=140){
  return visible>=Math.min(80,rect.height,(viewportHeight-topClearance)*.2);
 }
 
+export function languagePlaybackSelectors(slug,state){
+ if(slug==='frontier-and-localhost')return state.stage==='promote'?['.ld-promotion-gate']:state.stage==='rollback'?['.ld-rollback-state']:['.ld-fixture-outputs .ld-fixture-output:last-child'];
+ if(slug==='what-survives-learned-symbolic-compression')return [state.view==='closure'?'.ld-consequence-comparison':state.view==='consumer'?'.ld-question-ribbon':'.ld-grid'];
+ if(slug==='additive-process-rewards')return ['.ld-grpo-mobile-pipeline > section.is-focus','.ld-grpo-desktop'];
+ return [];
+}
+export function languagePlaybackContext(slug,state){
+ if(slug!=='additive-process-rewards')return [];
+ const trajectory=Math.max(0,Math.min(3,Number(state.trajectory)||0))+1;
+ const setting=value=>String(Number(grpoNumber(Number(value),1)));
+ return [`T${trajectory} · R reference · C current`,`Current: γ ${setting(state.gamma)} · offset ${setting(state.shift)}`,`${state.outcome==='uniform'?'All wrong':'Mixed outcomes'} · ${state.alignment==='shuffled'?'permuted scores':'original scores'}`];
+}
+export function languageFocusedRevealTop(rect,viewportHeight,scrollTop=0,topClearance=140){
+ if(rect.height<=0||viewportHeight<=topClearance)return null;
+ const bottom=viewportHeight-16;
+ if(rect.top>=topClearance&&rect.bottom<=bottom)return null;
+ return Math.abs(rect.top-topClearance)>1?Math.max(0,scrollTop+rect.top-topClearance):null;
+}
+
 if(typeof document!=='undefined') for(const root of document.querySelectorAll('[data-language-demo]')) {
   const slug=root.dataset.languageDemo,config=languageDemos[slug];
   if(!config)continue;
   let state=languageTourState(slug,0),index=0,timer=null,custom=false;
   const result=root.querySelector('[data-demo-result]'),status=root.querySelector('[data-tour-status]'),play=root.querySelector('[data-tour-play]'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const stop=()=>{if(timer){clearInterval(timer);timer=null;}if(play){play.textContent=reduced?.matches?'Step':'Play';play.setAttribute('aria-label',reduced?.matches?'Advance one step; autoplay is disabled for reduced motion':'Play the walkthrough, one step every eight seconds');play.setAttribute('aria-pressed','false');}};
-  const resultVisible=()=>languageResultVisible(result.getBoundingClientRect(),window.innerHeight);
+  const focused=languagePlaybackSelectors(slug,state).length>0,phoneBar=root.querySelector('[data-focused-phone-bar]'),phonePlay=root.querySelector('[data-focused-phone-play]');
+  let visibility=null,observedResult=result;
+  const syncPhoneBar=()=>{
+   if(!phoneBar)return;
+   root.querySelector('[data-focused-phone-title]').textContent=custom?'Custom exploration':config.tour[index].label;
+   root.querySelector('[data-focused-phone-progress]').textContent=custom?'Guide paused':`Step ${index+1} of ${config.tour.length}`;
+   const context=languagePlaybackContext(slug,state);
+   root.querySelectorAll('[data-focused-phone-context]').forEach((node,i)=>{node.textContent=context[i]||'';});
+   const last=index===config.tour.length-1;
+   const prev=root.querySelector('[data-focused-phone-prev]'),next=root.querySelector('[data-focused-phone-next]');
+   if(prev)prev.disabled=!custom&&index===0;if(next)next.disabled=!custom&&last;
+   phonePlay.textContent=reduced?.matches?(last||custom?'Replay':'Next step'):(timer?'Pause':last||custom?'Replay':'Resume');
+   phonePlay.setAttribute('aria-pressed',String(Boolean(timer)));
+   phonePlay.setAttribute('aria-label',reduced?.matches?(last||custom?'Restart the guide; autoplay is disabled for reduced motion':'Advance one step; autoplay is disabled for reduced motion'):(timer?'Pause the walkthrough':last||custom?'Replay the walkthrough from the beginning':'Resume the walkthrough'));
+  };
+  const showPhoneBar=()=>{if(phoneBar){phoneBar.hidden=false;root.classList.add('has-focused-playback');syncPhoneBar();}};
+  const hidePhoneBar=()=>{if(phoneBar){phoneBar.hidden=true;root.classList.remove('has-focused-playback');}};
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}if(play){play.textContent=reduced?.matches?'Step':'Play';play.setAttribute('aria-label',reduced?.matches?'Advance one step; autoplay is disabled for reduced motion':'Play the walkthrough, one step every eight seconds');play.setAttribute('aria-pressed','false');}syncPhoneBar();};
+  const activeResult=()=>focused?languagePlaybackSelectors(slug,state).map(selector=>result.querySelector(selector)).find(node=>node&&node.getClientRects().length)||result:result;
+  const resultClearance=()=>140+(phoneBar&&!phoneBar.hidden&&phoneBar.getClientRects().length?phoneBar.getBoundingClientRect().height+12:0);
+  const resultVisible=()=>languageResultVisible(activeResult().getBoundingClientRect(),window.innerHeight,focused?resultClearance():140);
+  const observeResult=()=>{
+   if(!visibility||!focused)return;
+   const target=activeResult();
+   if(target!==observedResult){visibility.unobserve(observedResult);observedResult=target;visibility.observe(target);}
+  };
   const revealResult=()=>{
    for(const details of root.querySelectorAll('.ld-adjustments[open], .ld-tour-outline[open]'))details.open=false;
+   if(focused){
+    observeResult();
+    const top=languageFocusedRevealTop(activeResult().getBoundingClientRect(),window.innerHeight,window.scrollY,resultClearance());
+    if(top!==null)window.scrollTo({top,behavior:'instant'});
+    return;
+   }
    if(!resultVisible())(root.querySelector('.ld-tour-top')||result).scrollIntoView({block:'start',behavior:'instant'});
   };
   const sync=()=>{
@@ -441,6 +490,7 @@ if(typeof document!=='undefined') for(const root of document.querySelectorAll('[
     if(paragraph){if(paragraph.textContent!==cue)paragraph.textContent=cue;}
     else{const next=document.createElement('p');next.textContent=cue;status.replaceChildren(next);}
    }
+   syncPhoneBar();observeResult();
   };
   const go=next=>{index=Math.max(0,Math.min(config.tour.length-1,next));custom=false;state=languageTourState(slug,index);sync();if(index===config.tour.length-1)stop();};
   const update=event=>{
@@ -455,34 +505,38 @@ if(typeof document!=='undefined') for(const root of document.querySelectorAll('[
       if(event.type==='change')input.value=String(value);
     }
     stop();if(custom&&state[control.key]===value)return;
-    custom=true;state[control.key]=value;sync();
+    custom=true;state[control.key]=value;hidePhoneBar();sync();
   };
   root.addEventListener('input',update);
   root.addEventListener('change',update);
-  root.addEventListener('change',event=>{if(event.target.matches('[data-tour-select]')){stop();go(Number(event.target.value));}});
+  root.addEventListener('change',event=>{if(event.target.matches('[data-tour-select]')){stop();go(Number(event.target.value));if(focused&&event.isTrusted){showPhoneBar();revealResult();}}});
   root.addEventListener('click',event=>{
    const button=event.target.closest('button');if(!button||!root.contains(button))return;
-   if(button.hasAttribute('data-tour-play')){
+   if(button.hasAttribute('data-tour-play')||button.hasAttribute('data-focused-phone-play')){
     if(timer){stop();return;}
-    if(reduced?.matches){stop();go(custom||index===config.tour.length-1?0:index+1);revealResult();return;}
+    if(reduced?.matches){stop();go(custom||index===config.tour.length-1?0:index+1);showPhoneBar();revealResult();return;}
     if(custom||index===config.tour.length-1)go(0);
+    showPhoneBar();
     revealResult();
+    if(focused&&!resultVisible()){stop();return;}
     play.textContent='Pause';play.setAttribute('aria-label','Pause the walkthrough');play.setAttribute('aria-pressed','true');
-    timer=setInterval(()=>{if(document.hidden||!resultVisible()){stop();return;}go(index+1);},8000);return;
+    timer=setInterval(()=>{if(document.hidden||!resultVisible()){stop();return;}go(index+1);if(focused&&!resultVisible())stop();},8000);syncPhoneBar();return;
    }
-   if(button.hasAttribute('data-tour-index')){stop();go(Number(button.dataset.tourIndex));}
-   if(button.hasAttribute('data-tour-next')){stop();go(custom?Math.min(index+1,config.tour.length-1):index+1);}
-   if(button.hasAttribute('data-tour-prev')){stop();go(index-1);}
-   if(button.hasAttribute('data-tour-reset')){stop();go(0);}
+   if(button.hasAttribute('data-tour-index')){stop();go(Number(button.dataset.tourIndex));if(focused){showPhoneBar();revealResult();}}
+   if(button.hasAttribute('data-tour-next')||button.hasAttribute('data-focused-phone-next')){stop();go(custom?Math.min(index+1,config.tour.length-1):index+1);if(focused){showPhoneBar();revealResult();}}
+   if(button.hasAttribute('data-tour-prev')||button.hasAttribute('data-focused-phone-prev')){stop();go(index-1);if(focused){showPhoneBar();revealResult();}}
+   if(button.hasAttribute('data-tour-reset')){stop();hidePhoneBar();go(0);}
    if(button.hasAttribute('data-set-key')){
     const control=config.controls.find(c=>c.key===button.dataset.setKey);if(!control)return;
-    stop();custom=true;state[control.key]=control.type==='hidden'?Number(button.dataset.setValue):button.dataset.setValue;sync();
+    stop();custom=true;state[control.key]=control.type==='hidden'?Number(button.dataset.setValue):button.dataset.setValue;hidePhoneBar();sync();
     Array.from(root.querySelectorAll(`[data-set-key="${control.key}"][data-set-value="${button.dataset.setValue}"]`)).find(item=>item.getClientRects().length>0)?.focus();
    }
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',stop);
   reduced?.addEventListener?.('change',stop);
-  if('IntersectionObserver' in window){const visibility=new IntersectionObserver(entries=>{if(entries.some(entry=>!entry.isIntersecting))stop();},{threshold:0,rootMargin:'-140px 0px 0px 0px'});visibility.observe(result);}
+  if('IntersectionObserver' in window){visibility=new IntersectionObserver(entries=>{const relevant=focused?entries.filter(entry=>entry.target===observedResult).slice(-1):entries;if(relevant.some(entry=>!entry.isIntersecting))stop();},{threshold:0,rootMargin:'-140px 0px 0px 0px'});visibility.observe(result);}
+  if(focused)window.addEventListener('scroll',()=>{if(timer&&!resultVisible())stop();},{passive:true});
+  if(focused)window.addEventListener('resize',()=>{observeResult();if(timer&&!resultVisible())stop();},{passive:true});
   stop();sync();
 }

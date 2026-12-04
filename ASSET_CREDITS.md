@@ -24,6 +24,8 @@ These files are in `assets/spatial-deep/vendor/`. Their **MIT license**, includi
 
 These works remain credited to their original authors. Remote hosting and public availability are not a new license grant from this website. Papers, research assets, code, datasets and patent documents retain their own rights, licenses and citation instructions. Except for the identified OmniCAD overview, research media are referenced at their official hosts rather than redistributed in this repository.
 
+The public [reviewed-asset manifest](assets/spatial-deep/reviewed-assets.js) records the identities used by three annotated views: the normalized four-model CCPO `game42` payload; OmniCAD's reference GLB and component order; and ViewNeXt's cow-scene manifest, point buffer and color buffer. The loaders check these identities and the relevant structure before displaying their annotations. ViewNeXt's displayed view counts come from its verified manifest. A mismatch preserves access to the official source. These fingerprints cover the listed data and geometry; the separately credited remote raster images and videos retain their original source links.
+
 ## Original material
 
 The homepage assembly, source-fidelity examples, process-weight arithmetic, paper schematics, interaction interfaces and social cards were created for this site. The local ShopCART product drawings in `assets/systems-deep/` depict invented products in a fixed authored session. The OmniMech SVG loading preview in `assets/spatial-deep/omnimech-preview.svg` is a conceptual drawing-to-solid illustration, not a benchmark sample.

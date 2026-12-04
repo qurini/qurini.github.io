@@ -401,7 +401,7 @@
       "Dmitri Kalaev",
       "Alexey Shvets"
     ],
-    "summary": "Connects the impossibility of universal fixes with the practical value of covering recurring failure modes in a bounded deployment.",
+    "summary": "A mathematical model of how targeted fixes cover recurring AI failures within a defined task, and where that coverage ends.",
     "topic": "language",
     "status": "Accepted",
     "venue": "COLM 2026 CBW",

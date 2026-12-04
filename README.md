@@ -57,9 +57,13 @@ Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enl
 
 Playback is opt-in, with pause, step or reset controls where applicable. Reduced-motion settings remove continuous transitions; the paper walkthroughs provide discrete states. Spatial tours pause when their active visual leaves view, and manual viewer interaction takes control. Explicit spatial resource loads have a 30-second deadline, including response bodies, and return to a retry state on failure. Native images and videos use browser-managed loading.
 
+The CCPO task trace, annotated OmniCAD assembly, and ViewNeXt reconstruction are checked against the public identities in `assets/spatial-deep/reviewed-assets.js` before their annotated views load. These checks prevent a changed upstream file from silently inheriting the old task, component or camera labels. A mismatch leaves the official source link available.
+
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 Language walkthroughs have a **Copy step link** button. It shares a named guided state as `?step=3#demo` on the public project URL. These links open the explanation at that step without starting playback. Custom control combinations stay local; select a guided step to share one. Keep guided-step order stable when possible so existing links preserve their meaning.
+
+The longer Frontier, symbolic-compression and additive-reward walkthroughs reveal the relevant comparison after a visitor chooses a step. On phones they keep Back/Next and playback controls beside it; reward steps also retain the selected trajectory and settings. Timed changes never scroll and pause when their comparison leaves view. The review-funnel example places its current explanation before the phone diagram, and the market example keeps both sample means with the playback control.
 
 ## Update share images — optional
 
@@ -89,6 +93,8 @@ For a changed page, also inspect it in a browser:
 5. For remote media, test both a successful load and the visible retry/source-link fallback.
 
 Development checks have included desktop and phone-width visual passes, real OmniCAD/OmniMech/ViewNeXt loading, arithmetic boundary checks, and injected stalled-download and partial-viewer failures. These are separate from the repeatable static checker; repeat the relevant browser checks after a change.
+
+Run `node scripts/check-reviewed-assets.mjs` for the offline content-guard checks. Add `--live` to verify the current official bytes, mesh order and tamper cases; those requests are bounded and keep media in memory rather than saving it. If a reviewed identity changes, inspect the new public source and its task/component/camera mapping before updating its fingerprint and review date. Do not refresh hashes automatically or add downloaded research media to the repository.
 
 ## Publish
 

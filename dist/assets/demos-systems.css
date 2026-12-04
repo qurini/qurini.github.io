@@ -122,3 +122,27 @@
  .systems-demo.sd-shopcart.has-shop-playback .sd-store-action-summary:not([hidden]){display:flex;align-items:baseline;flex-wrap:wrap;flex:0 0 100%;gap:1px 6px;padding:8px 0 9px;border-top:1px solid #d7dcd0;font-size:14px;line-height:1.4;color:#4c5a40}
  .systems-demo .sd-store-action-summary strong{font-weight:600;color:#35472b}
 }
+
+/* Keep phone playback controls with the changing result. */
+.systems-demo [data-scene-playback],.systems-demo .sd-market-phone-summary{display:none}
+.systems-demo .sd-flow-layout{display:flex;flex-direction:column}
+.systems-demo .sd-flow-layout>.sd-flow-visual{order:1}
+.systems-demo .sd-flow-layout>.sd-flow-note{order:2}
+.systems-demo .sd-flow-layout>.sd-traversal-story{order:3}
+.systems-demo .sd-traversal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:540px){
+ .systems-demo.sd-deep .sd-flow-layout>.sd-traversal-story{order:0;margin:0 0 22px;padding-top:0;border-top:0;min-height:0}
+ .systems-demo.sd-deep .sd-traversal-story>.sd-paper-token{display:none}
+ .systems-demo.sd-deep .sd-traversal-story>div{min-width:0;width:100%}
+ .systems-demo.has-scene-playback [data-scene-playback]:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;min-width:76px;padding:8px 12px;border:1px solid #49658e;border-radius:5px;background:#49658e;color:white;font-size:14px;line-height:1.3}
+ .systems-demo.has-scene-playback [data-scene-playback]:focus-visible{outline:3px solid white;outline-offset:-6px}
+ .systems-demo.has-scene-playback .sd-market-phone-summary:not([hidden]){display:block;position:sticky;top:140px;z-index:5;padding:12px;background:#edf2f8;border:1px solid #b8c7d9;border-radius:7px;margin-bottom:22px}
+ .systems-demo .sd-scene-playback-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .systems-demo .sd-scene-playback-heading>div{min-width:0}
+ .systems-demo .sd-scene-playback-heading b{display:block;font-size:14px;line-height:1.4;color:#385578;font-weight:600}
+ .systems-demo .sd-scene-playback-heading span{display:block;font-size:14px;line-height:1.4;color:#48627f;margin-top:4px}
+ .systems-demo .sd-market-summary-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .systems-demo .sd-market-summary-values .sd-market-readout{display:flex;flex-direction:column;align-items:start;justify-content:start;gap:4px;margin:12px 0 0;line-height:1.4}
+ .systems-demo .sd-market-summary-values .sd-market-readout>span{font-size:14px;color:#48627f}
+ .systems-demo.has-scene-playback .sd-market-mobile .sd-mobile-histogram>.sd-market-readout{display:none}
+}

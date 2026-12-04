@@ -3,14 +3,17 @@
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { withResourceDeadline,readRemoteResource } from './resources.js';
+import { REVIEWED_ASSETS } from './reviewed-assets.js';
+import {verifyOmniCAD,verifyOmniCADMeshOrder,verifyViewManifest,verifyViewBuffers,viewSceneCounts,ReviewedContentError} from './reviewed-content.js';
 
 const palette=[0x3276a3,0xeaab50,0x4e9d85,0xeaab50,0x9378b5,0xd47c67,0xeaab50,0x70a7b5,0x728b4d,0xd47c67];
 const cadBase='https://www.omnieda.com/omnicad/public/media/qualitative_3d/';
 const viewsBase='https://phai-lab.github.io/ViewNext/mv/';
+const disposeObject=object=>object.traverse(o=>{o.geometry?.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());});
 function engine(host,up=[0,1,0]){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
   let controls,observer;const scene=new THREE.Scene();
-  const dispose=()=>{observer?.disconnect();controls?.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());});renderer.dispose();renderer.domElement.remove();};
+  const dispose=()=>{observer?.disconnect();controls?.dispose();disposeObject(scene);renderer.dispose();renderer.domElement.remove();};
   try{
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
   renderer.setClearColor(0xe9f0f2);renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -32,11 +35,14 @@ function engine(host,up=[0,1,0]){
 export async function loadModelWorkbench(host,{kind='omnicad',onPick=()=>{},signal:parentSignal}={}){
  return withResourceDeadline(async signal=>{
   const {GLTFLoader}=await import('./vendor/GLTFLoader.js');
-  const url=kind==='omnicad'?cadBase+'models/case-01_ground_truth.glb':'https://omnimech.dev/models/case-01-gt.glb';
+  const url=kind==='omnicad'?REVIEWED_ASSETS.omnicad.url:'https://omnimech.dev/models/case-01-gt.glb';
   // Fetch and parse first, so a failed fetch leaves the static poster intact.
-  const buffer=await readRemoteResource(url,'arrayBuffer',signal);const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(buffer,new URL('.',url).href,resolve,reject));
-  signal.throwIfAborted();
-  const e=engine(host);try{const group=gltf.scene;e.scene.add(group);
+  const buffer=await readRemoteResource(url,'arrayBuffer',signal);
+  if(kind==='omnicad')await verifyOmniCAD(buffer,signal);
+  const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(buffer,new URL('.',url).href,resolve,reject));
+  let e;
+  try{signal.throwIfAborted();e=engine(host);}catch(error){disposeObject(gltf.scene);throw error;}
+  try{const group=gltf.scene;e.scene.add(group);
   e.scene.add(new THREE.HemisphereLight(0xffffff,0x718c96,2.2));
   const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,6,5);e.scene.add(light);
   const rim=new THREE.DirectionalLight(0xd6e8ff,2);rim.position.set(-4,2,-3);e.scene.add(rim);
@@ -49,6 +55,7 @@ export async function loadModelWorkbench(host,{kind='omnicad',onPick=()=>{},sign
     if(!o.geometry.getAttribute('normal'))o.geometry.computeVertexNormals();
     const previous=o.material;(Array.isArray(previous)?previous:[previous]).forEach(m=>m.dispose());
     o.material=new THREE.MeshStandardMaterial({color:kind==='omnicad'?palette[meshes.length%palette.length]:0x8ba4ad,metalness:.25,roughness:.42,flatShading:true,side:THREE.DoubleSide});const b=new THREE.Box3().setFromObject(o);meshes.push({mesh:o,position:o.position.clone(),direction:b.getCenter(new THREE.Vector3()).sub(new THREE.Box3().setFromObject(group).getCenter(new THREE.Vector3())),color:o.material.color.clone()});}});
+  if(kind==='omnicad')verifyOmniCADMeshOrder(meshes.map(m=>m.mesh.name));
   meshes.forEach((m,i)=>{if(m.direction.length()<.03)m.direction.set((i%3)-1,1,0);m.direction.normalize();});
   e.camera.position.set(3.2,2.1,3.8);e.controls.target.set(0,0,0);e.controls.minDistance=1;e.controls.maxDistance=12;e.controls.update();
   let selected=-1,exploded=0;
@@ -64,9 +71,11 @@ export async function loadModelWorkbench(host,{kind='omnicad',onPick=()=>{},sign
 
 export async function loadCameraScene(host,{key='cow',onSelect=()=>{},signal:parentSignal}={}){
  return withResourceDeadline(async signal=>{
-  if(!['cow','red_car','tnt_train'].includes(key))throw new Error('Unknown released scene.');
-  const base=viewsBase+key+'/',data=await readRemoteResource(base+'scene.json','json',signal);
-  const buffers=await Promise.all(['pts.bin','col.bin'].map(n=>readRemoteResource(base+n,'arrayBuffer',signal)));
+  const spec=REVIEWED_ASSETS.viewnext;
+  if(key!==spec.key)throw new ReviewedContentError('ViewNeXt scene','This scene has no reviewed annotation record.');
+  const base=viewsBase+key+'/',raw=await readRemoteResource(spec.manifest.url,'text',signal),data=await verifyViewManifest(raw,signal);
+  const buffers=await Promise.all([spec.positions,spec.colors].map(asset=>readRemoteResource(asset.url,'arrayBuffer',signal)));
+  await verifyViewBuffers(data,buffers[0],buffers[1],signal);
   signal.throwIfAborted();
   const e=engine(host,data.up);try{const raw=new Int16Array(buffers[0]),pos=new Float32Array(raw.length);for(let i=0;i<raw.length;i++)pos[i]=raw[i]/32767*data.lim;
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(pos,3));geometry.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(buffers[1]),3,true));
@@ -82,7 +91,7 @@ export async function loadCameraScene(host,{key='cow',onSelect=()=>{},signal:par
   const marker=new THREE.Mesh(new THREE.SphereGeometry(.024,12,8),new THREE.MeshBasicMaterial({color:0x1e5d9c}));e.scene.add(marker);
   const choose=i=>{selected=Math.max(0,Math.min(data.cams.length-1,i));cameras.forEach((v,j)=>{v.line.material.color.setHex(j===selected?0x2455a5:v.c.role==='input'?0xc7771b:0x7f929d);v.line.material.opacity=j===selected||v.c.role==='input'?1:.5;});marker.position.copy(cameras[selected].o);onSelect(selected,data.cams[selected],base+data.cams[selected].file);e.render();};
   let down;const p=new THREE.Vector3();e.canvas.addEventListener('pointerdown',ev=>{down=[ev.clientX,ev.clientY];});e.canvas.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>5)return;const r=e.canvas.getBoundingClientRect();let best=-1,distance=23;cameras.forEach((c,i)=>{p.copy(c.o).project(e.camera);if(p.z>1)return;const d=Math.hypot((p.x+1)*r.width/2-(ev.clientX-r.left),(1-p.y)*r.height/2-(ev.clientY-r.top));if(d<distance){distance=d;best=i;}});if(best>=0)choose(best);});
-  choose(Math.max(0,input));return{...e,choose,data,showCameras(visible){cameras.forEach(c=>c.line.visible=visible);marker.visible=visible;e.render();},showCloud(visible){cloud.visible=visible;e.render();}};
+  choose(Math.max(0,input));return{...e,choose,data,reviewedCounts:viewSceneCounts(data),showCameras(visible){cameras.forEach(c=>c.line.visible=visible);marker.visible=visible;e.render();},showCloud(visible){cloud.visible=visible;e.render();}};
   }catch(error){e.dispose();throw error;}
  },{signal:parentSignal});
 }

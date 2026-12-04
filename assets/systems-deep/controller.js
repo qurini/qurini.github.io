@@ -13,13 +13,14 @@ export function initializeDeepSystems(scope=document) {
     if(root.dataset.systemsReady)return;
     root.dataset.systemsReady='true';
     const slug=root.dataset.systemsDemo,query=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),mobileReview=window.matchMedia('(max-width: 760px)');
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),mobileReview=window.matchMedia('(max-width: 760px)'),phoneScene=window.matchMedia('(max-width: 540px)');
+    const hasScenePlayback=slug==='estimated-dynamic-equilibrium'||slug==='change-the-funnel';
     const defaults=slug==='estimated-dynamic-equilibrium'?MARKET_DEFAULTS:slug==='change-the-funnel'?FUNNEL_DEFAULTS:REVIEW_DEFAULTS;
     let seed=defaults.seed??7,draws=64,marketStage=0,marketRegime=0,reviewYear=4,funnelCase='finalist',funnelStep=0,budgetStage='summary';
-    let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},shopPlaybackShown=false,timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
+    let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},shopPlaybackShown=false,scenePlaybackShown=false,timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
     const animations=new Set();
     const announce=text=>{const out=query('[data-systems-announcement]');if(out&&out.textContent!==text)out.textContent=text;};
-    const activeVisual=()=>query(slug==='shopcart'?'.sd-shopping-browser':slug==='estimated-dynamic-equilibrium'?'.sd-market-canvas':slug==='change-the-funnel'?'.sd-flow-visual':mobileReview.matches?'.sd-mobile-rank-chart':'.sd-boards');
+    const activeVisual=()=>query(slug==='shopcart'?'.sd-shopping-browser':slug==='estimated-dynamic-equilibrium'?phoneScene.matches&&scenePlaybackShown&&marketStage===1?'.sd-market-phone-summary':'.sd-market-canvas':slug==='change-the-funnel'?phoneScene.matches?'.sd-traversal-story':'.sd-flow-visual':mobileReview.matches?'.sd-mobile-rank-chart':'.sd-boards');
     const sceneVisible=()=>{
       const scene=activeVisual();if(!scene||document.hidden)return false;
       const rect=scene.getBoundingClientRect(),bottom=window.innerHeight-24,available=bottom-SCENE_TOP;
@@ -33,20 +34,32 @@ export function initializeDeepSystems(scope=document) {
       if(observed)observer.observe(observed);
     };
     const revealScene=()=>{
-      const scene=activeVisual();if(!scene)return;
+      const scene=slug==='estimated-dynamic-equilibrium'&&phoneScene.matches?query('.sd-market-canvas'):activeVisual();if(!scene)return;
       const rect=scene.getBoundingClientRect(),bottom=window.innerHeight-24,available=bottom-SCENE_TOP;
       if(rect.width<=0||rect.height<=0||available<=0)return;
       const visible=Math.max(0,Math.min(rect.bottom,bottom)-Math.max(rect.top,SCENE_TOP));
-      const needsReveal=rect.height<=available?rect.top<SCENE_TOP||rect.bottom>bottom:visible<available*.15;
+      const needsReveal=rect.height<=available?rect.top<SCENE_TOP||rect.bottom>bottom:hasScenePlayback?Math.abs(rect.top-SCENE_TOP)>1:visible<available*.15;
       if(needsReveal)window.scrollTo({top:Math.max(0,window.scrollY+rect.top-SCENE_TOP),behavior:reduced.matches?'instant':'smooth'});
     };
     const params=()=>{const p={...defaults,seed,draws};all('[data-param]').forEach(el=>{p[el.dataset.param]=el.type==='range'||el.type==='number'?Number(el.value):el.value;});return p;};
     const labels=()=>all('[data-param]').forEach(input=>{const out=query(`[data-value="${input.dataset.param}"]`);if(out)out.textContent=Number(input.value).toLocaleString('en-US')+(input.dataset.suffix||'');});
     const setInputs=values=>{for(const [key,value] of Object.entries(values)){const input=query(`[data-param="${key}"]`);if(input)input.value=value;}labels();};
-    const swap=(selector,html)=>{
+    const swap=(selector,html,preserveSelector=null)=>{
       const node=query(selector),active=document.activeElement,id=node?.contains(active)?active.id:null;
       if(!node)return;
+      const preserved=preserveSelector?node.querySelector(preserveSelector):null;
       node.innerHTML=html;
+      if(preserved){
+        const fresh=node.querySelector(preserveSelector);
+        if(fresh){
+          preserved.hidden=fresh.hidden;
+          fresh.querySelectorAll('[data-stable-text]').forEach(next=>{
+            const previous=preserved.querySelector(`[data-stable-text="${next.dataset.stableText}"]`);
+            if(previous&&previous.textContent!==next.textContent)previous.textContent=next.textContent;
+          });
+          fresh.replaceWith(preserved);
+        }
+      }
       if(id)document.getElementById(id)?.focus({preventScroll:true});
       observeScene();
     };
@@ -67,16 +80,26 @@ export function initializeDeepSystems(scope=document) {
       button.setAttribute('aria-pressed',String(playing));
       button.setAttribute('aria-label',playing?'Pause shopping walkthrough':finished?'Replay shopping walkthrough':reduced.matches?'Advance shopping walkthrough one step':'Resume shopping walkthrough');
     };
+    const syncScenePlayback=()=>{
+      if(!hasScenePlayback)return;
+      root.classList.toggle('has-scene-playback',scenePlaybackShown);
+      const button=query('[data-scene-playback]');if(!button)return;
+      const playing=timer!==null||pendingPlay,finished=slug==='estimated-dynamic-equilibrium'?draws>=2048:funnelStep>=funnelJourney(funnelCase).length-1;
+      button.hidden=!scenePlaybackShown;
+      button.textContent=playing?'Pause':finished?'Replay':reduced.matches?'Step':'Resume';
+      button.setAttribute('aria-pressed',String(playing));
+      button.setAttribute('aria-label',`${playing?'Pause':finished?'Replay':reduced.matches?'Advance one step in':'Resume'} ${slug==='estimated-dynamic-equilibrium'?'auction sampling':'the paper walkthrough'}`);
+    };
     const pause=()=>{
       if(timer!==null){clearInterval(timer);clearTimeout(timer);}timer=null;
       clearTimeout(pendingTimer);pendingTimer=null;pendingPlay=false;animations.forEach(a=>a.cancel());
       const play=query('[data-systems-play]');if(play){play.setAttribute('aria-pressed','false');play.querySelector('[data-play-text]').textContent=play.dataset.playLabel;play.querySelector('.sd-play-icon').textContent='▶';}
-      syncShopPlayback();
+      syncShopPlayback();syncScenePlayback();
     };
     const renderShop=()=>{swap('[data-shop-experience]',shopExperience({...shop,playbackShown:shopPlaybackShown}));syncShopPlayback();};
     const renderShopEvidence=()=>swap('[data-shop-chart]',shopEvidence(query('[data-shop-model]').value,query('[data-shop-metric]').value,query('[data-shop-benchmark]').checked));
     const renderMarket=()=>{
-      labels();swap('[data-market-scene-view]',marketScene(params(),marketStage));
+      labels();swap('[data-market-scene-view]',marketScene(params(),marketStage,scenePlaybackShown),'[data-market-phone-summary]');syncScenePlayback();
       all('[data-market-scene]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.marketScene)===marketStage)));
       const limit=draws>=2048;query('[data-market-batch]').disabled=limit;query('[data-systems-step]').disabled=limit;
       if(limit)pause();
@@ -87,7 +110,7 @@ export function initializeDeepSystems(scope=document) {
       caseSelect.querySelector('[value="audited"]').disabled=p.gate===100||p.audit===0;
       if((p.gate===100&&funnelCase!=='finalist')||(p.audit===0&&funnelCase==='audited')){funnelCase='finalist';funnelStep=0;caseSelect.value='finalist';announce('The chosen assumptions leave no such audit path; showing the main path.');}
       const old=query('[data-flow-token]'),previous=old?[Number(old.dataset.x),Number(old.dataset.y)]:null;
-      swap('[data-funnel-flow]',funnelFlow(params(),funnelCase,funnelStep,budgetStage));
+      swap('[data-funnel-flow]',funnelFlow(params(),funnelCase,funnelStep,budgetStage,scenePlaybackShown));syncScenePlayback();
       swap('[data-funnel-budget]',funnelBudget(params(),budgetStage));swap('[data-funnel-coverage]',funnelCoverage(params()));
       const token=query('[data-flow-token]');if(motion&&previous)animate(token,[{transform:`translate(${previous[0]}px, ${previous[1]}px)`},{transform:`translate(${token.dataset.x}px, ${token.dataset.y}px)`}],{duration:650});
     };
@@ -149,19 +172,23 @@ export function initializeDeepSystems(scope=document) {
       if(timer!==null||pendingPlay){pause();return;}
       if(document.hidden){pause();return;}
       if(slug==='shopcart'){shopPlaybackShown=true;syncShopPlayback();}
+      if(hasScenePlayback)scenePlaybackShown=true;
+      if(slug==='change-the-funnel'){
+        if(funnelStep>=funnelJourney(funnelCase).length-1)funnelStep=0;
+        renderFunnel();
+      }
+      if(slug==='estimated-dynamic-equilibrium'){if(draws>=2048)draws=1;marketStage=1;renderMarket();}
       if(reduced.matches){
         if(slug==='shopcart'&&shop.step===2&&shop.revealed[2]){shop.step=0;shop.revealed=[false,false,false];renderShop();}
         revealScene();step();return;
       }
       if(slug==='shopcart'&&shop.step===2&&shop.revealed[2]){shop.step=0;shop.revealed=[false,false,false];renderShop();}
-      if(slug==='change-the-funnel'&&funnelStep>=funnelJourney(funnelCase).length-1){funnelStep=0;renderFunnel();}
-      if(slug==='estimated-dynamic-equilibrium'){if(draws>=2048)draws=1;marketStage=1;renderMarket();}
       ticks=0;const play=query('[data-systems-play]');play.setAttribute('aria-pressed','true');play.querySelector('[data-play-text]').textContent='Pause';play.querySelector('.sd-play-icon').textContent='Ⅱ';
-      pendingPlay=true;syncShopPlayback();revealScene();beginVisiblePlayback();
+      pendingPlay=true;syncShopPlayback();syncScenePlayback();revealScene();beginVisiblePlayback();
       if(pendingPlay)pendingTimer=setTimeout(()=>{if(sceneVisible())beginVisiblePlayback();else pause();},1200);
     };
     const reset=()=>{
-      shopPlaybackShown=false;pause();animations.forEach(a=>a.cancel());seed=defaults.seed??7;draws=64;marketStage=0;funnelStep=0;funnelCase='finalist';budgetStage='summary';setInputs(defaults);
+      shopPlaybackShown=false;scenePlaybackShown=false;pause();animations.forEach(a=>a.cancel());seed=defaults.seed??7;draws=64;marketStage=0;funnelStep=0;funnelCase='finalist';budgetStage='summary';setInputs(defaults);
       if(slug==='shopcart'){shop={step:0,choices:[null,null,null],revealed:[false,false,false]};query('[data-shop-model]').value='Qwen2.5-7B';query('[data-shop-metric]').value='accuracy';query('[data-shop-benchmark]').checked=true;renderShop();renderShopEvidence();}
       if(slug==='change-the-funnel')query('[data-funnel-case]').value='finalist';
       if(slug==='iclr-acceptance')all('[data-review-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));
@@ -170,7 +197,7 @@ export function initializeDeepSystems(scope=document) {
     root.addEventListener('click',event=>{
       if(event.target.closest('a,summary'))pause();
       const b=event.target.closest('button');if(!b||!root.contains(b))return;
-      if(b.matches('[data-systems-play],[data-shop-playback]')){start();return;}
+      if(b.matches('[data-systems-play],[data-shop-playback],[data-scene-playback]')){start();return;}
       if(b.matches('[data-systems-step]')){pause();revealScene();step();return;}
       if(b.matches('[data-reset-systems]')){reset();return;}
       pause();
@@ -220,6 +247,7 @@ export function initializeDeepSystems(scope=document) {
       },{rootMargin:`-${SCENE_TOP}px 0px -24px 0px`,threshold:[0,.15]});observeScene();
     }else window.addEventListener('scroll',()=>{if(pendingPlay)beginVisiblePlayback();else if(timer!==null&&!sceneVisible())pause();},{passive:true});
     reduced.addEventListener('change',()=>{pause();animations.forEach(a=>a.cancel());motionNote();});
+    if(hasScenePlayback)phoneScene.addEventListener('change',()=>{pause();observeScene();});
     if(slug==='iclr-acceptance'){
       query('[data-review-full]').open=!mobileReview.matches;
       mobileReview.addEventListener('change',()=>{pause();query('[data-review-full]').open=!mobileReview.matches;observeScene();});
