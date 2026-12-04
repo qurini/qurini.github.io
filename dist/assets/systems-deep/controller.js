@@ -16,7 +16,7 @@ export function initializeDeepSystems(scope=document) {
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),mobileReview=window.matchMedia('(max-width: 760px)');
     const defaults=slug==='estimated-dynamic-equilibrium'?MARKET_DEFAULTS:slug==='change-the-funnel'?FUNNEL_DEFAULTS:REVIEW_DEFAULTS;
     let seed=defaults.seed??7,draws=64,marketStage=0,marketRegime=0,reviewYear=4,funnelCase='finalist',funnelStep=0,budgetStage='summary';
-    let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
+    let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},shopPlaybackShown=false,timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
     const animations=new Set();
     const announce=text=>{const out=query('[data-systems-announcement]');if(out&&out.textContent!==text)out.textContent=text;};
     const activeVisual=()=>query(slug==='shopcart'?'.sd-shopping-browser':slug==='estimated-dynamic-equilibrium'?'.sd-market-canvas':slug==='change-the-funnel'?'.sd-flow-visual':mobileReview.matches?'.sd-mobile-rank-chart':'.sd-boards');
@@ -56,12 +56,24 @@ export function initializeDeepSystems(scope=document) {
       animations.add(animation);animation.finished.catch(()=>{}).finally(()=>animations.delete(animation));
     };
     const motionNote=()=>{const el=query('[data-motion-note]');if(el)el.textContent=reduced.matches?'Reduced motion: play advances one step.':'Starts only when you press play.';};
+    const syncShopPlayback=()=>{
+      if(slug!=='shopcart')return;
+      root.classList.toggle('has-shop-playback',shopPlaybackShown);
+      const actionSummary=query('[data-shop-action-summary]');if(actionSummary)actionSummary.hidden=!shopPlaybackShown||!shop.revealed[shop.step];
+      const button=query('[data-shop-playback]');if(!button)return;
+      const playing=timer!==null||pendingPlay,finished=shop.step===2&&shop.revealed[2];
+      button.hidden=!shopPlaybackShown;
+      button.textContent=playing?'Pause':finished?'Replay':reduced.matches?'Step':'Resume';
+      button.setAttribute('aria-pressed',String(playing));
+      button.setAttribute('aria-label',playing?'Pause shopping walkthrough':finished?'Replay shopping walkthrough':reduced.matches?'Advance shopping walkthrough one step':'Resume shopping walkthrough');
+    };
     const pause=()=>{
       if(timer!==null){clearInterval(timer);clearTimeout(timer);}timer=null;
       clearTimeout(pendingTimer);pendingTimer=null;pendingPlay=false;animations.forEach(a=>a.cancel());
       const play=query('[data-systems-play]');if(play){play.setAttribute('aria-pressed','false');play.querySelector('[data-play-text]').textContent=play.dataset.playLabel;play.querySelector('.sd-play-icon').textContent='▶';}
+      syncShopPlayback();
     };
-    const renderShop=()=>swap('[data-shop-experience]',shopExperience(shop));
+    const renderShop=()=>{swap('[data-shop-experience]',shopExperience({...shop,playbackShown:shopPlaybackShown}));syncShopPlayback();};
     const renderShopEvidence=()=>swap('[data-shop-chart]',shopEvidence(query('[data-shop-model]').value,query('[data-shop-metric]').value,query('[data-shop-benchmark]').checked));
     const renderMarket=()=>{
       labels();swap('[data-market-scene-view]',marketScene(params(),marketStage));
@@ -136,16 +148,20 @@ export function initializeDeepSystems(scope=document) {
     const start=()=>{
       if(timer!==null||pendingPlay){pause();return;}
       if(document.hidden){pause();return;}
-      if(reduced.matches){revealScene();step();return;}
+      if(slug==='shopcart'){shopPlaybackShown=true;syncShopPlayback();}
+      if(reduced.matches){
+        if(slug==='shopcart'&&shop.step===2&&shop.revealed[2]){shop.step=0;shop.revealed=[false,false,false];renderShop();}
+        revealScene();step();return;
+      }
       if(slug==='shopcart'&&shop.step===2&&shop.revealed[2]){shop.step=0;shop.revealed=[false,false,false];renderShop();}
       if(slug==='change-the-funnel'&&funnelStep>=funnelJourney(funnelCase).length-1){funnelStep=0;renderFunnel();}
       if(slug==='estimated-dynamic-equilibrium'){if(draws>=2048)draws=1;marketStage=1;renderMarket();}
       ticks=0;const play=query('[data-systems-play]');play.setAttribute('aria-pressed','true');play.querySelector('[data-play-text]').textContent='Pause';play.querySelector('.sd-play-icon').textContent='Ⅱ';
-      pendingPlay=true;revealScene();beginVisiblePlayback();
+      pendingPlay=true;syncShopPlayback();revealScene();beginVisiblePlayback();
       if(pendingPlay)pendingTimer=setTimeout(()=>{if(sceneVisible())beginVisiblePlayback();else pause();},1200);
     };
     const reset=()=>{
-      pause();animations.forEach(a=>a.cancel());seed=defaults.seed??7;draws=64;marketStage=0;funnelStep=0;funnelCase='finalist';budgetStage='summary';setInputs(defaults);
+      shopPlaybackShown=false;pause();animations.forEach(a=>a.cancel());seed=defaults.seed??7;draws=64;marketStage=0;funnelStep=0;funnelCase='finalist';budgetStage='summary';setInputs(defaults);
       if(slug==='shopcart'){shop={step:0,choices:[null,null,null],revealed:[false,false,false]};query('[data-shop-model]').value='Qwen2.5-7B';query('[data-shop-metric]').value='accuracy';query('[data-shop-benchmark]').checked=true;renderShop();renderShopEvidence();}
       if(slug==='change-the-funnel')query('[data-funnel-case]').value='finalist';
       if(slug==='iclr-acceptance')all('[data-review-preset]').forEach(el=>el.setAttribute('aria-pressed','false'));
@@ -154,7 +170,7 @@ export function initializeDeepSystems(scope=document) {
     root.addEventListener('click',event=>{
       if(event.target.closest('a,summary'))pause();
       const b=event.target.closest('button');if(!b||!root.contains(b))return;
-      if(b.matches('[data-systems-play]')){start();return;}
+      if(b.matches('[data-systems-play],[data-shop-playback]')){start();return;}
       if(b.matches('[data-systems-step]')){pause();revealScene();step();return;}
       if(b.matches('[data-reset-systems]')){reset();return;}
       pause();

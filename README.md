@@ -47,7 +47,7 @@ To add a paper, give it a unique slug in `content/publications.json`, add its na
 - **Agent behavior:** CCPO explores contextual peer weights and an actual released evaluation trace. OneFlow follows a concrete customer-support task through Plan, Draft, Critique and Revise, comparing input processing at the current step and across the workflow.
 - **Language and reliability:** Guided examples expose preserved facts, relation paths, checker decisions, conditional error models and conversation-analysis stages. Frontier and Localhost checks actual example output strings against declared contracts. The process-reward page follows the same four trajectories from raw rewards to standardized advantages, including the zero-spread boundary.
 - **Systems:** ShopCART combines an authored shopping session with all 23 rows of its published Table 1. The market and peer-review pages separate illustrative simulations from the papers' reported results.
-- **Initiatives:** Telegrapher follows information through two compact rewrites. SkillFed walks through a documented public catalogue example and links back to its publishers.
+- **Initiatives:** Telegrapher follows information through two compact rewrites, then lets visitors compare a question that needs an omitted detail with one that still has an answer. SkillFed traces three parts of a documented public request to the corresponding skills and their source instructions.
 
 The examples run in the browser; there is no model inference, private endpoint, analytics service or database. Every authored example is distinguished from released media or reported measurements.
 
@@ -56,6 +56,8 @@ Three.js and its required addons are vendored locally under the MIT license. The
 Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 
 Playback is opt-in, with pause, step or reset controls where applicable. Reduced-motion settings remove continuous transitions; the paper walkthroughs provide discrete states. Spatial tours pause when their active visual leaves view, and manual viewer interaction takes control. Explicit spatial resource loads have a 30-second deadline, including response bodies, and return to a retry state on failure. Native images and videos use browser-managed loading.
+
+On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 Language walkthroughs have a **Copy step link** button. It shares a named guided state as `?step=3#demo` on the public project URL. These links open the explanation at that step without starting playback. Custom control combinations stay local; select a guided step to share one. Keep guided-step order stable when possible so existing links preserve their meaning.
 

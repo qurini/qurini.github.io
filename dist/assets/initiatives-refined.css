@@ -8,3 +8,95 @@
 @keyframes catalogue-wire{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes catalogue-arrive{from{transform:translateY(7px)}to{transform:translateY(0)}}
 @media(max-width:680px){.skillfed-inspector{grid-template-columns:1fr;gap:15px;padding:21px}.skillfed-inspector>a{grid-column:1}.catalogue-match .match-purpose{grid-column:2;grid-row:1/3;min-height:0;margin:0}.catalogue-match .match-inspect{grid-column:1/-1;margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.fact-path,.pipeline-wire,.catalogue-match{animation:none!important;transition:none!important}}
+
+/* Question-dependent fidelity keeps the source fixed while the reading task changes. */
+.initiative-demo [hidden]{display:none!important}
+.telegram-phone-toolbar{display:none}
+@media(max-width:540px){
+ .telegram-demo{overflow:visible}
+ .telegram-demo.has-telegram-playback .telegram-workbench{display:block}
+ .telegram-demo.has-telegram-playback .telegram-phone-toolbar{position:sticky;top:96px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-self:start;gap:12px;padding:11px 12px;margin:0 0 12px;border:1px solid #d4c2e2;border-radius:7px;background:#fff;box-shadow:0 3px 8px #51316e0d}
+ .telegram-phone-toolbar>div{min-width:0}
+ .telegram-phone-toolbar span{display:block;font-size:13px;line-height:1.4;color:#5e476f}
+ .telegram-phone-toolbar strong{display:block;margin-top:3px;font-size:15px;line-height:1.35;font-weight:600;color:#51316e}
+ .telegram-phone-toolbar button{min-height:44px;min-width:74px;padding:9px 11px;border:1px solid #68418e;border-radius:5px;background:#68418e;color:#fff;font:550 14px/1.4 var(--sans,system-ui,sans-serif);cursor:pointer}
+ .telegram-phone-toolbar button:focus-visible{outline:3px solid #996b30;outline-offset:3px}
+}
+.telegram-question-choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin:23px 0 0}
+.telegram-question-choice>span{font-size:15px;font-weight:600;color:#5c4470}
+.telegram-question-choice>div{display:flex;gap:8px;flex-wrap:wrap}
+.telegram-question-choice button{min-height:44px;padding:9px 14px;border:1px solid #c9b7da;border-radius:5px;background:white;color:#5b3d75;font:550 15px/1.4 var(--sans,system-ui,sans-serif);cursor:pointer}
+.telegram-question-choice button[aria-pressed=true]{border-color:#80579e;background:#efe4f7;color:#51316e}
+.telegram-question-choice button:focus-visible{outline:3px solid #996b30;outline-offset:3px}
+.telegram-target .telegram-notation{margin:16px 0 0;font:500 14px/1.6 ui-monospace,monospace;color:#5e476f;overflow-wrap:anywhere}
+.telegram-demo[data-telegram-example=relation] [data-telegram-output]{font-family:ui-monospace,monospace;font-size:clamp(16px,1.8vw,21px);line-height:1.8;overflow-wrap:anywhere}
+.telegram-demo.condition-omitted:not(.answer-unsupported) [data-telegram-target-answer]{color:#51316e}
+.telegram-demo.answer-unsupported [data-telegram-target-answer]{color:#8b402e}
+
+/* The match inspector ends in a specific, source-linked instruction file. */
+.skillfed-request-link{grid-column:1/-1;padding:0 0 12px;border-bottom:1px solid #c5d9e7}
+.skillfed-request-link .panel-label{display:block;color:#4a687b;font-size:14px;margin-bottom:8px}
+.skillfed-inspector .skillfed-request-link p{font-size:18px;line-height:1.55;max-width:none;color:#244f6b}
+.skillfed-request-arrow{display:block;margin-top:10px;font-size:19px;line-height:1;color:#416f8b}
+.skillfed-document{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;padding-top:13px;border-top:1px solid #c5d9e7;min-width:0}
+.skillfed-document .panel-label{font-size:14px;color:#4a687b;margin:0;flex:none}
+.skillfed-document a{min-width:0;color:#235d82;text-underline-offset:3px}
+.skillfed-document code{font:500 14px/1.6 ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere;background:none;padding:0;color:inherit}
+.skillfed-payload{grid-column:1/-1;padding:20px 22px;border-left:3px solid #497e9f;border-radius:0 7px 7px 0;background:#fff;margin:5px 0 0}
+.skillfed-payload h4{font-size:16px;line-height:1.5;margin:0 0 13px;color:#294f65}
+.skillfed-payload ol{margin:0;padding-left:22px}
+.skillfed-payload li{padding-left:4px;margin:10px 0;font-size:16px;line-height:1.65;color:#36576c;overflow-wrap:anywhere}
+.skillfed-inspector .skillfed-payload p{font-size:14px;line-height:1.6;color:#506a79;margin:14px 0 0;max-width:none}
+.skillfed-demo[data-story-step="3"] .skillfed-payload{animation:skill-source-reveal .35s ease-out both}
+@keyframes skill-source-reveal{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){
+ .telegram-question-choice{align-items:flex-start;flex-direction:column;gap:10px}
+ .telegram-question-choice>div{width:100%}
+ .telegram-question-choice button{flex:1;min-width:0;font-size:14px;padding:9px 11px}
+ .skillfed-inspector .skillfed-request-link p{font-size:17px}
+ .skillfed-payload{padding:17px 16px}
+ .skillfed-payload ol{padding-left:18px}
+ .skillfed-payload li{padding-left:2px}
+}
+@media(prefers-reduced-motion:reduce){.skillfed-payload{animation:none!important;transition:none!important}}
+
+/* One compact scene keeps the existing controls beside the changing source record. */
+.skillfed-demo .skillfed-compact-inspector{display:block;padding:24px;margin-top:20px}
+.skillfed-compact-inspector>.story-caption{border:0;padding:0;margin:0;min-height:0}
+.skillfed-compact-inspector>.story-caption p{font-size:16px;line-height:1.6;max-width:68ch;margin:8px 0 0}
+.skillfed-compact-inspector>.story-controls{padding:17px 0 15px}
+.skillfed-capability-choices{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #c4d8e6;padding-bottom:17px}
+.skillfed-capability-choices button{min-height:44px;padding:9px 14px;border:1px solid #b3ccdd;border-radius:5px;background:#fff;color:#285c7c;font:550 15px/1.4 var(--sans,system-ui,sans-serif);cursor:pointer}
+.skillfed-capability-choices button[aria-pressed=true]{border-color:#3a789f;background:#dcecf6;color:#214f6d}
+.skillfed-capability-choices button:focus-visible,.skillfed-provenance a:focus-visible{outline:3px solid #9d6c32;outline-offset:3px}
+.skillfed-selected-result{margin:17px 0 12px}
+.skillfed-selected-result .skillfed-request-link{padding:0;border:0}
+.skillfed-selected-result .skillfed-request-link p{font-size:18px;line-height:1.5}
+.skillfed-selected-result .skillfed-request-arrow{margin:8px 0}
+.skillfed-selected-result .panel-label{margin:0 0 6px;font-size:14px;color:#4a687b;display:block}
+.skillfed-selected-result h3{font-size:25px;line-height:1.25;margin:0}
+.skillfed-provenance{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 15px;font-size:14px;line-height:1.6;color:#4a6577;padding:0 0 7px}
+.skillfed-provenance a{font-size:14px;color:#235d82;text-underline-offset:3px}
+.skillfed-provenance>span{font-weight:550}
+.skillfed-compact-inspector>.skillfed-payload{margin-top:15px;padding:17px 19px}
+.skillfed-compact-inspector>.skillfed-payload h4{margin-bottom:9px}
+.skillfed-compact-inspector>.skillfed-payload li{margin:7px 0;font-size:16px;line-height:1.6}
+.skillfed-compact-inspector>.skillfed-payload p{margin-top:10px}
+@media(min-width:760px){
+ .skillfed-selected-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:72px;margin:23px 0 20px}
+ .skillfed-selected-result>div{min-width:0}
+ .skillfed-selected-result .skillfed-request-link{grid-column:auto;position:relative}
+ .skillfed-selected-result .skillfed-request-arrow{position:absolute;right:-46px;top:50%;margin:0;transform:translateY(-50%) rotate(-90deg)}
+}
+@media(max-width:680px){
+ .skillfed-demo .skillfed-compact-inspector{padding:18px 16px}
+ .skillfed-compact-inspector>.story-controls{gap:7px;padding:15px 0 12px}
+ .skillfed-compact-inspector>.story-controls button{font-size:14px;padding:8px 10px}
+ .skillfed-compact-inspector>.story-controls button:first-child{min-width:0}
+ .skillfed-compact-inspector>.story-controls p{margin-top:0}
+ .skillfed-capability-choices{gap:7px;padding-bottom:14px}
+ .skillfed-capability-choices button{font-size:14px;padding:8px 11px}
+ .skillfed-selected-result{margin-top:15px}
+ .skillfed-selected-result .skillfed-request-link p{font-size:17px}
+ .skillfed-compact-inspector>.skillfed-payload{padding:16px 14px}
+}
