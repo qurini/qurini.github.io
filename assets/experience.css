@@ -29,3 +29,24 @@
 body.figure-viewer-open{overflow:hidden}
 @media(max-width:680px){.figure-viewer{width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);padding:14px;gap:10px}.figure-viewer-head h2{font-size:23px}.figure-viewer-tools{gap:5px 14px}.figure-viewer-tools [role=status]{flex-basis:100%;font-size:13px}.figure-enlarge{font-size:14px}.figure-viewer-viewport img{max-width:100%}}
 @media(max-width:650px){.spatial-demo .sd-inputs .figure-thumbnail-button{flex:1 1 0}.spatial-demo .sd-inputs .figure-thumbnail-button img{width:100%}}
+
+.walkthrough-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font:13px/1.5 var(--sans);color:var(--muted)}
+.walkthrough-links>button{min-height:44px;border:0;border-radius:3px;background:transparent;color:var(--accent,#245877);padding:7px 0;font:14px/1.5 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.walkthrough-links>button:disabled{color:var(--muted);opacity:.65;text-decoration:none;cursor:default}
+.walkthrough-links [role=status]:not(:empty){flex-basis:100%;color:#24684d}
+.walkthrough-link-fallback{display:flex;flex-direction:column;gap:5px;width:100%;font-size:14px}
+.walkthrough-link-fallback input{width:100%;min-width:0;border:1px solid #adbed2;border-radius:4px;background:white;padding:10px;font-size:14px;color:var(--ink)}
+@media(max-width:420px){.project-nav{gap:0;justify-content:space-between}.project-nav a{font-size:13px}}
+
+/* A single combined offset clears the header and the project navigation. */
+html{scroll-padding-top:90px}
+.interactive-section,.project-section{scroll-margin-top:50px}
+.initiative-page .interactive-section{scroll-margin-top:6px}
+.language-demo .ld-tour-secondary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-top:8px}
+.language-demo .ld-tour-secondary .ld-tour-outline{margin:0;min-width:0}
+.language-demo .ld-tour-secondary .ld-tour-outline[open]{flex-basis:100%}
+.language-demo .ld-tour-secondary .ld-tour-outline summary{display:list-item;align-content:center;min-height:44px}
+.language-demo .ld-tour-secondary .walkthrough-links{display:contents}
+.language-demo .ld-tour-secondary [data-copy-step]{margin-left:auto}
+.language-demo .ld-tour-secondary [data-step-hint]:empty,.language-demo .ld-tour-secondary [data-step-copy-status]:empty{display:none}
+.language-demo .ld-tour-secondary [data-step-hint]:not(:empty),.language-demo .ld-tour-secondary [data-step-copy-status]:not(:empty){flex-basis:100%;font:13px/1.5 var(--sans)}
