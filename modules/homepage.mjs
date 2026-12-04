@@ -22,7 +22,7 @@ export function homeContents({profile,papers,patents,initiatives,esc,ext,feature
  </style></noscript><main id="main"><div class="wrap">
  <section class="home-intro" aria-labelledby="name">
   <div class="home-identity"><p class="home-kicker">Researcher & inventor</p><h1 id="name">Bennett <span>(Sisong) Bei</span></h1><div class="social">${ext(profile.scholar,'Google Scholar')}${ext(profile.github,'GitHub')}${ext(profile.linkedin,'LinkedIn')}${ext('mailto:'+profile.email,'Email')}</div></div>
-  <div class="home-intro-copy"><p class="home-lead">AI research, from language and agents to spatial reasoning.</p><p>I develop AI methods and benchmarks, alongside patented technologies for wireless networks.</p><div class="home-actions"><a class="home-action-primary" href="#publications">Explore publications</a><a class="home-action-secondary" href="#patents">View patents</a></div></div>
+  <div class="home-intro-copy"><p class="home-lead">AI research, from language and agents to spatial reasoning.</p><p>I develop AI methods and benchmarks, alongside patented technologies for wireless networks.</p><div class="home-actions"><a class="home-action-primary" href="#publications">Explore publications</a><a class="home-action-secondary" href="#patents">View ${patents.counts.granted_us_patents} granted U.S. patents</a></div></div>
  </section>
 
  <section class="section published" id="publications"><div class="section-title"><div><p class="home-kicker">Peer-reviewed research</p><h2>Published & accepted work.</h2></div></div><div class="featured-grid accepted-work">${accepted.map(feature).join('')}</div></section>

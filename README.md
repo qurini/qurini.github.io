@@ -71,6 +71,8 @@ The market page leads from the seller-side analytic selection example to the spe
 
 The review-funnel page places the paper’s fixed simulation comparison before its adjustable workload calculator. Recovery is displayed as a percentage; changing workload assumptions updates hours and duties independently of those reported results. The authored paper path keeps the final weighting formula in an optional disclosure.
 
+The acceptance-stability page starts with observed rating statistics, then offers a controlled generated comparison and the paper’s separate fitted results. The first two presets reuse the same paper identities and reviewer draws; detailed scale settings remain available under Adjust model.
+
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 On phones, OneFlow keeps the current instruction, both input-token comparisons, and playback controls in one compact view. The review-funnel example places its current explanation before the diagram, and the market example keeps both sample means with the playback control.

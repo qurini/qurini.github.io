@@ -703,7 +703,7 @@
       "Sisong Bei",
       "Lee Mosbacker"
     ],
-    "summary": "Uses public review ratings and fitted simulations to examine how submission growth changes the information carried by an acceptance decision.",
+    "summary": "Uses public ratings and fitted simulations to examine how acceptance decisions become less stable as rating differences narrow and review settings change.",
     "topic": "systems",
     "status": "Pending review",
     "venue": null,
@@ -719,11 +719,11 @@
     "image": "/assets/diagrams/iclr-acceptance.svg",
     "imageAlt": "A conceptual rating distribution with a selection boundary; distinguish observed ratings from simulated repeated-review outcomes.",
     "projectContent": {
-      "deck": "Uses public review ratings and fitted simulations to examine how submission growth changes the information carried by an acceptance decision.",
-      "question": "How does a growing submission pool change the reliability and cost of conference selection?",
+      "deck": "Uses public ratings and fitted simulations to examine how acceptance decisions become less stable as rating differences narrow and review settings change.",
+      "question": "What do public ratings reveal about the stability of acceptance decisions?",
       "figureCaption": "Conceptual overview based on the paper. The diagram is explanatory, not a measured result.",
       "overview": [
-        "Uses public review ratings and fitted simulations to examine how submission growth changes the information carried by an acceptance decision."
+        "Uses public ratings and fitted simulations to examine how acceptance decisions become less stable as rating differences narrow and review settings change."
       ],
       "contributions": [
         {

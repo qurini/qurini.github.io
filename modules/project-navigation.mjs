@@ -4,7 +4,7 @@ export const PROJECT_CHAPTERS = Object.freeze({
   oneflow: [['Try workflow', 'demo'], ['Design', 'oneflow-design'], ['Results', 'oneflow-results'], ['Resources', 'resources']],
   'estimated-dynamic-equilibrium': [['Try auction', 'demo'], ['Update rule', 'market-update'], ['Results', 'market-results'], ['Resources', 'resources']],
   'change-the-funnel': [['Follow paper', 'demo'], ['Compare', 'funnel-results'], ['Workload', 'funnel-workload'], ['Resources', 'resources']],
-  'iclr-acceptance': [['Try rerun', 'demo'], ['Ratings', 'review-ratings'], ['Model results', 'review-results'], ['Resources', 'resources']]
+  'iclr-acceptance': [['Ratings', 'review-ratings'], ['Try rerun', 'review-example'], ['Model results', 'review-results'], ['Resources', 'resources']]
 });
 
 export function projectNavigation(slug) {
