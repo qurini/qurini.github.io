@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 
 // Validate the exported site, independently of the generator. No network calls.
 // These counts describe the reviewed catalogue; update them when adding work.
-const expected = { publications: 26, publishedOrAccepted: 2, localProjects: 26 };
+const expected = { publications: 26, publishedOrAccepted: 3, localProjects: 26 };
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const errors = [];
