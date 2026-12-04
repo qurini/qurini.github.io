@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "telegrapher",
+    "name": "Telegrapher",
+    "kind": "Research collaboration",
+    "url": "https://telegrapher.ai/",
+    "question": "Where does a language model lose the thread?",
+    "summary": "A research collaboration studying compression, reliability, verifiable reasoning, and conversation analytics.",
+    "role": "I contribute research on compression, verifiable reasoning, and source fidelity.",
+    "roleSource": "https://telegrapher.ai/people/sisong-bei/",
+    "sources": [
+      "https://telegrapher.ai/about/",
+      "https://telegrapher.ai/people/sisong-bei/",
+      "https://telegrapher.ai/"
+    ]
+  },
+  {
+    "slug": "skillfed",
+    "name": "SkillFed",
+    "kind": "Agent tooling",
+    "url": "https://skillfed.io/",
+    "question": "How does an agent find the capability it needs?",
+    "summary": "A search index connecting an agent’s task to public skills, software packages, and research.",
+    "role": "I work on matching a task to the skill catalogue and contribute to the research.",
+    "roleSource": "https://skillfed.io/about",
+    "sources": [
+      "https://skillfed.io/about",
+      "https://skillfed.io/connect",
+      "https://github.com/skill-federation/skill-federation"
+    ]
+  }
+]

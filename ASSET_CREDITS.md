@@ -14,6 +14,8 @@ These media remain credited to their original authors. Hosting this homepage doe
 
 The homepage assembly, text-compression example, reward arithmetic, paper illustrations and interaction interfaces were authored for this site. All illustrative scenarios are labeled; none are presented as new benchmark measurements. All measured values have linked sources in `content/enrichments-*.json` or in the demo itself.
 
+The Telegrapher project page uses two original teaching examples about a refund condition and parent relations. Its project description and contribution statement link to [Telegrapher](https://telegrapher.ai/about/) and [Sisong Bei's project profile](https://telegrapher.ai/people/sisong-bei/). The SkillFed walkthrough uses the three matches in [SkillFed's public monorepo example](https://skillfed.io/); each match links to its catalogue entry and originating repository. The contribution statement follows [SkillFed's About page](https://skillfed.io/about). These are explanations with local controls, not live retrieval or inference results.
+
 ShopCART's chart transcribes the 23 rows of Table 1 from the final ACL publication. The authored shopping walkthrough uses invented products and actions. CCPO/OneFlow, routing/dimension controls, linguistic examples, and peer-review simulations explain mechanisms rather than running the original models.
 
 The mathematical helper functions and rendered starting states are shared where possible so controls and initial displays agree. Source files are human-editable and have no external package dependencies. System fonts are used; no external font or analytics requests are made.

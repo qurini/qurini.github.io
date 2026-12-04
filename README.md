@@ -4,7 +4,7 @@ Public website: **https://qurini.github.io/**
 
 Source repository: **https://github.com/qurini/qurini.github.io**
 
-The homepage leads with published and accepted work. All 26 public research records have a local project page, an interactive explanation, a method narrative, source-linked findings, and citation metadata. Official project sites remain linked.
+The homepage leads with published and accepted work. All 26 public research records have a local project page, an interactive explanation, a method narrative, source-linked findings, and citation metadata. Two additional pages introduce Telegrapher and SkillFed through controlled demonstrations and link to Bennett's documented contributions. Official project sites remain linked.
 
 ## Start here
 
@@ -19,6 +19,8 @@ The homepage's Space, Language, and Agents controls introduce three research que
 
 Other pages include constraint-aware routing, source-fidelity checks, reward-normalization calculators, classification cascades, and transparent peer-review simulations.
 
+**Telegrapher** follows facts and relationships through a compact rewrite. **SkillFed** follows a documented task through catalogue matches and back to their publishers. Both pages offer play, step and reset controls; neither calls a live model. The homepage's three scenes are also animated on request. Animation pauses when its explanation leaves view or the tab is hidden, and reduced-motion preferences remove continuous transitions.
+
 ## Make a small edit
 
 | What to change | File |
@@ -27,13 +29,15 @@ Other pages include constraint-aware routing, source-fidelity checks, reward-nor
 | Publication title, author order, status, resources, BibTeX | `content/publications.json` |
 | Per-paper story, source-linked findings, takeaway | `content/enrichments-spatial.json`, `enrichments-language.json`, `enrichments-systems.json` |
 | Patent grants and application records | `content/patents.json` |
-| Shared page structure and homepage wording | `build.mjs` |
+| Shared page structure | `build.mjs` |
+| Homepage wording, selected experiences and illustrations | `modules/homepage.mjs`, `modules/project-art.mjs` |
+| Telegrapher and SkillFed metadata and explanations | `content/initiatives.json`, `modules/initiatives.mjs`, `assets/initiatives.js` |
 | Homepage playground | `modules/home-lab.mjs`, `assets/home-lab.js` |
 | Demo HTML | `modules/render-*.mjs` |
 | Demo interactions and calculations | `assets/demos-*.js` |
-| Layout and colors | `assets/revamp.css` and each `assets/demos-*.css` |
+| Layout and colors | `assets/experience.css`, `assets/home-lab-refined.css`, `assets/initiatives*.css`, and each `assets/demos-*.css` |
 
-The style in `assets/style.css` supplies the base components. `revamp.css` adds the current layout. Each demo stylesheet is scoped to its component.
+The style in `assets/style.css` supplies the base components. `revamp.css` supplies the original component layout; `experience.css` refines the shared editorial layout. Each demo stylesheet is scoped to its component and loaded only on the relevant pages. Large media remain optional.
 
 Edit sources, not `dist`: the build recreates the website from source. Adding a new paper also requires its story/demo and updating the expected catalogue counts at the top of `check.mjs`.
 
@@ -63,9 +67,9 @@ Published numerical results link to their public paper or official project table
 
 Keep method illustrations separate from empirical results when editing. Preserve exact metric names, model/training settings, source versions, and author order. For example, ShopCART action accuracy and purchase F1 answer different questions. OneFlow's toy accounting concerns newly appended input, excluding response generation costs.
 
-The source includes public papers and preprints only. No local review files, rebuttals, hidden manuscript revisions, credentials, or private submission details are included. Publication status follows the owner's confirmed status and accessible publication records: ShopCART is published at ACL 2026; OmniCAD is accepted at AAAI 2027. The original answer/trace paper uses the neutral Preprint label. Related earlier and later compression records are cross-linked.
+The source includes public papers and preprints only. No local review files, rebuttals, hidden manuscript revisions, credentials, or private submission details are included. Publication status follows the owner's confirmed status and accessible publication records: ShopCART is published at ACL 2026; OmniCAD is accepted at AAAI 2027; The Architecture of Errors is accepted at COLM 2026 CBW. The original answer/trace paper uses the neutral Preprint label. Related earlier and later compression records are cross-linked.
 
-Patents are grouped by title: seven granted U.S. patents and eighteen published application documents in twelve display groups. These are not asserted to be twelve legal patent families or twenty-five separate inventions.
+Patents are grouped by title: seven granted U.S. patents and eighteen published application documents in twelve display groups. Groups without a grant are labeled “Published — pending review.” These are not asserted to be twelve legal patent families or twenty-five separate inventions.
 
 The full Scholar and LinkedIn profiles could not be retrieved during catalogue assembly; paper metadata was checked against public papers and official projects. Current employer and job title are intentionally unspecified. Add newly accepted or missing work in the public catalogue as appropriate.
 

@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 
 // Validate the exported site, independently of the generator. No network calls.
 // These counts describe the reviewed catalogue; update them when adding work.
-const expected = { publications: 26, publishedOrAccepted: 3, localProjects: 26 };
+const expected = { publications: 26, publishedOrAccepted: 3, localProjects: 28, initiatives: 2 };
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(root, 'dist');
 const errors = [];
@@ -59,12 +59,19 @@ function publicURL(value, context) {
 function run() {
   const profile = readJSON('content/profile.json');
   const papers = readJSON('content/publications.json');
+  const initiatives = readJSON('content/initiatives.json');
   const patents = readJSON('content/patents.json');
   check(Array.isArray(papers) && papers.length === expected.publications, `Catalogue: expected ${expected.publications} publications`);
   unique(papers.map(p => p.slug), 'Catalogue: duplicate publication slug');
   check(papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length === expected.publishedOrAccepted, `Catalogue: expected ${expected.publishedOrAccepted} published/accepted works`);
   const localPapers = papers;
-  check(localPapers.length === expected.localProjects, `Catalogue: expected ${expected.localProjects} local project pages`);
+  check(localPapers.length + initiatives.length === expected.localProjects, `Catalogue: expected ${expected.localProjects} local project pages`);
+  check(initiatives.length === expected.initiatives, 'Initiatives: catalogue count mismatch');
+  unique([...papers,...initiatives].map(p=>p.slug), 'Project routes: duplicate slug');
+  for(const item of initiatives){
+    for(const field of ['name','kind','question','summary','role'])check(nonempty(item[field]),`Initiative ${item.slug}: missing ${field}`);
+    for(const url of [item.url,item.roleSource,...item.sources])publicURL(url,`Initiative ${item.slug}`);
+  }
   for (const p of papers) {
     const context = `Publication ${p.slug}`;
     check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug), `${context}: unsafe slug`);
@@ -180,6 +187,15 @@ function run() {
     check(citations('citation_publication_date')[0] === String(p.year), `${p.slug}: scholarly year metadata differs from catalogue`);
     if (p.pdf) check(citations('citation_pdf_url')[0] === p.pdf, `${p.slug}: scholarly PDF metadata differs from catalogue`);
   }
+  for (const item of initiatives) {
+    const doc = documents.get(path.join(dist, 'projects', item.slug, 'index.html'));
+    check(Boolean(doc), `Output: missing initiative ${item.slug}`);
+    if (!doc) continue;
+    check(doc.canonical?.pathname === `/projects/${item.slug}/`, `${item.slug}: initiative canonical path mismatch`);
+    check(doc.tags.some(t => t.attrs['data-initiative-demo'] === item.slug), `${item.slug}: missing initiative explanation`);
+    for (const control of ['data-story-play', 'data-story-next', 'data-story-reset']) check(doc.tags.some(t => t.name === 'button' && control in t.attrs), `${item.slug}: missing ${control} control`);
+    check(doc.text.includes(item.roleSource), `${item.slug}: missing contribution source`);
+  }
   for (const file of files.filter(f => f.endsWith('.css'))) {
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) resolveLink(match[1], file, `${label(file)} url()`);
   }
@@ -187,7 +203,7 @@ function run() {
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => decode(m[1]));
   unique(locations, 'Sitemap: duplicate URL');
   for (const url of locations) resolveLink(url, home.file, 'Sitemap');
-  check(locations.length === localPapers.length + 1, 'Sitemap: page count disagrees with home plus local projects');
+  check(locations.length === localPapers.length + initiatives.length + 1, 'Sitemap: page count disagrees with home plus local projects');
   for (const doc of [home, ...outputProjects.map(f => documents.get(f))]) check(locations.includes(doc.canonical?.href), `Sitemap: missing ${label(doc.file)}`);
   check(fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').includes(origin + '/sitemap.xml'), 'robots.txt: sitemap URL disagrees with canonical origin');
 
@@ -199,11 +215,13 @@ function run() {
     if (exported) for (const key of ['title', 'authors', 'status', 'venue', 'year', 'paper', 'project', 'bibtex']) check(isDeepStrictEqual(exported[key], p[key]), `Public catalogue export: ${p.slug} ${key} is stale`);
   }
   check(isDeepStrictEqual(readJSON('dist/data/patents.json'), patents), 'Public patent export differs from source catalogue');
+  check(isDeepStrictEqual(readJSON('dist/data/initiatives.json'), initiatives), 'Public initiative export differs from source catalogue');
   for (const file of files.filter(f => /\.(html|json|js|css|svg|txt|xml)$/.test(f))) {
     const text = fs.readFileSync(file, 'utf8');
     check(!/(?:sk-or-v1-|sk-proj-)[A-Za-z0-9_-]{12,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text), `${label(file)}: credential/private-key pattern in public output`);
     check(!/[A-Z]:[\\/](?:Users|ICLR2027)[\\/]|file:\/\//i.test(text), `${label(file)}: local filesystem path in public output`);
-    check(!/\[ANON-CONCURRENT\]|OWNER-INSERT|\bTODO\b|\bTBD\b/.test(text), `${label(file)}: unresolved draft marker in public output`);
+    const isVendoredLibrary=label(file).startsWith('assets/spatial-deep/vendor/');
+    check(!/\[ANON-CONCURRENT\]|OWNER-INSERT/.test(text) && (isVendoredLibrary || !/\bTODO\b|\bTBD\b/.test(text)), `${label(file)}: unresolved draft marker in public output`);
   }
   return { htmlPages: htmlFiles.length, localProjects: outputProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
 }
