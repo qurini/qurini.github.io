@@ -5,8 +5,8 @@ async function finishDemoStartup(doc) {
     const demo = await import('./demos-systems.js');
     await demo.initializeSystemsDemos(doc);
   } else if (doc.querySelector('[data-spatial-demo="oneflow"]')) {
-    const demo = await import('./demos-spatial.js');
-    demo.initializeSpatialDemos(doc);
+    const demo = await import('./oneflow-startup.js');
+    await demo.initializeOneflowDemo(doc);
   }
 }
 

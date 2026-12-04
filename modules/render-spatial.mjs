@@ -1,10 +1,11 @@
 import { renderOneflowExample } from '../assets/spatial-deep/oneflow.js';
 import { renderDeepSpatial } from '../assets/spatial-deep/renderers.mjs';
+import { pendingDemoHTML } from '../assets/demo-readiness.js';
 const src={cad:'https://www.omnieda.com/omnicad/',views:'https://phai-lab.github.io/ViewNext/',mech:'https://omnimech.dev/',rac:'https://world-snapshot.github.io/RAC/'};
 const note=t=>'<p class="sd-note">'+t+'</p>';
 const btn=(v,t,active=false)=>'<button type="button" data-choice="'+v+'" aria-pressed="'+active+'">'+t+'</button>';
 const svg=(title,body)=>'<svg viewBox="0 0 660 300" role="img" aria-label="'+title+'">'+body+'</svg>';
-const wrap=(slug,title,body)=>'<section class="spatial-demo" data-spatial-demo="'+slug+'" aria-label="'+title+'"><div class="sd-head"><span class="sd-eyebrow">Explore the idea</span><h3>'+title+'</h3></div>'+body+'<noscript><p class="sd-note">The initial example and source links remain available. Enable JavaScript to change the controls.</p></noscript></section>';
+const wrap=(slug,title,body)=>'<section class="spatial-demo" data-spatial-demo="'+slug+'" aria-label="'+title+'"><div class="sd-head"><span class="sd-eyebrow">Explore the idea</span>'+(slug==='oneflow'?'<h2 class="sd-heading sd-heading-3">':'<h3>')+title+(slug==='oneflow'?'</h2>':'</h3>')+'</div>'+body+'<noscript><p class="sd-note">The initial example and source links remain available. Enable JavaScript to change the controls.</p></noscript></section>';
 function renderLegacySpatial(slug){
 if(slug==='omnicad') return wrap(slug,'Look beyond the silhouette',
 '<p>Choose a question to guide your inspection, then open the released 3D examples. Rotate an assembly and compare its parts and connections.</p>'+
@@ -57,5 +58,5 @@ if(slug==='oneflow')return wrap(slug,'Watch the shared prefix grow',
 note('Selected input-token counts are illustrative and independent of the excerpts’ tokenization. Each later role adds instructions or tool inputs; generated responses are excluded. Both paths use one base model.'));
 return '';
 }
-export function renderSpatialDemo(slug){return renderDeepSpatial(slug,renderLegacySpatial(slug));}
+export function renderSpatialDemo(slug){const html=renderDeepSpatial(slug,renderLegacySpatial(slug));return slug==='oneflow'?pendingDemoHTML(html):html;}
 

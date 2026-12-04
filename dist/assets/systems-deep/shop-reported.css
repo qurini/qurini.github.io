@@ -3,13 +3,13 @@
 .shop-reported [hidden],.shop-dataset-guide [hidden]{display:none!important}
 .shop-reported{padding:26px}
 .shop-reported .shop-reported-kicker{display:block;font-size:14px;font-weight:650;color:var(--shop-paper-accent);letter-spacing:.035em}
-.shop-reported .shop-reported-heading h4{font-size:23px;line-height:1.3;margin:8px 0 10px}
+.shop-reported .shop-reported-heading :is(h4:not(.sd-heading),.sd-heading-4){font-size:23px;line-height:1.3;margin:8px 0 10px}
 .shop-reported .shop-reported-heading p{font-size:16px;line-height:1.65;margin:0 0 22px;color:var(--shop-paper-muted);max-width:670px}
 .shop-reported .shop-reported-selector{margin:0 0 20px;max-width:430px}
 .shop-reported .shop-reported-selector label{display:block;font-size:14px;font-weight:600;line-height:1.5;margin:0 0 7px}
 .shop-reported .shop-reported-selector select{font:inherit;font-size:16px;min-height:46px;width:100%;max-width:100%;border:1px solid #9eae9b;background-color:#fff;border-radius:7px;padding:10px 34px 10px 12px;color:var(--shop-paper-ink)}
 .shop-reported .shop-reported-case{min-width:0;margin:0 0 20px}
-.shop-reported .shop-reported-case h5{font-size:14px;font-weight:600;line-height:1.5;margin:0 0 10px;color:var(--shop-paper-muted)}
+.shop-reported .shop-reported-case :is(h5:not(.sd-heading),.sd-heading-5){font-size:14px;font-weight:600;line-height:1.5;margin:0 0 10px;color:var(--shop-paper-muted)}
 .shop-reported .shop-reported-previous{padding:16px 18px;background:#f3f6ef;border:1px solid var(--shop-paper-line);border-radius:8px 8px 0 0}
 .shop-reported .shop-reported-previous>span{display:block;font-size:14px;color:var(--shop-paper-muted);margin:0 0 6px}
 .shop-reported .shop-reported-previous p{font-size:17px;line-height:1.65;margin:0}
@@ -44,14 +44,14 @@
 .shop-dataset-guide .shop-dataset-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0}
 .shop-dataset-guide .shop-dataset-links a{font-size:16px;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 .shop-dataset-guide .shop-dataset-body>.shop-dataset-source{font-size:14px;line-height:1.65;color:var(--shop-paper-muted);margin-bottom:0}
-@media(max-width:650px){.shop-reported{padding:18px 16px}.shop-reported .shop-reported-heading h4{font-size:22px}.shop-reported .shop-reported-actions>div{grid-template-columns:1fr;gap:7px;padding:15px 14px}.shop-reported .shop-reported-actions dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.shop-reported .shop-reported-actions dt span{margin-top:0}.shop-reported .shop-reported-previous{padding:15px 14px}.shop-reported .shop-reported-reveal>summary{padding:12px 14px;font-size:16px;gap:8px}.shop-reported .shop-reported-takeaway{padding:15px 14px}.shop-dataset-guide>summary{padding:18px 16px}.shop-dataset-guide .shop-dataset-body{padding:0 16px 20px}.shop-dataset-guide .shop-dataset-fields>div{grid-template-columns:1fr;gap:6px}.shop-dataset-guide .shop-dataset-links{display:grid;gap:8px}.shop-dataset-guide .shop-dataset-links a{padding:4px 0}}
+@media(max-width:650px){.shop-reported{padding:18px 16px}.shop-reported .shop-reported-heading :is(h4:not(.sd-heading),.sd-heading-4){font-size:22px}.shop-reported .shop-reported-actions>div{grid-template-columns:1fr;gap:7px;padding:15px 14px}.shop-reported .shop-reported-actions dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.shop-reported .shop-reported-actions dt span{margin-top:0}.shop-reported .shop-reported-previous{padding:15px 14px}.shop-reported .shop-reported-reveal>summary{padding:12px 14px;font-size:16px;gap:8px}.shop-reported .shop-reported-takeaway{padding:15px 14px}.shop-dataset-guide>summary{padding:18px 16px}.shop-dataset-guide .shop-dataset-body{padding:0 16px 20px}.shop-dataset-guide .shop-dataset-fields>div{grid-template-columns:1fr;gap:6px}.shop-dataset-guide .shop-dataset-links{display:grid;gap:8px}.shop-dataset-guide .shop-dataset-links a{padding:4px 0}}
 
 /* The same authored decision, viewed as a log, training data, or a prediction. */
 .shop-method{color:#20372e;background:#fff;border:1px solid #d7dfd1;border-radius:14px;padding:22px 26px;margin:28px 0;min-width:0;font-size:16px;line-height:1.55}
 .shop-method *{box-sizing:border-box}
 .shop-method [hidden]{display:none!important}
 .shop-method .shop-method-kicker{display:block;font-size:14px;font-weight:650;color:#365b3e}
-.shop-method header h4{font-size:23px;line-height:1.3;margin:6px 0 8px}
+.shop-method header :is(h4:not(.sd-heading),.sd-heading-4){font-size:23px;line-height:1.3;margin:6px 0 8px}
 .shop-method header .shop-method-authored{font-size:14px;line-height:1.5;color:#526255;margin:0 0 16px}
 .shop-method .shop-method-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .shop-method .shop-method-controls button{min-width:0;min-height:44px;padding:8px 2px;font-size:14px;line-height:1.4;border:1px solid #a3b4a0;border-radius:6px;color:#31583d;background:#f4f7f0}
@@ -81,4 +81,4 @@
 .shop-method a{color:#31583d;text-underline-offset:3px}
 .shop-method :is(button,a):focus-visible{outline:3px solid #a36a18;outline-offset:3px}
 .shop-method .shop-method-announcement{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:650px){.shop-method{padding:18px 14px}.shop-method header h4{font-size:22px}.shop-method .shop-method-controls{gap:6px}.shop-method :is(.shop-method-record,.shop-method-training)>div{grid-template-columns:1fr;gap:6px;padding:10px 12px}.shop-method .shop-method-training>.is-target{padding-left:9px}.shop-method dt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.shop-method dt span{margin-top:0}.shop-method .shop-method-predict{grid-template-columns:1fr;gap:8px}.shop-method .shop-method-predict>div{padding:12px}}
+@media(max-width:650px){.shop-method{padding:18px 14px}.shop-method header :is(h4:not(.sd-heading),.sd-heading-4){font-size:22px}.shop-method .shop-method-controls{gap:6px}.shop-method :is(.shop-method-record,.shop-method-training)>div{grid-template-columns:1fr;gap:6px;padding:10px 12px}.shop-method .shop-method-training>.is-target{padding-left:9px}.shop-method dt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.shop-method dt span{margin-top:0}.shop-method .shop-method-predict{grid-template-columns:1fr;gap:8px}.shop-method .shop-method-predict>div{padding:12px}}

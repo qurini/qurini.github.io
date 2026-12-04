@@ -34,7 +34,7 @@ const prefixID = value => {
 
 function reportedCase(record, index, prefix) {
   return `<section class="shop-reported-case" data-shop-reported-case="${index}" aria-labelledby="${prefix}-case-${index}">
-    <h5 id="${prefix}-case-${index}">${escapeHTML(record.label)}</h5>
+    <h4 class="sd-heading sd-heading-5" id="${prefix}-case-${index}">${escapeHTML(record.label)}</h4>
     <div class="shop-reported-previous"><span>Previous action</span><p>search for <code>“${escapeHTML(record.previous)}”</code></p></div>
     <details class="shop-reported-reveal" data-shop-reported-reveal>
       <summary><span>Human and model actions</span><span class="shop-reported-reveal-label" aria-hidden="true"><span class="when-closed">Reveal</span><span class="when-open">Hide</span></span></summary>
@@ -54,7 +54,7 @@ function reportedCase(record, index, prefix) {
 export function renderShopReportedCases(idPrefix = 'shop-reported') {
   const prefix = prefixID(idPrefix);
   return `<section class="shop-reported project-chapter-target" id="${prefix}" tabindex="-1" data-shop-reported aria-labelledby="${prefix}-heading">
-    <header class="shop-reported-heading"><span class="shop-reported-kicker">Reported examples · Table 3</span><h4 id="${prefix}-heading">What happened after the search?</h4><p>Compare the person’s next action with the two model predictions in the published paper.</p></header>
+    <header class="shop-reported-heading"><span class="shop-reported-kicker">Reported examples · Table 3</span><h3 class="sd-heading sd-heading-4" id="${prefix}-heading">What happened after the search?</h3><p>Compare the person’s next action with the two model predictions in the published paper.</p></header>
     <div class="shop-reported-selector" data-shop-reported-selector hidden><label for="${prefix}-select">Choose a reported case</label><select id="${prefix}-select" data-shop-reported-select aria-controls="${prefix}-cases">${SHOP_REPORTED_CASES.map((record, index) => `<option value="${index}">${escapeHTML(record.label)} · ${escapeHTML(record.previous)}</option>`).join('')}</select></div>
     <div id="${prefix}-cases">${SHOP_REPORTED_CASES.map((record, index) => reportedCase(record, index, prefix)).join('')}</div>
     <p class="shop-reported-source">${external(SHOP_REPORTED_SOURCE, 'Read Table 3 in the published paper')}<span>Model labels and shortened product targets follow the table.</span></p>

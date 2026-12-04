@@ -3,6 +3,7 @@ import {verifyCCPOCase,reviewedFailureMessage,viewSceneSummary} from './spatial-
 import { ONEFLOW_ROLES, prefillAccounting, oneflowState, oneflowTokenRows,renderOneflowSearchDetail,renderOneflowResultsTable } from './spatial-deep/oneflow.js';
 export { prefillAccounting };
 import {withResourceDeadline,readRemoteResource} from './spatial-deep/resources.js';
+import {initializeDemoOnce,releasePendingControls} from './demo-readiness.js';
 function pressed(root,value){root.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===value)));}
 const q=(root,s)=>root.querySelector(s);
 export function setContentIfChanged(node,value,property='textContent'){
@@ -64,8 +65,9 @@ function modelWorkbench(root,kind){
 }
 function initSpatial(root){
 if(root.dataset.spatialReady)return;
-root.dataset.spatialReady='true';
 const type=root.dataset.spatialDemo;
+if(type!=='oneflow')root.dataset.spatialReady='true';
+let oneflowPlayback;
 // These visible readouts accompany native controls; animation must not turn them into live announcements.
 root.querySelectorAll('[data-flow-time],[data-frame],[data-explode-value]').forEach(node=>node.setAttribute('aria-live','off'));
 if(type==='omnicad'){
@@ -153,17 +155,20 @@ if(type==='oneflow'){
   q(root,'[data-count-role]').textContent='Step '+step+' of 4';
   q(root,'[data-role-caption]').textContent=step===1?'Plan: both paths process the '+p+'-token initial prefix.':role.name+': '+state.separateNow+' input tokens processed now by the separate call; '+state.sharedNow+' by the continuing conversation.';
  };
- const controller=playback(q(root,'[data-playback]'),{get:()=>step-1,set:n=>{step=n+1;update();},max:3,interval:6500,visibilityTarget:q(root,'.sd-oneflow-scene'),fullScene:true,retainStepFocus:true});
+ const controller=playback(q(root,'[data-playback]'),{get:()=>step-1,set:n=>{step=n+1;update();},max:3,interval:6500,ready:()=>root.dataset.spatialReady==='true',visibilityTarget:q(root,'.sd-oneflow-scene'),fullScene:true,retainStepFocus:true});oneflowPlayback=controller;
  root.querySelectorAll('[data-oneflow-role]').forEach(button=>button.addEventListener('click',()=>{controller.pause('Role selected');step=Number(button.dataset.oneflowRole);update();controller.update();controller.reveal();}));
  q(root,'.sd-oneflow-scene-heading a').addEventListener('click',()=>controller.pause('Task context selected'));
  ['[data-prefix]','[data-add]'].forEach(selector=>q(root,selector).addEventListener('input',()=>{controller.pause('Token sizes adjusted');update();}));
  const contextToggle=q(root,'[data-highlight-context]');
- contextToggle.addEventListener('input',()=>{const highlighted=contextToggle.checked;q(root,'.sd-oneflow-example').dataset.contextHighlight=String(highlighted);controller.pause('Context highlighting '+(highlighted?'enabled':'disabled'));});update();
+ const applyHighlight=()=>{q(root,'.sd-oneflow-example').dataset.contextHighlight=String(contextToggle.checked);};
+ contextToggle.addEventListener('input',()=>{applyHighlight();controller.pause('Context highlighting '+(contextToggle.checked?'enabled':'disabled'));});applyHighlight();update();
  root.querySelectorAll('[data-oneflow-search]').forEach(button=>button.addEventListener('click',()=>{controller.pause('Design stage selected');root.querySelectorAll('[data-oneflow-search]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));q(root,'[data-oneflow-search-detail]').innerHTML=renderOneflowSearchDetail(button.dataset.oneflowSearch);}));
- q(root,'[data-oneflow-benchmark]').addEventListener('change',e=>{controller.pause('Benchmark selected');q(root,'[data-oneflow-results]').innerHTML=renderOneflowResultsTable(e.target.value);});
+ const benchmark=q(root,'[data-oneflow-benchmark]'),renderBenchmark=()=>{q(root,'[data-oneflow-results]').innerHTML=renderOneflowResultsTable(benchmark.value);};
+ benchmark.addEventListener('change',()=>{controller.pause('Benchmark selected');renderBenchmark();});renderBenchmark();
 }
  root.querySelectorAll('video').forEach(video=>{document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();});if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause();}).observe(video);});
+ if(type==='oneflow'){root.dataset.spatialReady='true';oneflowPlayback.update();}
 }
-export function initializeSpatialDemos(scope=document){scope.querySelectorAll('[data-spatial-demo]').forEach(initSpatial);}
+export function initializeSpatialDemos(scope=document){return Promise.all([...scope.querySelectorAll('[data-spatial-demo]')].map(root=>root.dataset.spatialDemo==='oneflow'?initializeDemoOnce(root,{readyKey:'spatialReady',initialize:()=>{releasePendingControls(root);initSpatial(root);}}):initSpatial(root)));}
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>initializeSpatialDemos());else initializeSpatialDemos();}
 

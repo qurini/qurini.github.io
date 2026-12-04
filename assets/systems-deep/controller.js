@@ -2,6 +2,7 @@ import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRanking
 import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js';
 import {marketUpdateBridge} from './story-views.js';
 import {initializeShopReported} from './shop-reported.js';
+import {releasePendingControls} from '../demo-readiness.js';
 
 const SCENE_TOP=140;
 
@@ -13,7 +14,6 @@ export function systemsReadingDelayMs(text) {
 export function initializeDeepSystems(scope=document) {
   scope.querySelectorAll('[data-systems-demo]').forEach(root=>{
     if(root.dataset.systemsReady)return;
-    root.dataset.systemsReady='true';
     const slug=root.dataset.systemsDemo,query=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
     if(slug==='shopcart')initializeShopReported(root);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),mobileReview=window.matchMedia('(max-width: 760px)'),phoneScene=window.matchMedia('(max-width: 540px)');
@@ -278,6 +278,21 @@ export function initializeDeepSystems(scope=document) {
     if(slug==='estimated-dynamic-equilibrium')query('[data-feedback-settings]').addEventListener('toggle',()=>{
       pause();if(query('[data-feedback-settings]').open)renderMarketFeedback();
     });
+    // Release only loading locks, then let reconciliation compute any deliberate
+    // disabled states. This work is synchronous, before the ready marker appears.
+    releasePendingControls(root);
+    if(slug==='shopcart')renderShopEvidence();
+    if(slug==='change-the-funnel'){
+      const select=query('[data-funnel-case]');
+      funnelCase=['finalist','screened','audited'].includes(select.value)?select.value:'finalist';select.value=funnelCase;
+    }
+    if(slug==='iclr-acceptance'){
+      const select=query('[data-review-select]'),rank=query('[data-param="rank"]');
+      const initialRank=select.querySelector('option[selected]')?.value??String(REVIEW_DEFAULTS.rank);
+      if(select.value!==initialRank&&(mobileReview.matches||rank.value===String(REVIEW_DEFAULTS.rank)))setInputs({rank:Number(select.value)});
+    }
+    update();
     motionNote();
+    root.dataset.systemsReady='true';
   });
 }
