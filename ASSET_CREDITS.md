@@ -12,7 +12,7 @@ These files are in `assets/spatial-deep/vendor/`. Their **MIT license**, includi
 
 | Work | Official source used | How it appears here |
 | --- | --- | --- |
-| OmniCAD | [Project](https://www.omnieda.com/omnicad/), [overview image](https://www.omnieda.com/omnicad/public/media/overview.png) | The overview has a credited local copy at `assets/images/omnicad-overview.png`. |
+| OmniCAD | [Project](https://www.omnieda.com/omnicad/), [overview image](https://www.omnieda.com/omnicad/public/media/overview.png) | The original local copy is `assets/images/omnicad-overview.png`. The homepage serves a smaller lossless WebP at the same dimensions; its decoded RGBA pixels match the original exactly. |
 | OmniCAD | [Reference assembly GLB](https://www.omnieda.com/omnicad/public/media/qualitative_3d/models/case-01_ground_truth.glb), [reference rendering](https://www.omnieda.com/omnicad/public/media/qualitative_3d/reference_views/case-01_v01.png) | The local Three.js interface fetches the released geometry on request. Colors, selection and the exploded display are site presentation choices, not model predictions or inferred mates. |
 | OmniCAD | [Official introduction](https://www.omnieda.com/media/omnicad-introduction.mp4) | Direct video embedding with native, user-controlled playback. |
 | OmniMech | [Project](https://omnimech.dev/), [case 01 drawing](https://omnimech.dev/drawings/case-01.png), [reference solid](https://omnimech.dev/models/case-01-gt.glb) | The drawing is linked and displayed remotely; the solid loads into the local workbench on request. The lightweight loading illustration and adjustable plate are separate original examples. |
