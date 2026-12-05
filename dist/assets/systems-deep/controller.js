@@ -1,8 +1,8 @@
-import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRankings} from '../demos-systems.js?v=8bb06d343a7db5a3cb3f';
-import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js?v=8bb06d343a7db5a3cb3f';
-import {marketUpdateBridge} from './story-views.js?v=8bb06d343a7db5a3cb3f';
-import {initializeShopReported} from './shop-reported.js?v=8bb06d343a7db5a3cb3f';
-import {releasePendingControls} from '../demo-readiness.js?v=8bb06d343a7db5a3cb3f';
+import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRankings} from '../demos-systems.js?v=40c8fd55e5384434ee7a';
+import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js?v=40c8fd55e5384434ee7a';
+import {marketUpdateBridge} from './story-views.js?v=40c8fd55e5384434ee7a';
+import {initializeShopReported} from './shop-reported.js?v=40c8fd55e5384434ee7a';
+import {releasePendingControls} from '../demo-readiness.js?v=40c8fd55e5384434ee7a';
 
 const SCENE_TOP=140;
 

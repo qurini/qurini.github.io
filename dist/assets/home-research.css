@@ -26,6 +26,7 @@
 .home-page :is(a,button,input,summary):focus-visible { outline: 3px solid #94701f; outline-offset: 5px; }
 .home-page a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .home-page a:hover { color: #143d29; }
+.home-page .skip, .home-page .skip:hover { color: #fff; }
 .home-page .header { background: #fdfefdf5; border-color: var(--line); }
 .home-page .header-inner { height: 76px; gap: 24px; }
 .home-page .wordmark { color: var(--ink); font-size: 16px; font-weight: 650; gap: 11px; min-height: 44px; }
