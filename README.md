@@ -92,6 +92,8 @@ The acceptance-stability page starts with observed rating statistics, then offer
 
 Manual committee reruns, presets and followed-paper changes announce the resulting ranks and decisions through a compact status region. Continuous slider input and autoplay frames do not repeatedly announce whole rankings.
 
+Committee arrow keys follow the visible rows across the selection divider. Deliberate keyboard movement keeps the focused paper below the sticky navigation, and a phone reader's choice to expand or collapse the full rankings survives changes in screen width. OneFlow's method and result source links open separately so readers can check the paper without resetting their selected comparison.
+
 On phones, Telegrapher keeps the current step and Pause/Resume/Replay control inside the rewrite visual. ShopCART keeps playback controls and the revealed example action inside the storefront; the action stays hidden until its reveal step. SkillFed brings its selected result into view when playback is requested and pauses when that result leaves view. Timed initiative steps never scroll the page.
 
 On phones, OneFlow keeps the current instruction, both input-token comparisons, and playback controls in one compact view. The review-funnel example places its current explanation before the diagram, and the market example keeps both sample means with the playback control.

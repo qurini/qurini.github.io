@@ -39,6 +39,19 @@ export function initializeDeepSystems(scope=document) {
     const defaults=slug==='estimated-dynamic-equilibrium'?MARKET_DEFAULTS:slug==='change-the-funnel'?FUNNEL_DEFAULTS:REVIEW_DEFAULTS;
     let seed=defaults.seed??7,draws=64,marketStage=0,marketRegime=0,reviewYear=4,funnelCase='finalist',funnelStep=0,budgetStage='summary';
     let marketFeedbackSignature=null;
+    let mobileFullExpanded=slug==='iclr-acceptance'&&Boolean(query('[data-review-full]')?.open),reviewWasMobile=mobileReview.matches;
+    const reviewDisclosureWrites=new WeakMap();
+    const setReviewExpanded=(details,expanded)=>{
+      if(!details||details.open===expanded)return;
+      reviewDisclosureWrites.set(details,expanded);details.open=expanded;
+    };
+    const syncReviewExpanded=()=>{
+      const details=query('[data-review-full]');
+      // Capture a native toggle even if its queued event has not fired yet.
+      if(reviewWasMobile&&details)mobileFullExpanded=details.open;
+      reviewWasMobile=mobileReview.matches;
+      setReviewExpanded(details,reviewWasMobile?mobileFullExpanded:true);
+    };
     let shop={step:0,choices:[null,null,null],revealed:[false,false,false]},shopPlaybackShown=false,scenePlaybackShown=false,timer=null,ticks=0,pendingPlay=false,pendingTimer=null,observer=null,observed=null;
     const animations=new Set();
     const announce=text=>{const out=query('[data-systems-announcement]');if(out&&out.textContent!==text)out.textContent=text;};
@@ -145,11 +158,12 @@ export function initializeDeepSystems(scope=document) {
     };
     const renderReview=(motion=false)=>{
       const old=motion&&!reduced.matches?new Map(all('[data-paper-key]').map(el=>[el.dataset.paperKey,el.getBoundingClientRect()])):null;
-      const expanded=query('[data-review-full]')?.open??!mobileReview.matches;
+      syncReviewExpanded();
+      const expanded=mobileReview.matches?mobileFullExpanded:true;
       const focusID=query('[data-review-boards]')?.contains(document.activeElement)?document.activeElement.id:null;
       const previousRanks=motion&&!reduced.matches?new Map(all('[data-mobile-paper]').map(el=>[el.dataset.mobilePaper,Number(el.dataset.rankY)])):null;
       labels();swap('[data-review-boards]',reviewBoards(params()));
-      query('[data-review-full]').open=expanded;
+      setReviewExpanded(query('[data-review-full]'),expanded);
       if(focusID)document.getElementById(focusID)?.focus({preventScroll:true});
       if(old)all('[data-paper-key]').forEach(el=>{const before=old.get(el.dataset.paperKey),after=el.getBoundingClientRect();if(before?.width&&after.width)animate(el,[{transform:`translate(${before.left-after.left}px,${before.top-after.top}px)`},{transform:'translate(0,0)'}]);});
       if(previousRanks&&mobileReview.matches){all('[data-mobile-paper]').forEach(el=>{const previous=previousRanks.get(el.dataset.mobilePaper);if(previous!==undefined)animate(el,[{transform:`translateY(${previous-Number(el.dataset.rankY)}px)`},{transform:'translateY(0)'}]);});animate(query('[data-mobile-rank-link]'),[{opacity:.2},{opacity:1}]);}
@@ -300,8 +314,16 @@ export function initializeDeepSystems(scope=document) {
     reduced.addEventListener('change',()=>{pause();animations.forEach(a=>a.cancel());motionNote();});
     if(hasScenePlayback)phoneScene.addEventListener('change',()=>{pause();observeScene();});
     if(slug==='iclr-acceptance'){
-      query('[data-review-full]').open=!mobileReview.matches;
-      mobileReview.addEventListener('change',()=>{pause();query('[data-review-full]').open=!mobileReview.matches;observeScene();});
+      root.addEventListener('toggle',event=>{
+        const details=event.target;if(details!==query('[data-review-full]'))return;
+        if(reviewDisclosureWrites.has(details)){
+          const expected=reviewDisclosureWrites.get(details);reviewDisclosureWrites.delete(details);
+          if(details.open===expected)return;
+        }
+        if(reviewWasMobile&&mobileReview.matches)mobileFullExpanded=details.open;
+      },true);
+      syncReviewExpanded();
+      mobileReview.addEventListener('change',()=>{pause();syncReviewExpanded();observeScene();});
     }
     if(slug==='estimated-dynamic-equilibrium')query('[data-feedback-settings]').addEventListener('toggle',()=>{
       pause();if(query('[data-feedback-settings]').open)renderMarketFeedback();
