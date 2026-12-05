@@ -128,7 +128,7 @@
       "https://arxiv.org/abs/2608.05539",
       "https://omnimech.dev/"
     ],
-    "datasetLabel": "5K dataset release"
+    "datasetLabel": "5K dataset · request access"
   },
   {
     "slug": "omnirouting",
@@ -189,7 +189,7 @@
       "Degui Zhi",
       "Zhiwen Fan"
     ],
-    "summary": "Learns from comparable contexts to assign credit across multi-step agent trajectories, combining historical returns with future progress.",
+    "summary": "Assigns training credit across completed agent trajectories, comparing returns from similar contexts and progress over later steps.",
     "topic": "agents",
     "status": "Pending review",
     "venue": null,
@@ -208,7 +208,7 @@
   },
   {
     "slug": "viewnext",
-    "title": "ViewNeXt: Diffusion-Based View Synthesis Revisited",
+    "title": "Diffusion-Based View Synthesis Revisited",
     "shortTitle": "ViewNeXt",
     "year": 2026,
     "authors": [
@@ -227,12 +227,14 @@
     "status": "Pending review",
     "venue": null,
     "project": "https://phai-lab.github.io/ViewNext/",
-    "paper": null,
-    "pdf": null,
+    "paper": "https://arxiv.org/abs/2612.06207",
+    "pdf": "https://arxiv.org/pdf/2612.06207",
     "code": "https://github.com/phai-lab/ViewNext",
     "dataset": null,
-    "bibtex": "@misc{viewnext2026,\n  title={ViewNeXt: Diffusion-Based View Synthesis Revisited},\n  author={Jian Zhang and Bangya Liu and Nuo Chen and Hao Wang and Sisong Bei and Xinyu Gong and Gordon Wetzstein and Yipeng Wang and Zhiwen Fan},\n  year={2026},\n  url={https://phai-lab.github.io/ViewNext/}\n}",
+    "bibtex": "@misc{viewnext2026,\n  title={Diffusion-Based View Synthesis Revisited},\n  author={Jian Zhang and Bangya Liu and Nuo Chen and Hao Wang and Sisong Bei and Xinyu Gong and Gordon Wetzstein and Yipeng Wang and Zhiwen Fan},\n  year={2026},\n  eprint={2612.06207},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2612.06207}\n}",
     "sources": [
+      "https://arxiv.org/abs/2612.06207",
+      "https://arxiv.org/html/2612.06207v1",
       "https://phai-lab.github.io/ViewNext/",
       "https://github.com/phai-lab/ViewNext"
     ],
@@ -406,7 +408,7 @@
     "summary": "A mathematical model of how targeted fixes cover recurring AI failures within a defined task, and where that coverage ends.",
     "topic": "language",
     "status": "Accepted",
-    "venue": "COLM 2026 CBW",
+    "venue": "COLM 2026 CBW workshop",
     "project": "https://telegrapher.ai/research/architecture-of-errors/",
     "paper": "https://arxiv.org/abs/2605.30628",
     "pdf": "https://arxiv.org/pdf/2605.30628",
@@ -539,7 +541,7 @@
       "Dmitri Kalaev",
       "Alexey Shvets"
     ],
-    "summary": "A study of how deployed AI systems improve through prompts, rules, memory and tools, and how those changes can be managed as a coherent learning process outside model weights.",
+    "summary": "A survey and formal model of how AI systems adapt through prompts, rules, memory and tools, and how to test, retain and share those changes within the scope of their evidence.",
     "topic": "language",
     "status": "Pending review",
     "venue": null,
@@ -567,7 +569,7 @@
       "Yanxin Zhang",
       "Alexey Shvets"
     ],
-    "summary": "An exact comparison of the facts preserved by learned symbolic codes, separating source fidelity from internal validity and the answers a downstream model can recover.",
+    "summary": "An exact comparison of the facts preserved by learned symbolic codes in constructed arithmetic worlds, separating source fidelity from internal validity and the answers a downstream model can recover.",
     "topic": "language",
     "status": "Pending review",
     "venue": null,
@@ -708,7 +710,7 @@
       "Dmitri Kalaev",
       "Alexey Shvets"
     ],
-    "summary": "An analysis of how group normalization changes additive process rewards, connecting reward algebra with measured training signals and controls for reasoning improvements.",
+    "summary": "An analysis of how group normalization changes additive process rewards, testing apparent reasoning gains with fresh training seeds and a shuffled-reward control.",
     "topic": "language",
     "status": "Pending review",
     "venue": null,

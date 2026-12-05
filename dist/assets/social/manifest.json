@@ -11,14 +11,14 @@
       "status": "",
       "width": 1200,
       "height": 630,
-      "bytes": 44444,
+      "bytes": 45291,
       "titleFontSize": 70,
       "titleLines": [
         "Bennett",
         "(Sisong) Bei"
       ],
       "alt": "Bennett (Sisong) Bei — publications and patents. Selected work: ShopCART, OmniCAD, The Architecture of Errors. 7 granted U.S. patents as a co-inventor.",
-      "sha256": "0f6d6fc102252073fb73195a8a2b31b7698b97f72af608157239d0af722a5748"
+      "sha256": "8a651c5c7fce1dec1aedfd0331b9981a2e09113a90fade0f17c48423aa4ad5e0"
     },
     "shopcart": {
       "file": "assets/social/shopcart.png",
@@ -106,18 +106,18 @@
     },
     "viewnext": {
       "file": "assets/social/viewnext.png",
-      "title": "ViewNeXt: Diffusion-Based View Synthesis Revisited",
+      "title": "Diffusion-Based View Synthesis Revisited",
       "status": "Pending review",
       "width": 1200,
       "height": 630,
-      "bytes": 42457,
+      "bytes": 38473,
       "titleFontSize": 56,
       "titleLines": [
-        "ViewNeXt: Diffusion-Based",
-        "View Synthesis Revisited"
+        "Diffusion-Based View",
+        "Synthesis Revisited"
       ],
-      "alt": "ViewNeXt: Diffusion-Based View Synthesis Revisited — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
-      "sha256": "6ba19edfa5677b66da0b4dee95799dc43a5510780139693d24e182b89a999017"
+      "alt": "Diffusion-Based View Synthesis Revisited — Pending review. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "8e2a567bdb28e9a25ed43e14f6bf2db25a1000a0b8fecae0bfa78f4a8472ba3c"
     },
     "rac": {
       "file": "assets/social/rac.png",
@@ -206,10 +206,10 @@
     "architecture-of-errors": {
       "file": "assets/social/architecture-of-errors.png",
       "title": "The Architecture of Errors: From Universal Impossibility to Patch-Local LLM Reliability",
-      "status": "Accepted · COLM 2026 CBW",
+      "status": "Accepted · COLM 2026 CBW workshop",
       "width": 1200,
       "height": 630,
-      "bytes": 54685,
+      "bytes": 55486,
       "titleFontSize": 56,
       "titleLines": [
         "The Architecture of Errors:",
@@ -217,8 +217,8 @@
         "Impossibility to Patch-Local",
         "LLM Reliability"
       ],
-      "alt": "The Architecture of Errors: From Universal Impossibility to Patch-Local LLM Reliability — Accepted · COLM 2026 CBW. Bennett (Sisong) Bei. Original topic schematic.",
-      "sha256": "b81bcc1b8633d4b00148de41287b4c6761216b73d4221a8577eafc05c621ef3e"
+      "alt": "The Architecture of Errors: From Universal Impossibility to Patch-Local LLM Reliability — Accepted · COLM 2026 CBW workshop. Bennett (Sisong) Bei. Original topic schematic.",
+      "sha256": "c661666f9d45673698e85ccb07bfbe333772c2c4b93b1162bdb8ea8c8639ab3d"
     },
     "beyond-exponential-decay": {
       "file": "assets/social/beyond-exponential-decay.png",

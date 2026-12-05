@@ -11,6 +11,7 @@
       "short_title": "Cell-site localization",
       "summary": "Uses connection histories and existing maps to find likely errors in cell-site locations and estimate corrected coordinates.",
       "summary_source": "https://patents.google.com/patent/US20250220456A1/en",
+      "highlight_grant": "US12812410",
       "inventors": [
         "Dmitry Dimov",
         "Mikhail Leonidovich Arbuzov",
@@ -25,7 +26,7 @@
         {
           "id": "US12812410",
           "grant_date": "2026-11-24",
-          "url": "https://patents.justia.com/patent/12812410"
+          "url": "https://patentsgazette.uspto.gov/week47/OG/html/1552-4/US12812410-20261124.html"
         }
       ],
       "applications": [
@@ -37,7 +38,7 @@
         {
           "id": "US20250219744A1",
           "publication_date": "2025-07-03",
-          "url": "https://patents.justia.com/patent/20250219744"
+          "url": "https://patents.google.com/patent/US20250219744A1/en"
         }
       ]
     },
@@ -216,12 +217,12 @@
         {
           "id": "US20260059411A1",
           "publication_date": "2026-02-26",
-          "url": "https://patents.justia.com/patent/20260059411"
+          "url": "https://patents.google.com/patent/US20260059411A1/en"
         },
         {
           "id": "US20260059485A1",
           "publication_date": "2026-02-26",
-          "url": "https://patents.justia.com/patent/20260059485"
+          "url": "https://patents.google.com/patent/US20260059485A1/en"
         }
       ]
     },

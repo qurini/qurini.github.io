@@ -311,3 +311,7 @@
   .home-page .section { padding-block: 25px; }
   .home-page .accepted-work .feature-card { break-inside: avoid; }
 }
+
+.home-page .library-feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; min-height: 44px; margin-bottom: 12px; }
+.home-page .library-feedback .count-line { margin: 0; }
+.home-page .library-feedback [data-clear-search] { min-height: 44px; padding-block: 8px; font-size: 14px; color: var(--green); }

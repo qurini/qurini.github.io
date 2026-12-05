@@ -5,12 +5,59 @@ if(menu&&nav){
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{const wasOpen=menu.getAttribute('aria-expanded')==='true';closeMenu();if(wasOpen){const destination=new URL(a.href,location.href);if(destination.pathname===location.pathname&&destination.hash){const target=document.getElementById(destination.hash.slice(1));if(target){target.tabIndex=-1;requestAnimationFrame(()=>target.focus({preventScroll:true}));}}}}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){const returnFocus=nav.contains(document.activeElement);closeMenu();if(returnFocus)menu.focus();}});
 }
-const filterButtons=[...document.querySelectorAll('[data-filter]')],papers=[...document.querySelectorAll('[data-paper]')],search=document.querySelector('#paper-search'),count=document.querySelector('#result-count'),empty=document.querySelector('#empty-papers');let selected='all';
-function filterPapers(){const q=(search?.value||'').trim().toLowerCase();let shown=0;for(const p of papers){const match=(selected==='all'||p.dataset.topic===selected)&&p.dataset.search.includes(q);p.hidden=!match;if(match)shown++}if(count)count.textContent=`${shown} of ${papers.length} records`;if(empty)empty.hidden=shown>0}
-filterButtons.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.filter;filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterPapers()}));search?.addEventListener('input',filterPapers);
-document.querySelector('[data-clear-search]')?.addEventListener('click',()=>{search.value='';selected='all';filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));filterPapers();search.focus()});
+const filterButtons=[...document.querySelectorAll('[data-filter]')],papers=[...document.querySelectorAll('[data-paper]')],search=document.querySelector('#paper-search'),count=document.querySelector('#result-count'),empty=document.querySelector('#empty-papers'),clearSearchButtons=[...document.querySelectorAll('[data-clear-search]')];
+let selected='all';
+function normalizePaperSearch(value){
+ return String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/['’]/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+const paperSearchText=new Map(papers.map(p=>[p,normalizePaperSearch(p.dataset.search)]));
+function filterPapers(){
+ const words=normalizePaperSearch(search?.value).split(' ').filter(Boolean);
+ let shown=0;
+ for(const p of papers){
+  const match=(selected==='all'||p.dataset.topic===selected)&&words.every(word=>paperSearchText.get(p).includes(word));
+  p.hidden=!match;if(match)shown++;
+ }
+ const area=selected==='all'?'':filterButtons.find(b=>b.dataset.filter===selected)?.textContent.trim();
+ const resultText=`${shown} of ${papers.length} records${area?' · '+area:''}`;
+ if(count&&count.textContent!==resultText)count.textContent=resultText;
+ if(empty)empty.hidden=shown>0;
+ const hasFilters=selected!=='all'||Boolean(search?.value.trim());
+ clearSearchButtons.forEach(button=>{button.hidden=!hasFilters;});
+}
+function selectPaperTopic(topic){
+ selected=filterButtons.some(button=>button.dataset.filter===topic)?topic:'all';
+ filterButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===selected)));
+}
+function savePaperSearch(){
+ const url=new URL(window.location.href);
+ if(search?.value.trim())url.searchParams.set('q',search.value);else url.searchParams.delete('q');
+ if(selected!=='all')url.searchParams.set('topic',selected);else url.searchParams.delete('topic');
+ if(url.href!==window.location.href)window.history.replaceState(window.history.state,'',url.href);
+}
+function restorePaperSearch(){
+ const params=new URL(window.location.href).searchParams;
+ if(search)search.value=params.get('q')||'';
+ selectPaperTopic(params.get('topic')||'all');
+ filterPapers();
+}
+filterButtons.forEach(button=>button.addEventListener('click',()=>{selectPaperTopic(button.dataset.filter);filterPapers();savePaperSearch()}));
+search?.addEventListener('input',()=>{filterPapers();savePaperSearch()});
+clearSearchButtons.forEach(button=>button.addEventListener('click',()=>{if(search)search.value='';selectPaperTopic('all');filterPapers();savePaperSearch();search?.focus()}));
+if(papers.length){
+ restorePaperSearch();
+ window.addEventListener('popstate',restorePaperSearch);
+ window.addEventListener('pageshow',restorePaperSearch);
+}
 const modal=document.querySelector('#citation-dialog');
-document.querySelectorAll('[data-cite]').forEach(b=>b.addEventListener('click',()=>{const source=document.getElementById(b.dataset.cite);if(!source||!modal)return;modal.querySelector('pre').textContent=(source.content?.textContent||source.textContent);modal.querySelector('[data-copy-status]').textContent='';modal.showModal()}));
+document.querySelectorAll('[data-cite]').forEach(b=>b.addEventListener('click',()=>{
+ const source=document.getElementById(b.dataset.cite);if(!source||!modal)return;
+ modal.querySelector('pre').textContent=(source.content?.textContent||source.textContent);
+ const title=modal.querySelector('#citation-paper-title');
+ if(title)title.textContent=b.dataset.citeTitle||b.closest('article')?.querySelector('h3')?.textContent.trim()||'';
+ modal.querySelector('[data-copy-status]').textContent='';
+ modal.showModal();
+}));
 modal?.querySelector('.close-dialog')?.addEventListener('click',()=>modal.close());modal?.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const container=b.closest('dialog')||b.closest('section');const text=container.querySelector('pre').textContent;const status=container.querySelector('[data-copy-status]');try{await navigator.clipboard.writeText(text);status.textContent='Citation copied.'}catch{const range=document.createRange();range.selectNodeContents(container.querySelector('pre'));window.getSelection().removeAllRanges();window.getSelection().addRange(range);status.textContent='Citation selected. Copy with your keyboard.'}}));
 

@@ -64,6 +64,8 @@ Original conceptual illustrations accompany the custom pages. Existing-project c
 
 The homepage's optional cell-site localization schematic explains the disclosed method using qualitative record and map drawings. It opens as a native disclosure and works without JavaScript. No measured coordinates or accuracy result are represented.
 
+For a highlighted patent group, `highlight_grant` can identify the grant that supports the displayed explanation. This chooses the headline destination without reordering or omitting any grant records.
+
 Mark a scientific `<img>` with `data-zoomable` to enable the shared click-to-enlarge viewer, with fit/original-size controls, Escape to close, and focus returned to its trigger.
 
 Playback is opt-in, with pause, step or reset controls. Reduced-motion settings remove continuous transitions. Timed changes pause when their active comparison leaves view; manual input takes control.
@@ -71,6 +73,10 @@ Playback is opt-in, with pause, step or reset controls. Reduced-motion settings 
 The five custom paper examples keep their interactive controls disabled until initialization completes. The starting explanations and source links remain readable while loading. If a controller fails to load, a reload link starts a fresh attempt; restored settings are reconciled with the displayed output before controls become available.
 
 Each custom paper has four chapter links to its demonstration, deeper explanation, results and resources. The links target persistent sections so they remain useful as controls update a diagram or table. The homepage's paper catalogue and native patent disclosures remain readable without JavaScript; search, filtering and citation buttons require it.
+
+Library searches match every entered word across the existing paper metadata, ignoring case, accents and punctuation. Search words and the chosen area are kept in the URL, so browser Back restores the same results. Clear filters returns to the complete collection. No search data is sent to a search service or stored separately.
+
+Custom pages expose available Code and Dataset links beside Read paper. Their return link opens the full library; related reading preserves full titles and publication status. Citation dialogs identify the selected paper, and Copy BibTeX appears above the citation text on both the homepage and paper pages.
 
 The market page leads from the seller-side analytic selection example to the speculative model’s buyer-side value update and reported results. Its separate expected-factor recurrence is optional and closed initially; opening or closing it pauses auction playback. Reset restores the main example, reported regime and optional settings.
 

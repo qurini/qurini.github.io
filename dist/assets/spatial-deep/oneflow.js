@@ -42,12 +42,12 @@ export function renderOneflowExample(){
 // Public paper v1: Table 1 scores and Table 10 reported benchmark cost estimates.
 // Single-agent costs use the ideal KV-cache assumption in Section 4.1.
 export const ONEFLOW_BENCHMARKS={
-  HumanEval:{metric:'pass@1 (%)',score:[91.6,.8,92.1,.4],cost:[.026,.000,.020,.000]},
-  MBPP:{metric:'pass@1 (%)',score:[81.1,.4,81.4,.6],cost:[.070,.005,.063,.004]},
-  GSM8K:{metric:'Solve rate (%)',score:[93,.4,93.3,.1],cost:[.623,.001,.387,.000]},
-  MATH:{metric:'Solve rate (%)',score:[53.4,1.4,54.1,.7],cost:[.819,.007,.677,.002]},
-  HotpotQA:{metric:'F1 (%)',score:[73.5,.5,73.5,.5],cost:[.278,.000,.278,.000]},
-  DROP:{metric:'F1 (%)',score:[81.1,.8,81.7,.7],cost:[.322,.000,.284,.001]}
+  HumanEval:{metric:'pass@1 (%)',context:'Code generation. pass@1 measures how often one final program passes the tests.',score:[91.6,.8,92.1,.4],cost:[.026,.000,.020,.000]},
+  MBPP:{metric:'pass@1 (%)',context:'Code generation. pass@1 measures how often one final program passes the tests.',score:[81.1,.4,81.4,.6],cost:[.070,.005,.063,.004]},
+  GSM8K:{metric:'Solve rate (%)',context:'Mathematical reasoning. Solve rate is the share of problems answered correctly.',score:[93,.4,93.3,.1],cost:[.623,.001,.387,.000]},
+  MATH:{metric:'Solve rate (%)',context:'Mathematical reasoning. Solve rate is the share of problems answered correctly.',score:[53.4,1.4,54.1,.7],cost:[.819,.007,.677,.002]},
+  HotpotQA:{metric:'F1 (%)',context:'Question answering. F1 measures overlap between the predicted and reference answers, balancing precision and recall.',score:[73.5,.5,73.5,.5],cost:[.278,.000,.278,.000]},
+  DROP:{metric:'F1 (%)',context:'Question answering. F1 measures overlap between the predicted and reference answers, balancing precision and recall.',score:[81.1,.8,81.7,.7],cost:[.322,.000,.284,.001]}
 };
 
 export const ONEFLOW_SEARCH_STAGES=[
@@ -79,7 +79,7 @@ export function renderOneflowResultsTable(key='HumanEval'){
   if(!Object.hasOwn(ONEFLOW_BENCHMARKS,key))key='HumanEval';
   const item=ONEFLOW_BENCHMARKS[key];
   const value=(mean,std,digits,money=false)=>`<span class="sd-oneflow-result-mean">${money?'$':''}${mean.toFixed(digits)}</span><span class="sd-oneflow-result-sd">± ${std.toFixed(digits)}</span>`;
-  return `<table class="sd-oneflow-results-table" aria-describedby="oneflow-cost-assumption"><caption>${key} · GPT-4o mini</caption><thead><tr><th scope="col">Measure</th><th scope="col">Separate calls</th><th scope="col">Continuing execution</th></tr></thead><tbody><tr><th scope="row">${item.metric}</th><td>${value(item.score[0],item.score[1],1)}</td><td>${value(item.score[2],item.score[3],1)}</td></tr><tr><th scope="row">Cost estimate <span>(USD)</span></th><td>${value(item.cost[0],item.cost[1],3,true)}</td><td>${value(item.cost[2],item.cost[3],3,true)}</td></tr></tbody></table>`;
+  return `<p class="sd-oneflow-benchmark-context">${item.context}</p><table class="sd-oneflow-results-table" aria-describedby="oneflow-cost-assumption"><caption>${key} · GPT-4o mini</caption><thead><tr><th scope="col">Measure</th><th scope="col">Separate calls</th><th scope="col">Continuing execution</th></tr></thead><tbody><tr><th scope="row">${item.metric}</th><td>${value(item.score[0],item.score[1],1)}</td><td>${value(item.score[2],item.score[3],1)}</td></tr><tr><th scope="row">Cost estimate <span>(USD)</span></th><td>${value(item.cost[0],item.cost[1],3,true)}</td><td>${value(item.cost[2],item.cost[3],3,true)}</td></tr></tbody></table>`;
 }
 
 export function renderOneflowEvidence(){

@@ -1,6 +1,6 @@
-import {REVIEWED_ASSETS} from './reviewed-assets.js?v=eb71e70fe642069d41de';
-import {viewSceneSummary} from './reviewed-content.js?v=eb71e70fe642069d41de';
-import {renderOneflowSearch,renderOneflowEvidence} from './oneflow.js?v=eb71e70fe642069d41de';
+import {REVIEWED_ASSETS} from './reviewed-assets.js?v=3a675b589a3bbc424470';
+import {viewSceneSummary} from './reviewed-content.js?v=3a675b589a3bbc424470';
+import {renderOneflowSearch,renderOneflowEvidence} from './oneflow.js?v=3a675b589a3bbc424470';
 // Server-side HTML only. Actual geometry is loaded on request by viewers.js.
 const cad='https://www.omnieda.com/omnicad/',vn='https://phai-lab.github.io/ViewNext/',mech='https://omnimech.dev/';
 const note=t=>`<p class="sd-note">${t}</p>`;

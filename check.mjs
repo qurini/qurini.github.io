@@ -254,6 +254,19 @@ function run() {
     check(homeAnchors.some(a=>a.text===p.title&&a.href===projectHref(p)),`${p.slug}: homepage title does not link directly to its preferred project destination`);
     if(p.relatedVersion){const related=papers.find(x=>x.slug===p.relatedVersion.slug);if(related)check(homeAnchors.some(a=>a.text===p.relatedVersion.label&&a.href===projectHref(related)),`${p.slug}: related-version link does not use the preferred destination`);}
   }
+  const citationButtons=home.tags.filter(t=>t.name==='button'&&t.attrs['data-cite']);
+  for(const p of papers)check(citationButtons.some(t=>t.attrs['aria-label']==='BibTeX for '+p.title),`${p.slug}: citation control does not identify the full paper title`);
+  for(const button of citationButtons){
+    const paper=papers.find(p=>p.title===button.attrs['data-cite-title']);
+    check(Boolean(paper),`Homepage: citation control has an unknown paper title`);
+    if(!paper)continue;
+    check(button.attrs['aria-label']==='BibTeX for '+paper.title,`${paper.slug}: citation accessible name and paper title disagree`);
+    const template=home.tags.find(t=>t.name==='template'&&t.attrs.id===button.attrs['data-cite']);
+    const citation=template&&/^<template\b[^>]*>([\s\S]*?)<\/template>/i.exec(home.text.slice(template.offset))?.[1];
+    check(decode(citation||'')===paper.bibtex,`${paper.slug}: citation control title and copied BibTeX disagree`);
+  }
+  const decorativeArt=home.tags.filter(t=>t.name==='a'&&t.attrs.class?.split(/\s+/).some(name=>['experience-art','initiative-art'].includes(name)));
+  for(const art of decorativeArt)check(art.attrs.tabindex==='-1'&&art.attrs['aria-hidden']==='true',`Homepage: decorative artwork duplicates a title in keyboard or accessibility navigation`);
 
   function resolveLink(value, from, source) {
     if (value.startsWith('mailto:')) { check(/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+/.test(value), `${source}: invalid email link`); return; }
@@ -278,6 +291,11 @@ function run() {
     }
   }
   for (const doc of documents.values()) {
+    const citationDialog=doc.tags.find(t=>t.name==='dialog'&&t.attrs.id==='citation-dialog');
+    if(citationDialog){
+      check(citationDialog.attrs['aria-describedby']==='citation-paper-title',`${label(doc.file)}: citation dialog must identify its selected paper`);
+      check(doc.tags.some(t=>t.name==='p'&&t.attrs.id==='citation-paper-title'),`${label(doc.file)}: missing readable citation paper title`);
+    }
     for (const tag of doc.tags) {
       const entry=tag.name==='script'?tag.attrs.src:tag.name==='link'&&tag.attrs.rel==='stylesheet'?tag.attrs.href:null;
       if(entry&&/^(?:\.{1,2}\/|\/(?!\/))/.test(entry)) {
@@ -345,7 +363,16 @@ function run() {
       if(p.pdf)check(a.encoding?.['@type']==='MediaObject'&&a.encoding.contentUrl===p.pdf&&a.encoding.encodingFormat==='application/pdf',`${p.slug}: structured PDF resource differs from catalogue`);
       if(a.datePublished)check(String(a.datePublished).startsWith(String(p.year)),`${p.slug}: structured publication year differs from catalogue`);
     }
-    for(const slug of enrichments[p.slug]?.related||[]){const related=papers.find(x=>x.slug===slug);if(related)check(doc.tags.some(t=>t.name==='a'&&t.attrs.href===projectHref(related)),`${p.slug}: curated related paper ${slug} does not use its preferred destination`);}
+    check(doc.tags.some(t=>t.name==='a'&&t.attrs.class?.split(/\s+/).includes('back-link')&&t.attrs.href==='/#preprints'),`${p.slug}: return link does not lead to the research library`);
+    const hero=/<section\b[^>]*class="paper-hero"[^>]*>([\s\S]*?)<\/section>/i.exec(doc.text)?.[1]||'';
+    for(const resource of [p.code,p.dataset].filter(Boolean))check(tags(hero).some(t=>t.name==='a'&&t.attrs.href===resource),`${p.slug}: available Code/Dataset resource missing from the opening actions`);
+    const relatedBlock=/<section\b[^>]*class="[^"]*\brelated-section\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i.exec(doc.text)?.[1]||'';
+    check(/<h2\b[^>]*>Keep exploring<\/h2>/i.test(relatedBlock),`${p.slug}: related reading section is absent from heading navigation`);
+    const relatedCards=[...relatedBlock.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({href:tags(m[0])[0]?.attrs.href,title:decode(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(m[1])?.[1]||'')}));
+    for(const slug of enrichments[p.slug]?.related||[]){
+      const related=papers.find(x=>x.slug===slug);
+      if(related)check(relatedCards.some(card=>card.href===projectHref(related)&&card.title===related.title),`${p.slug}: related paper ${slug} must expose its full title as a heading and use its preferred destination`);
+    }
   }
   for (const item of initiatives) {
     const doc = documents.get(path.join(dist, 'projects', item.slug, 'index.html'));
