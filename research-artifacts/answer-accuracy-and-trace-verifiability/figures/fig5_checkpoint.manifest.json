@@ -1,0 +1,17 @@
+{
+  "name": "fig5_checkpoint",
+  "width_inches": 5.39,
+  "height_inches": 2.4166666666666665,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9.2,
+  "maximum_font_pt": 10.5,
+  "source_fields": [
+    "checkpoint_confirmation.primary.{rho,ci95,n}",
+    "checkpoint_confirmation.matched_separation.absolute_gaps_pp",
+    "checkpoint_confirmation.targets.{rho_max,gap_pp,min_pairs}"
+  ],
+  "caption": "What evidence determines the checkpoint decision? The supplied association and interval are shown against the registered target; all 12 saved absolute pair gaps fall below the required five-point separation.",
+  "caption_words": 29,
+  "text_bounds_checked": true,
+  "metadata_dates_removed": true
+}

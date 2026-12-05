@@ -1,0 +1,188 @@
+{
+  "paper": "What Survives Learned Symbolic Compression?",
+  "public_paper": "https://telegrapher.ai/papers/what-survives-learned-symbolic-compression/what-survives-learned-symbolic-compression.pdf",
+  "public_pdf_sha256": "1aa4582c838dc77e099f116f667090aea06507d18a7109f8fe12238635c145f1",
+  "scope": "Original reference methods, constructed fixtures, saved aggregate measurements and figure reproduction.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 30,
+      "sha256": "22bc478fc0eb97818e8c2efd9a6c8f9dce55490bdd8074a3f2b6b8653c5c12d5"
+    },
+    {
+      "path": "check_examples.py",
+      "bytes": 2971,
+      "sha256": "db40162c4a32d960cc0af62cdd4205b360cb32ce228441d7819528d8401821de"
+    },
+    {
+      "path": "data/analysis/rd_tables.json",
+      "bytes": 11528,
+      "sha256": "50dd21b331c7b652924956da7281bee287f484c52c42bd9de740a16cf5a2f2d4"
+    },
+    {
+      "path": "data/analysis/scale_frontier.json",
+      "bytes": 5151,
+      "sha256": "b9f1a255c4c77d347bf502d27f4012e0061f88c4e505f7d8bc451e1cf4a6db53"
+    },
+    {
+      "path": "data/oracle/fixture_results.json",
+      "bytes": 4547,
+      "sha256": "f127fd21cd7350bac08b1c9c2af364086cfe00b736be707a7328c45269c1cdbb"
+    },
+    {
+      "path": "data/oracle/oracle_fixtures.json",
+      "bytes": 5300,
+      "sha256": "5da0c2050cbba04f534b071a0932e716cf8729b46c999237ccc7b964a86d6267"
+    },
+    {
+      "path": "display_reproduction/figures/audit_figure_outputs.py",
+      "bytes": 5537,
+      "sha256": "faff78bb6eaee3ec50f368a1a5423479b2466cb026dc933f16c522b8d51aefde"
+    },
+    {
+      "path": "display_reproduction/figures/build_figures.py",
+      "bytes": 949,
+      "sha256": "a755fbec336d415faf3cbc652e5f1ee30adb7d6f3fb96a3ca4822647da45838a"
+    },
+    {
+      "path": "display_reproduction/figures/captions.md",
+      "bytes": 568,
+      "sha256": "b8b7f6e70d98717e4dbb799606904f33d07ff0b5b8a889fe43ec5364c3b9496c"
+    },
+    {
+      "path": "display_reproduction/figures/figure_1_measurement.manifest.json",
+      "bytes": 3164,
+      "sha256": "06b059834e5ef4c91c62ae58c20d5e5747ba33aa2dffa15f70365131349d044d"
+    },
+    {
+      "path": "display_reproduction/figures/figure_1_measurement.pdf",
+      "bytes": 112692,
+      "sha256": "62d554b8440272f838b2c810a7b112408619da5d3caa2ef7339ef63bea3c776d"
+    },
+    {
+      "path": "display_reproduction/figures/figure_1_measurement.svg",
+      "bytes": 5209,
+      "sha256": "327b8bfca936c0ca5db1b7f4d0d509fff35c1f89d8f87ab0e2e40498624d3e35"
+    },
+    {
+      "path": "display_reproduction/figures/figure_2_closure_vs_byte_budget.manifest.json",
+      "bytes": 3790,
+      "sha256": "83bce7fc8944d0d30f98500d622f6f1d20f91b8d0f2ae5bbcede54cb00c637b0"
+    },
+    {
+      "path": "display_reproduction/figures/figure_2_closure_vs_byte_budget.pdf",
+      "bytes": 92809,
+      "sha256": "a2493947573218764cd589fe6d71f897039491e92cec38ac08e5fb3af0729047"
+    },
+    {
+      "path": "display_reproduction/figures/figure_2_closure_vs_byte_budget.svg",
+      "bytes": 14249,
+      "sha256": "2d20463024f3c6cccb052393f16f1ac86edea7cc3d1667a5ebcdb1d7c0c81874"
+    },
+    {
+      "path": "display_reproduction/figures/figure_3_closure_auc_vs_parameters.manifest.json",
+      "bytes": 2899,
+      "sha256": "f149c83d760552cc6bb762c407cf04db262ebd3fe4f2fed9c1c0437035a7490f"
+    },
+    {
+      "path": "display_reproduction/figures/figure_3_closure_auc_vs_parameters.pdf",
+      "bytes": 93141,
+      "sha256": "ef84a99e0d9e5bb6a7ffb1a0b9a2d8e3a6472e3a371b00c64a8bb173d695cd7c"
+    },
+    {
+      "path": "display_reproduction/figures/figure_3_closure_auc_vs_parameters.svg",
+      "bytes": 9814,
+      "sha256": "d2a0c56116b9c062322274dfda8c3e0cce676ef8ae145b0bac6bf36f1dc581bb"
+    },
+    {
+      "path": "display_reproduction/figures/figure_data.json",
+      "bytes": 6952,
+      "sha256": "a730e94ccaea5417e85ddd61eb29d88eed3f425d48d3fc161facf6d03bbdedc0"
+    },
+    {
+      "path": "display_reproduction/figures/FIGURE_MANIFEST.json",
+      "bytes": 2726,
+      "sha256": "a646e7998818b3a796e92256162c9eafe8af0c7cd712856a2c006a94422fc5fa"
+    },
+    {
+      "path": "display_reproduction/figures/FIGURE_QA.json",
+      "bytes": 3270,
+      "sha256": "ae8951dbb0d63aedd59b75218f8892d2b5cd6ebbdce0921bb1eb0074d843a403"
+    },
+    {
+      "path": "display_reproduction/figures/latex_includes.tex",
+      "bytes": 1001,
+      "sha256": "c84e5722deee455ccb72d15c74dc565b5ee7a114649b293360d56931d196088d"
+    },
+    {
+      "path": "display_reproduction/figures/make_fig1_measurement.py",
+      "bytes": 2374,
+      "sha256": "3d0962dcb57d6850d85e591b9c2eeb2cefa9bfb32036acb343a4d3f9615501dd"
+    },
+    {
+      "path": "display_reproduction/figures/make_fig2_budget.py",
+      "bytes": 1632,
+      "sha256": "241784dfe415cdc3de2d8ddcf1543753ad41dc4a824df4f0de3d988f01965378"
+    },
+    {
+      "path": "display_reproduction/figures/make_fig3_scale.py",
+      "bytes": 2761,
+      "sha256": "084e3be6aaf3266157c9ce7ec3ec0c4490530c074393c24da81f0d0f5a030064"
+    },
+    {
+      "path": "display_reproduction/figures/paper_plot_style.py",
+      "bytes": 7508,
+      "sha256": "9a245951f082ecd5f93fa483044ad6f486c2504ef3ae47ebd173c89d89c03b0a"
+    },
+    {
+      "path": "display_reproduction/figures/SOURCE_MANIFEST.json",
+      "bytes": 9300,
+      "sha256": "eb5a68dda3ca5bc46bb5202003dd73797674cca0c8de0e6d376d758726a7627e"
+    },
+    {
+      "path": "display_reproduction/figures/specs/figure_1_measurement.json",
+      "bytes": 825,
+      "sha256": "a8ee06816bd4d2138dcee8c28753a503606b928d2cd08840eec2e62697eebe38"
+    },
+    {
+      "path": "display_reproduction/requirements.txt",
+      "bytes": 33,
+      "sha256": "8fef3f5a0ab416c1ded40ea01dfdcd2aff9d601bfa7e8aacf835a21c4a335adc"
+    },
+    {
+      "path": "example.py",
+      "bytes": 878,
+      "sha256": "751b19b3d90820f2f42f6da1fb6df4eee8076833076b9fbb7a55984dd267dd22"
+    },
+    {
+      "path": "methods/affine_oracle.py",
+      "bytes": 19276,
+      "sha256": "ca1bb28360dba9250694be8d0d0564302f6f041ad02c9aecdec105c302e5bbf7"
+    },
+    {
+      "path": "methods/codec_scorecard.py",
+      "bytes": 9372,
+      "sha256": "77100383dde142ed3d1bb9a0a99d44c7bf85d6abbd92a7414781a88f9816e1fc"
+    },
+    {
+      "path": "methods/controlled_worlds.py",
+      "bytes": 14498,
+      "sha256": "782413a7418afde3d41d86be8353addf152f0d74e720bb04ca1e1be7a7e90b6e"
+    },
+    {
+      "path": "methods/training_targets.py",
+      "bytes": 7077,
+      "sha256": "54e91755706e3071c506017102669ec7f8195858b2fdc256df76cc5936a5086f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3354,
+      "sha256": "520761aedbafdff435a139bec2ec7585c6978c302b8033b58195f07e52525f8b"
+    },
+    {
+      "path": "verify_integrity.py",
+      "bytes": 480,
+      "sha256": "609c2775dee31b71d7d86b223d84c72287684a3f35a449f466b6830e4fe485a7"
+    }
+  ]
+}

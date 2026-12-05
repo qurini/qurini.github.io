@@ -1,0 +1,54 @@
+{
+  "item1": {
+    "comparator_aucs": {
+      "longllmlingua": 0.3936313191501773
+    },
+    "comparator_curves": {
+      "longllmlingua": {
+        "0.25": 0.30441794634607955,
+        "0.4": 0.3759438804944934,
+        "0.55": 0.429620412689386,
+        "0.7": 0.4462413821872254
+      }
+    },
+    "delta_ci95": [
+      -0.34884702894452824,
+      -0.30726434691774845
+    ],
+    "delta_point": -0.3277910233529865,
+    "draws": 10000,
+    "pass": false,
+    "seed": 0,
+    "te_cache_auc": 0.06584029579719082,
+    "te_cache_curve": {
+      "0.25": 0.04732947789493272,
+      "0.4": 0.06862942679618882,
+      "0.55": 0.07005855517268561,
+      "0.7": 0.07033633295046339
+    }
+  },
+  "parts": {
+    "1": false,
+    "2": false,
+    "3": null,
+    "4": null,
+    "5": false,
+    "6": false
+  },
+  "verdict": "NO-GO",
+  "gold_unavailable": {
+    "cells_excluded": {
+      "qasper": 19500
+    },
+    "datasets_scored": [
+      "musique",
+      "2wiki",
+      "hotpotqa"
+    ],
+    "note": "empty gold_answers in the terminal gold file; cells excluded from F1 means and counted; item 3 OOD component unavailable",
+    "rows": 500,
+    "rows_by_dataset": {
+      "qasper": 500
+    }
+  }
+}

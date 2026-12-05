@@ -62,3 +62,13 @@ html{scroll-padding-top:90px}
 .citation-actions [data-copy]{min-height:44px;padding-block:8px;flex:0 0 auto}
 .citation-actions .copy-status{margin:0;min-width:0;overflow-wrap:anywhere}
 .citation-actions [data-copy-status]:empty{display:none}
+
+/* Explain what each research resource lets the reader inspect or run. */
+.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0 30px}
+.artifact-card{display:block;min-width:0;padding:22px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.artifact-card h3{margin:0 0 10px;font:600 18px/1.45 var(--sans);color:var(--accent);overflow-wrap:anywhere}
+.artifact-card p{margin:0;font:16px/1.75 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.artifact-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.artifact-card:focus-visible{outline:3px solid #996b30;outline-offset:4px}
+.project-section .resource-reading-title{margin:28px 0 16px;font:600 18px/1.5 var(--sans)}
+@media(max-width:680px){.artifact-grid{grid-template-columns:1fr;gap:12px}.artifact-card{padding:20px}}

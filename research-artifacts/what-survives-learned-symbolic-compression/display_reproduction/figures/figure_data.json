@@ -1,0 +1,279 @@
+{
+  "figure_1": {
+    "panels": [
+      {
+        "code_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ],
+        "code_text": "GIVEN:\n  x := 2\nGOAL: z\nEQ[e1]: y = x + 3\nEQ[e2]: z = 2*y\nCHECK[c1]: arith: e2.value == 10\nANS: 10",
+        "jaccard": 1.0,
+        "reference_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ],
+        "reference_equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y"
+        ],
+        "title": "(a) Exact code",
+        "fixture_id": "exact_core",
+        "full_linter_valid": true,
+        "decoded_equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y"
+        ]
+      },
+      {
+        "code_closure": [
+          "2*y-z=0",
+          "x-y=-4",
+          "x-z=-10",
+          "x=2",
+          "y-z=-6",
+          "y=6",
+          "z=12"
+        ],
+        "code_text": "GIVEN:\n  x := 2\nGOAL: z\nEQ[e1]: y = x + 4\nEQ[e2]: z = 2*y\nCHECK[c1]: arith: e2.value == 12\nANS: 12",
+        "jaccard": 0.16666666666666666,
+        "reference_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ],
+        "reference_equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y"
+        ],
+        "title": "(b) Linter-valid mistranslation",
+        "fixture_id": "self_consistent_mistranslation",
+        "full_linter_valid": true,
+        "decoded_equations": [
+          "x=2",
+          "y=x+4",
+          "z=2*y"
+        ]
+      }
+    ]
+  },
+  "figure_2": {
+    "series": [
+      {
+        "id": "ccl_min",
+        "label": "CCL-Min",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.4593443103860731,
+          0.8113402768992415,
+          0.9941146213240446,
+          0.9992261330761812
+        ],
+        "normalized_auc": 0.8600890737063354
+      },
+      {
+        "id": "ccl_core",
+        "label": "CCL-Core",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.337365947978849,
+          0.6476209311883814,
+          0.947742421274969,
+          0.9993552071234998
+        ],
+        "normalized_auc": 0.776472060424281
+      },
+      {
+        "id": "structured_prose",
+        "label": "Structured prose",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.3236400256137773,
+          0.6131130773480848,
+          0.9049837548540955,
+          1.0
+        ],
+        "normalized_auc": 0.7492242412454255
+      },
+      {
+        "id": "canonical_json",
+        "label": "Canonical JSON",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.27679737085411604,
+          0.2364627036757255,
+          0.8898817567567567,
+          0.9998817567567567
+        ],
+        "normalized_auc": 0.6238933829470513
+      },
+      {
+        "id": "te|EleutherAI/pythia-1b",
+        "label": "TE, 1B",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.28100729684365977,
+          0.5140460765162087,
+          0.7891943398178615,
+          0.9947224257224258
+        ],
+        "normalized_auc": 0.6715274215621483
+      },
+      {
+        "id": "te|EleutherAI/pythia-160m",
+        "label": "TE, 160M",
+        "rate_points": [
+          0.3,
+          0.45,
+          0.6,
+          0.8
+        ],
+        "mean_fidelity": [
+          0.007819376979895981,
+          0.008091402965144013,
+          0.008234763294437293,
+          0.00813463174113469
+        ],
+        "normalized_auc": 0.008109420937807593
+      }
+    ]
+  },
+  "figure_3": {
+    "models": [
+      {
+        "model_id": "EleutherAI/pythia-70m",
+        "family": "Pythia",
+        "declared_parameters": 70000000,
+        "mean_auc": 0.0049208270028457375,
+        "seed_auc": {
+          "A": 0.004257076482820218,
+          "B": 0.007485683480578365,
+          "C": 0.00301972104513863
+        }
+      },
+      {
+        "model_id": "EleutherAI/pythia-160m",
+        "family": "Pythia",
+        "declared_parameters": 160000000,
+        "mean_auc": 0.008109420937807593,
+        "seed_auc": {
+          "A": 0.004979602002986305,
+          "B": 0.012983436453079913,
+          "C": 0.0063652243573565585
+        }
+      },
+      {
+        "model_id": "EleutherAI/pythia-410m",
+        "family": "Pythia",
+        "declared_parameters": 410000000,
+        "mean_auc": 0.6540108764800618,
+        "seed_auc": {
+          "A": 0.6359756272560659,
+          "B": 0.6616823058550553,
+          "C": 0.6643746963290642
+        }
+      },
+      {
+        "model_id": "Qwen/Qwen3-0.6B-Base",
+        "family": "Qwen3",
+        "declared_parameters": 600000000,
+        "mean_auc": 0.5864339546566667,
+        "seed_auc": {
+          "A": 0.5868858714407077,
+          "B": 0.5864752805835824,
+          "C": 0.58594071194571
+        }
+      },
+      {
+        "model_id": "EleutherAI/pythia-1b",
+        "family": "Pythia",
+        "declared_parameters": 1000000000,
+        "mean_auc": 0.6715274215621484,
+        "seed_auc": {
+          "A": 0.6715274215621484,
+          "B": 0.6715274215621484,
+          "C": 0.6715274215621484
+        }
+      },
+      {
+        "model_id": "EleutherAI/pythia-1.4b",
+        "family": "Pythia",
+        "declared_parameters": 1400000000,
+        "mean_auc": 0.6682382591454156,
+        "seed_auc": {
+          "A": 0.6658343982083171,
+          "B": 0.671524814272423,
+          "C": 0.6673555649555066
+        }
+      },
+      {
+        "model_id": "Qwen/Qwen3-1.7B-Base",
+        "family": "Qwen3",
+        "declared_parameters": 1700000000,
+        "mean_auc": 0.5867143799465792,
+        "seed_auc": {
+          "A": 0.5865595252868615,
+          "B": 0.5867362046506299,
+          "C": 0.5868474099022462
+        }
+      },
+      {
+        "model_id": "EleutherAI/pythia-2.8b",
+        "family": "Pythia",
+        "declared_parameters": 2800000000,
+        "mean_auc": 0.6715274215621484,
+        "seed_auc": {
+          "A": 0.6715274215621484,
+          "B": 0.6715274215621484,
+          "C": 0.6715274215621484
+        }
+      }
+    ],
+    "baseline": {
+      "id": "ccl_min",
+      "label": "CCL-Min",
+      "normalized_auc": 0.8600890737063354
+    }
+  }
+}

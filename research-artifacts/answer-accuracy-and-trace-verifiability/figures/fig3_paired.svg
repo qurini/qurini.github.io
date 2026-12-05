@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="3.0417in" viewBox="0 0 388.08 219">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="5.000" y1="4.000" x2="383.000" y2="4.000" stroke="#713B64" stroke-width="1.2"/>
+<circle cx="39.000" cy="16.000" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<text x="48.000" y="19.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="start">Fixed examples</text>
+<polygon points="215.000,12.920 212.200,18.240 217.800,18.240" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<text x="224.000" y="19.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="start">Fixed training tokens</text>
+<text x="110.000" y="36.000" font-family="Times New Roman, serif" font-size="10.2" font-weight="bold" fill="#29262D" text-anchor="middle">Accuracy difference (pp)</text>
+<rect x="35.000" y="140.000" width="150.000" height="15.000" fill="#F2EAF0" stroke="none" stroke-width="0.6"/>
+<line x1="37.000" y1="156.000" x2="37.000" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="37.000" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">-30</text>
+<line x1="85.667" y1="156.000" x2="85.667" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="85.667" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">-20</text>
+<line x1="134.333" y1="156.000" x2="134.333" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="134.333" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">-10</text>
+<line x1="183.000" y1="156.000" x2="183.000" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="183.000" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">0</text>
+<line x1="183.000" y1="156.000" x2="183.000" y2="48.000" stroke="#29262D" stroke-width="0.9"/>
+<line x1="37.000" y1="156.000" x2="183.000" y2="156.000" stroke="#29262D" stroke-width="0.6"/>
+<line x1="37.000" y1="139.530" x2="183.000" y2="139.530" stroke="#DCD8DE" stroke-width="0.6"/>
+<text x="30.000" y="151.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="bold" fill="#29262D" text-anchor="end">Mean</text>
+<text x="30.000" y="135.600" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">F</text>
+<text x="30.000" y="120.200" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">E</text>
+<text x="30.000" y="104.800" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">D</text>
+<text x="30.000" y="89.400" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">C</text>
+<text x="30.000" y="74.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">B</text>
+<text x="30.000" y="58.600" font-family="Times New Roman, serif" font-size="9.8" font-weight="normal" fill="#29262D" text-anchor="end">A</text>
+<line x1="78.367" y1="52.900" x2="67.222" y2="58.300" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="78.367" cy="52.900" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="67.222,55.220 64.422,60.540 70.022,60.540" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="90.533" y1="68.300" x2="58.900" y2="73.700" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="90.533" cy="68.300" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="58.900,70.620 56.100,75.940 61.700,75.940" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="129.467" y1="83.700" x2="109.416" y2="89.100" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="129.467" cy="83.700" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="109.416,86.020 106.616,91.340 112.216,91.340" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="100.267" y1="99.100" x2="90.631" y2="104.500" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="100.267" cy="99.100" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="90.631,101.420 87.831,106.740 93.431,106.740" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="105.133" y1="114.500" x2="85.521" y2="119.900" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="105.133" cy="114.500" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="85.521,116.820 82.721,122.140 88.321,122.140" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="139.200" y1="129.900" x2="129.953" y2="135.300" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="139.200" cy="129.900" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="129.953,132.220 127.153,137.540 132.753,137.540" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<circle cx="107.177" cy="145.300" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="90.290,147.620 87.490,152.940 93.090,152.940" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<text x="110.000" y="186.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="bold" fill="#713B64" text-anchor="middle">Means: -15.6 / -19.1 pp</text>
+<text x="302.000" y="36.000" font-family="Times New Roman, serif" font-size="10.2" font-weight="bold" fill="#29262D" text-anchor="middle">Acceptance difference (pp)</text>
+<rect x="227.000" y="140.000" width="150.000" height="15.000" fill="#F2EAF0" stroke="none" stroke-width="0.6"/>
+<line x1="229.000" y1="156.000" x2="229.000" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="229.000" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">0</text>
+<line x1="277.667" y1="156.000" x2="277.667" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="277.667" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">15</text>
+<line x1="326.333" y1="156.000" x2="326.333" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="326.333" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">30</text>
+<line x1="375.000" y1="156.000" x2="375.000" y2="48.000" stroke="#DCD8DE" stroke-width="0.4"/>
+<text x="375.000" y="169.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">45</text>
+<line x1="229.000" y1="156.000" x2="229.000" y2="48.000" stroke="#29262D" stroke-width="0.9"/>
+<line x1="229.000" y1="156.000" x2="375.000" y2="156.000" stroke="#29262D" stroke-width="0.6"/>
+<line x1="229.000" y1="139.530" x2="375.000" y2="139.530" stroke="#DCD8DE" stroke-width="0.6"/>
+<line x1="344.178" y1="52.900" x2="341.160" y2="58.300" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="344.178" cy="52.900" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="341.160,55.220 338.360,60.540 343.960,60.540" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="350.667" y1="68.300" x2="340.025" y2="73.700" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="350.667" cy="68.300" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="340.025,70.620 337.225,75.940 342.825,75.940" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="342.556" y1="83.700" x2="345.670" y2="89.100" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="342.556" cy="83.700" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="345.670,86.020 342.870,91.340 348.470,91.340" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="314.978" y1="99.100" x2="341.160" y2="104.500" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="314.978" cy="99.100" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="341.160,101.420 338.360,106.740 343.960,106.740" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="344.178" y1="114.500" x2="344.924" y2="119.900" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="344.178" cy="114.500" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="344.924,116.820 342.124,122.140 347.724,122.140" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<line x1="340.933" y1="129.900" x2="344.567" y2="135.300" stroke="#6C6670" stroke-width="0.7"/>
+<circle cx="340.933" cy="129.900" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="344.567,132.220 341.767,137.540 347.367,137.540" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<circle cx="339.571" cy="145.300" r="2.8" fill="white" stroke="#713B64" stroke-width=".95"/>
+<polygon points="342.912,147.620 340.112,152.940 345.712,152.940" fill="white" stroke="#713B64" stroke-width="0.95"/>
+<text x="302.000" y="186.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="bold" fill="#713B64" text-anchor="middle">Means: +34.1 / +35.1 pp</text>
+<text x="194.000" y="202.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#29262D" text-anchor="middle">Trace interface minus free-form; the same six pairs under both matches</text>
+<text x="194.000" y="216.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">Free-form acceptance is zero at every measured checkpoint.</text>
+</svg>

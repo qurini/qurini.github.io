@@ -1,0 +1,12 @@
+{
+  "style": "Editorial ink and plum; interface identity uses line style",
+  "ink": "#29262D",
+  "plum": "#713B64",
+  "muted": "#6C6670",
+  "rule": "#DCD8DE",
+  "plum_wash": "#F2EAF0",
+  "paper_wash": "#F6F4F1",
+  "minimum_main_figure_font_pt": 9.2,
+  "width_full_pt": 388.08,
+  "width_grid_pt": 277.2
+}

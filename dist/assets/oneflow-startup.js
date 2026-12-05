@@ -1,8 +1,8 @@
-import {failDemoInitialization} from './demo-readiness.js?v=39fa33bc1fb5c1cba8ef';
+import {failDemoInitialization} from './demo-readiness.js?v=eab92ffa8c7b4574ef37';
 
 // Keep the static example usable if the larger controller dependency graph fails.
 const starts = new WeakMap();
-export function initializeOneflowDemo(scope=document,{loadModule=()=>import('./demos-spatial.js?v=39fa33bc1fb5c1cba8ef')}={}) {
+export function initializeOneflowDemo(scope=document,{loadModule=()=>import('./demos-spatial.js?v=eab92ffa8c7b4574ef37')}={}) {
   if(starts.has(scope))return starts.get(scope);
   const roots=[...scope.querySelectorAll('[data-spatial-demo="oneflow"]')];
   if(!roots.length)return Promise.resolve([]);

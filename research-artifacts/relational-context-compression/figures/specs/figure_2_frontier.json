@@ -1,0 +1,209 @@
+{
+  "type": "three-panel descriptive all-point frontier",
+  "data": [
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3338",
+      "mean_f1": "0.4153",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6060",
+      "mean_f1": "0.4326",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7562",
+      "mean_f1": "0.4535",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8452",
+      "mean_f1": "0.4598",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3566",
+      "mean_f1": "0.3760",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6462",
+      "mean_f1": "0.4272",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8031",
+      "mean_f1": "0.4427",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8952",
+      "mean_f1": "0.4416",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3496",
+      "mean_f1": "0.4266",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6339",
+      "mean_f1": "0.5217",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7880",
+      "mean_f1": "0.5284",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8805",
+      "mean_f1": "0.5507",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6512",
+      "mean_f1": "0.4558",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8677",
+      "mean_f1": "0.4761",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9894",
+      "mean_f1": "0.4769",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0671",
+      "mean_f1": "0.4842",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6708",
+      "mean_f1": "0.4484",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8849",
+      "mean_f1": "0.4558",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "1.0038",
+      "mean_f1": "0.4590",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0792",
+      "mean_f1": "0.4517",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6574",
+      "mean_f1": "0.5403",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8670",
+      "mean_f1": "0.5518",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9838",
+      "mean_f1": "0.5674",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0585",
+      "mean_f1": "0.5597",
+      "datasets": "3"
+    }
+  ],
+  "x_axis": "mean_realized_ratio",
+  "y_axis": "mean_f1",
+  "x_axis_display_label": [
+    "Mean token ratio",
+    "(measured; requested on failure)"
+  ],
+  "y_axis_display_label": "Modified F1",
+  "score_definition": "modified token-overlap F1 defined by the saved scoring procedure and manuscript",
+  "pooling": "Supplied D4b unweighted mean of dataset cells; never recomputed here",
+  "point_filter": "none; all 24 supplied points retained",
+  "failure_scope": "66 construction-failure consumer cells retained at F1=0 and requested positions before supplied aggregation",
+  "comparator_frontiers": "unavailable; no dominance claim or new AUC"
+}

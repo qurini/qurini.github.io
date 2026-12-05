@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3.8500in" height="2.7222in" viewBox="0 0 277.2 196">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="5.000" y1="4.000" x2="272.200" y2="4.000" stroke="#713B64" stroke-width="1.2"/>
+<text x="138.600" y="18.000" font-family="Times New Roman, serif" font-size="10.4" font-weight="bold" fill="#29262D" text-anchor="middle">Answer accuracy</text>
+<text x="69.300" y="32.000" font-family="Times New Roman, serif" font-size="9.5" font-weight="normal" fill="#29262D" text-anchor="middle">All outputs</text>
+<text x="207.900" y="32.000" font-family="Times New Roman, serif" font-size="9.5" font-weight="normal" fill="#713B64" text-anchor="middle">v1 accepts</text>
+<text x="69.300" y="56.000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#29262D" text-anchor="middle">0.1838</text>
+<text x="207.900" y="56.000" font-family="Times New Roman, serif" font-size="20" font-weight="bold" fill="#713B64" text-anchor="middle">0.350</text>
+<text x="131.000" y="77.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="bold" fill="#713B64" text-anchor="middle">v1 accepts</text>
+<text x="221.000" y="77.000" font-family="Times New Roman, serif" font-size="9.8" font-weight="bold" fill="#29262D" text-anchor="middle">Not accepted</text>
+<text x="80.000" y="103.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#29262D" text-anchor="end">Correct answer</text>
+<rect x="86.000" y="83.000" width="90.000" height="35.000" fill="#F2EAF0" stroke="white" stroke-width="1.2"/>
+<text x="131.000" y="99.000" font-family="Times New Roman, serif" font-size="12.6" font-weight="bold" fill="#29262D" text-anchor="middle">683</text>
+<text x="131.000" y="112.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#6C6670" text-anchor="middle">p = 0.040</text>
+<rect x="176.000" y="83.000" width="90.000" height="35.000" fill="#F6F4F1" stroke="white" stroke-width="1.2"/>
+<text x="221.000" y="99.000" font-family="Times New Roman, serif" font-size="12.6" font-weight="bold" fill="#29262D" text-anchor="middle">2,446</text>
+<text x="221.000" y="112.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#6C6670" text-anchor="middle">p = 0.144</text>
+<text x="80.000" y="138.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#29262D" text-anchor="end">Incorrect answer</text>
+<rect x="86.000" y="118.000" width="90.000" height="35.000" fill="#F2EAF0" stroke="white" stroke-width="1.2"/>
+<text x="131.000" y="134.000" font-family="Times New Roman, serif" font-size="12.6" font-weight="bold" fill="#29262D" text-anchor="middle">1,271</text>
+<text x="131.000" y="147.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#6C6670" text-anchor="middle">p = 0.075</text>
+<rect x="176.000" y="118.000" width="90.000" height="35.000" fill="#F6F4F1" stroke="white" stroke-width="1.2"/>
+<text x="221.000" y="134.000" font-family="Times New Roman, serif" font-size="12.6" font-weight="bold" fill="#29262D" text-anchor="middle">12,625</text>
+<text x="221.000" y="147.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#6C6670" text-anchor="middle">p = 0.742</text>
+<text x="138.600" y="170.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="normal" fill="#29262D" text-anchor="middle">P(v1 accepts | correct answer) = 0.218</text>
+<text x="138.600" y="187.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">17,025 outputs; equal-area cells give counts and probabilities</text>
+</svg>

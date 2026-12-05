@@ -1,0 +1,17 @@
+{
+  "name": "figE1_bytegap",
+  "width_inches": 5.39,
+  "height_inches": 2.9722222222222223,
+  "suggested_include_width": "0.98\\textwidth",
+  "minimum_font_pt": 8.1,
+  "maximum_font_pt": 8.8,
+  "source_fields": [
+    "byte_comparison.ours_points_bytes_acc",
+    "byte_comparison.comp_points_bytes_acc",
+    "byte_comparison.grid_results[].{bytes_x,gap_ours_minus_comp,ci95}"
+  ],
+  "caption": "Where does the trace checkpoint lead at equal output size? Saved accuracy curves and the equal-byte gap show a mid-range advantage, with the point estimate reversing near the upper end.",
+  "caption_words": 30,
+  "text_bounds_checked": true,
+  "metadata_dates_removed": true
+}

@@ -123,6 +123,41 @@ function checkSocialAssets(profile,papers,initiatives){
   return {cards:actual,total};
 }
 
+function checkResearchReleases(papers, origin) {
+  const releases=readJSON('research-artifacts/releases.json');
+  unique(releases.map(r=>r.slug),'Research releases: duplicate slug');
+  const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  for(const release of releases){
+    const context=`Research release ${release.slug}`;
+    check(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(release.slug),`${context}: unsafe slug`);
+    const dir=path.join(root,'research-artifacts',release.slug);
+    const manifestBytes=fs.readFileSync(path.join(dir,'MANIFEST.json'));
+    check(digest(manifestBytes)===release.manifest_sha256,`${context}: manifest differs from release index`);
+    const manifest=JSON.parse(manifestBytes);
+    const names=manifest.files.map(f=>f.path);
+    unique(names,`${context}: duplicate manifest path`);
+    check(isDeepStrictEqual(walk(dir).map(f=>path.relative(dir,f).replaceAll('\\','/')).sort(),[...names,'MANIFEST.json'].sort()),`${context}: missing or unlisted source files`);
+    let total=manifestBytes.length;
+    for(const entry of manifest.files){
+      const safe=nonempty(entry.path)&&!entry.path.includes('\\')&&!entry.path.startsWith('/')&&!entry.path.split('/').includes('..');
+      check(safe,`${context}: unsafe manifest path`);if(!safe)continue;
+      const bytes=fs.readFileSync(path.join(dir,entry.path));total+=bytes.length;
+      check(bytes.length===entry.bytes&&digest(bytes)===entry.sha256,`${context}: ${entry.path} differs from manifest`);
+    }
+    check(names.length+1===release.files&&total===release.source_bytes,`${context}: source inventory differs from release index`);
+    check(release.archive===`/assets/artifacts/${release.slug}.zip`,`${context}: archive path differs from paper identity`);
+    for(const base of [root,dist]){
+      const bytes=fs.readFileSync(path.join(base,release.archive.slice(1)));
+      check(bytes.length===release.archive_bytes&&digest(bytes)===release.archive_sha256,`${context}: ZIP differs from verified release`);
+    }
+    const paper=papers.find(p=>p.slug===release.slug);
+    check(paper?.title===release.title,`${context}: paper identity mismatch`);
+    check(paper?.code===`https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/${release.slug}`,`${context}: missing source link`);
+    check(paper?.artifacts?.some(a=>a.url===origin+release.archive),`${context}: missing download link`);
+  }
+  return releases.length;
+}
+
 function run() {
   const assetVersion=createAssetVersioning(root).version;
   const profile = readJSON('content/profile.json');
@@ -152,6 +187,16 @@ function run() {
     unique(p.authors, `${context}: duplicate author`);
     check(['language', 'agents', 'spatial', 'systems'].includes(p.topic), `${context}: unknown filter topic`);
     for (const field of ['paper', 'pdf', 'project', 'code', 'dataset']) if (p[field]) publicURL(p[field], `${context} ${field}`);
+    if(p.artifacts!==undefined){
+      check(Array.isArray(p.artifacts),`${context}: artifact list must be an array`);
+      if(Array.isArray(p.artifacts)){
+        unique([p.code,p.dataset,...p.artifacts.map(a=>a.url)].filter(Boolean),`${context}: duplicate artifact destination`);
+        for(const artifact of p.artifacts){
+          check(nonempty(artifact.label)&&nonempty(artifact.description),`${context}: artifact needs a label and a description of its contents`);
+          publicURL(artifact.url,`${context} artifact ${artifact.label}`);
+        }
+      }
+    }
     check(nonempty(p.paper) || nonempty(p.project), `${context}: missing public paper or project destination`);
     check(Array.isArray(p.sources) && p.sources.length > 0, `${context}: missing public provenance`);
     for (const url of p.sources || []) publicURL(url, `${context} source`);
@@ -161,6 +206,7 @@ function run() {
   publicURL(profile.linkedin, 'Profile LinkedIn'); publicURL(profile.scholar, 'Profile Scholar');
   const site=publicURL(profile.siteUrl,'Profile site URL');
   const social=checkSocialAssets(profile,papers,initiatives);
+  const researchReleases=checkResearchReleases(papers,profile.siteUrl);
   const enrichmentSources=['language','spatial','systems'].map(group=>readJSON(`content/enrichments-${group}.json`));
   const enrichments=Object.assign({},...enrichmentSources),paperSlugs=new Set(papers.map(p=>p.slug));
   for(const p of papers){
@@ -252,6 +298,7 @@ function run() {
   const homeAnchors=[...home.text.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({href:tags(m[0])[0]?.attrs.href,text:decode(m[1].replace(/<[^>]*>/g,'')).trim()}));
   for(const p of papers){
     check(homeAnchors.some(a=>a.text===p.title&&a.href===projectHref(p)),`${p.slug}: homepage title does not link directly to its preferred project destination`);
+    for(const artifact of p.artifacts||[])check(homeAnchors.some(a=>a.text===artifact.label&&a.href===artifact.url),`${p.slug}: verified artifact missing from homepage catalogue`);
     if(p.relatedVersion){const related=papers.find(x=>x.slug===p.relatedVersion.slug);if(related)check(homeAnchors.some(a=>a.text===p.relatedVersion.label&&a.href===projectHref(related)),`${p.slug}: related-version link does not use the preferred destination`);}
   }
   const citationButtons=home.tags.filter(t=>t.name==='button'&&t.attrs['data-cite']);
@@ -365,7 +412,13 @@ function run() {
     }
     check(doc.tags.some(t=>t.name==='a'&&t.attrs.class?.split(/\s+/).includes('back-link')&&t.attrs.href==='/#preprints'),`${p.slug}: return link does not lead to the research library`);
     const hero=/<section\b[^>]*class="paper-hero"[^>]*>([\s\S]*?)<\/section>/i.exec(doc.text)?.[1]||'';
+    const artifactURLs=[p.code,p.dataset,...(p.artifacts||[]).map(a=>a.url)].filter(Boolean);
     for(const resource of [p.code,p.dataset].filter(Boolean))check(tags(hero).some(t=>t.name==='a'&&t.attrs.href===resource),`${p.slug}: available Code/Dataset resource missing from the opening actions`);
+    if(p.artifacts?.length)check(tags(hero).some(t=>t.name==='a'&&t.attrs.href==='#resources'),`${p.slug}: experimental artifacts need a direct opening action`);
+    const resourceSection=/<section\b[^>]*id="resources"[^>]*>([\s\S]*?)<\/section>/i.exec(doc.text)?.[1]||'';
+    const artifactCards=tags(resourceSection).filter(t=>t.name==='a'&&t.attrs.class?.split(/\s+/).includes('artifact-card'));
+    check(artifactCards.length===new Set(artifactURLs).size,`${p.slug}: artifact section does not match available resources`);
+    for(const resource of artifactURLs)check(artifactCards.some(t=>t.attrs.href===resource),`${p.slug}: research artifact missing from the resources section`);
     const relatedBlock=/<section\b[^>]*class="[^"]*\brelated-section\b[^"]*"[^>]*>([\s\S]*?)<\/section>/i.exec(doc.text)?.[1]||'';
     check(/<h2\b[^>]*>Keep exploring<\/h2>/i.test(relatedBlock),`${p.slug}: related reading section is absent from heading navigation`);
     const relatedCards=[...relatedBlock.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({href:tags(m[0])[0]?.attrs.href,title:decode(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i.exec(m[1])?.[1]||'')}));
@@ -411,7 +464,7 @@ function run() {
   for (const p of papers) {
     const exported = exportedPapers.find(x => x.slug === p.slug);
     check(Boolean(exported), `Public catalogue export: missing ${p.slug}`);
-    if (exported) for (const key of ['title', 'authors', 'status', 'venue', 'year', 'paper', 'project', 'bibtex']) check(isDeepStrictEqual(exported[key], p[key]), `Public catalogue export: ${p.slug} ${key} is stale`);
+    if (exported) for (const key of ['title', 'authors', 'status', 'venue', 'year', 'paper', 'project', 'bibtex', 'code', 'codeLabel', 'codeDescription', 'dataset', 'datasetLabel', 'datasetDescription', 'artifacts']) check(isDeepStrictEqual(exported[key], p[key]), `Public catalogue export: ${p.slug} ${key} is stale`);
   }
   check(isDeepStrictEqual(readJSON('dist/data/patents.json'), patents), 'Public patent export differs from source catalogue');
   check(isDeepStrictEqual(readJSON('dist/data/initiatives.json'), initiatives), 'Public initiative export differs from source catalogue');
@@ -422,7 +475,7 @@ function run() {
     const isVendoredLibrary=label(file).startsWith('assets/spatial-deep/vendor/');
     check(!/\[ANON-CONCURRENT\]|OWNER-INSERT/.test(text) && (isVendoredLibrary || !/\bTODO\b|\bTBD\b/.test(text)), `${label(file)}: unresolved draft marker in public output`);
   }
-  return { htmlPages: htmlFiles.length, localProjects: realProjects.length, localPaperProjects:localPapers.length, forwardedProjects:forwardingProjects.length, publications: papers.length, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, socialCards:social.cards.size,socialBytes:social.total,patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
+  return { htmlPages: htmlFiles.length, localProjects: realProjects.length, localPaperProjects:localPapers.length, forwardedProjects:forwardingProjects.length, publications: papers.length, researchReleases, publishedOrAccepted: papers.filter(p => ['Published', 'Accepted'].includes(p.status)).length, socialCards:social.cards.size,socialBytes:social.total,patentGroups: groups.length, grantedPatents: grants.length, publishedApplications: applications.length };
 }
 
 try {

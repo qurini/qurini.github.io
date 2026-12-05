@@ -6,3 +6,6 @@
 *.gif -text
 *.pdf -text
 *.woff2 -text
+*.zip -text
+# Preserve the exact bytes covered by research release manifests.
+research-artifacts/** -text whitespace=cr-at-eol

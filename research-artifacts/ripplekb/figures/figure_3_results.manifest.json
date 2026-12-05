@@ -1,0 +1,233 @@
+{
+  "name": "figure_3_results",
+  "width_inches": 5.39,
+  "height_inches": 4.305555555555555,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9.1,
+  "maximum_font_pt": 10.5,
+  "source_fields": [
+    "results_numbers.json:table3_pooled[0].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[0].recall_at_2g",
+    "results_numbers.json:table3_pooled[1].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[1].recall_at_2g",
+    "results_numbers.json:table3_pooled[2].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[2].recall_at_2g",
+    "results_numbers.json:table3_pooled[3].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[3].recall_at_2g",
+    "results_numbers.json:table3_pooled[4].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[4].recall_at_2g",
+    "results_numbers.json:table3_pooled[5].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[5].recall_at_2g",
+    "results_numbers.json:table3_pooled[6].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[6].recall_at_2g",
+    "results_numbers.json:table3_pooled[7].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[7].recall_at_2g",
+    "results_numbers.json:table3_pooled[8].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[8].recall_at_2g",
+    "results_numbers.json:table3_pooled[9].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[9].recall_at_2g",
+    "results_numbers.json:table3_pooled[10].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[10].recall_at_2g",
+    "results_numbers.json:table3_pooled[11].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[11].recall_at_2g",
+    "results_numbers.json:table3_pooled[12].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[12].recall_at_2g",
+    "results_numbers.json:table3_pooled[13].complete_closure_at_2g",
+    "results_numbers.json:table3_pooled[13].recall_at_2g"
+  ],
+  "caption": "Complete recovery and recall under the primary response contract, with 95% source-cluster intervals. Sonnet 4.5\u2019s zero scores reflect fenced responses; Opus\u2019s zero completion reflects omission of the directly edited unit from the review prefix; Grok supplies only five parsed responses. The lower group contains models added after the first results were seen. Appendix H reports fence-removal rescoring of the same responses.",
+  "caption_words": 61,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "Recovering many units can still leave the closure incomplete",
+      5,
+      295,
+      268.878,
+      10.5
+    ],
+    [
+      "All 150 candidates; primary parser; source-cluster intervals",
+      5,
+      281,
+      220.539,
+      9.3
+    ],
+    [
+      "System",
+      5,
+      265,
+      28.413,
+      9.3
+    ],
+    [
+      "Complete-closure@2G",
+      162,
+      265,
+      90.262,
+      9.3
+    ],
+    [
+      "Recall@2G",
+      279,
+      265,
+      45.324,
+      9.3
+    ],
+    [
+      "0",
+      159.725,
+      13,
+      4.55,
+      9.1
+    ],
+    [
+      "50",
+      206.95,
+      13,
+      9.1,
+      9.1
+    ],
+    [
+      "100%",
+      250.385,
+      13,
+      21.23,
+      9.1
+    ],
+    [
+      "0",
+      276.725,
+      13,
+      4.55,
+      9.1
+    ],
+    [
+      "0.5",
+      322.812,
+      13,
+      11.375,
+      9.1
+    ],
+    [
+      "1.0",
+      372.312,
+      13,
+      11.375,
+      9.1
+    ],
+    [
+      "Random ordering",
+      5,
+      241,
+      65.345,
+      9.3
+    ],
+    [
+      "Render order",
+      5,
+      228,
+      48.802,
+      9.3
+    ],
+    [
+      "Identifier order (ascending)",
+      5,
+      215,
+      102.25,
+      9.3
+    ],
+    [
+      "Identifier order (descending)",
+      5,
+      202,
+      106.9,
+      9.3
+    ],
+    [
+      "Token overlap with edit",
+      5,
+      189,
+      89.099,
+      9.3
+    ],
+    [
+      "BM25 on edit",
+      5,
+      176,
+      51.668,
+      9.3
+    ],
+    [
+      "BM25 + embedding rerank",
+      5,
+      163,
+      101.065,
+      9.3
+    ],
+    [
+      "Qwen3 32B",
+      5,
+      150,
+      45.728,
+      9.3
+    ],
+    [
+      "Llama 3.3 70B",
+      5,
+      137,
+      57.612,
+      9.3
+    ],
+    [
+      "Claude Sonnet 4.5 (parse failure)",
+      5,
+      124,
+      130.972,
+      9.3
+    ],
+    [
+      "Claude Sonnet 5",
+      5,
+      72,
+      65.114,
+      9.3
+    ],
+    [
+      "Claude Opus 5",
+      5,
+      59,
+      58.92,
+      9.3
+    ],
+    [
+      "Claude Fable 5.1",
+      5,
+      46,
+      66.912,
+      9.3
+    ],
+    [
+      "Grok 4.6",
+      5,
+      33,
+      35.134,
+      9.3
+    ],
+    [
+      "Hosted additions: added after the first results were seen",
+      5,
+      103,
+      223.484,
+      9.4
+    ],
+    [
+      "These four models used provider-default temperature.",
+      5,
+      90,
+      198.236,
+      9.2
+    ]
+  ],
+  "metadata_dates_removed": true
+}

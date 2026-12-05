@@ -1,0 +1,13 @@
+{
+  "n_traces": 4724,
+  "overall": {
+    "v1_valid_rate_pct": 16.81,
+    "v1_1_VERIFIED_rate_pct": 9.44,
+    "v1_1_PARTIAL_rate_pct": 7.49,
+    "v1_1_grammar_admission_rate_pct": 16.93
+  },
+  "n_checked_among_VERIFIED": {
+    "n": 446,
+    "median": 4.0
+  }
+}

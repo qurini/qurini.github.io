@@ -1,0 +1,1423 @@
+{
+  "item_count": 150,
+  "split_counts": {
+    "construction_development": 30,
+    "report": 90,
+    "selection": 30
+  },
+  "table3_pooled": [
+    {
+      "family_id": "control__seeded_random",
+      "label": "random ordering (floor)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.013333333333333334,
+        "lower_95": 0.0,
+        "upper_95": 0.03333333333333333
+      },
+      "recall_at_2g": {
+        "point": 0.5372222222222222,
+        "lower_95": 0.506713492063492,
+        "upper_95": 0.5668107142857142
+      },
+      "recall_at_g": {
+        "point": 0.2668888888888889,
+        "lower_95": 0.2379202380952381,
+        "upper_95": 0.29655555555555557
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.5619266055045872,
+      "named_entity_fidelity_recall": 0.545346062052506,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "control__render_order",
+      "label": "render order",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "recall_at_2g": {
+        "point": 0.5674126984126985,
+        "lower_95": 0.5439515873015873,
+        "upper_95": 0.5907472222222221
+      },
+      "recall_at_g": {
+        "point": 0.28120634920634924,
+        "lower_95": 0.26244325396825396,
+        "upper_95": 0.29982579365079365
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.5779816513761468,
+      "named_entity_fidelity_recall": 0.5727923627684964,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "control__identifier_order_asc",
+      "label": "identifier order, ascending",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.03333333333333333,
+        "lower_95": 0.006666666666666667,
+        "upper_95": 0.06666666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.5525555555555555,
+        "lower_95": 0.5199043650793651,
+        "upper_95": 0.585270238095238
+      },
+      "recall_at_g": {
+        "point": 0.26641269841269843,
+        "lower_95": 0.238840873015873,
+        "upper_95": 0.29411190476190474
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.536697247706422,
+      "named_entity_fidelity_recall": 0.5548926014319809,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "control__identifier_order_desc",
+      "label": "identifier order, descending",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.03333333333333333,
+        "lower_95": 0.006666666666666667,
+        "upper_95": 0.06666666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.5553809523809523,
+        "lower_95": 0.5237281746031747,
+        "upper_95": 0.5867623015873017
+      },
+      "recall_at_g": {
+        "point": 0.290063492063492,
+        "lower_95": 0.2637932539682539,
+        "upper_95": 0.31649285714285713
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.5871559633027523,
+      "named_entity_fidelity_recall": 0.5608591885441527,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "control__edit_token_overlap",
+      "label": "token overlap with the edit",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.12666666666666668,
+        "lower_95": 0.07333333333333333,
+        "upper_95": 0.18
+      },
+      "recall_at_2g": {
+        "point": 0.6793333333333333,
+        "lower_95": 0.646713492063492,
+        "upper_95": 0.7120166666666667
+      },
+      "recall_at_g": {
+        "point": 0.3926349206349206,
+        "lower_95": 0.36028452380952386,
+        "upper_95": 0.4252857142857143
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.8486238532110092,
+      "named_entity_fidelity_recall": 0.684964200477327,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "control__bm25_edit_query",
+      "label": "BM25 on the edit",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.2,
+        "lower_95": 0.14,
+        "upper_95": 0.26666666666666666
+      },
+      "recall_at_2g": {
+        "point": 0.6630952380952381,
+        "lower_95": 0.6263480158730159,
+        "upper_95": 0.7006361111111112
+      },
+      "recall_at_g": {
+        "point": 0.3674920634920635,
+        "lower_95": 0.3389837301587302,
+        "upper_95": 0.39754047619047617
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.9128440366972477,
+      "named_entity_fidelity_recall": 0.6718377088305489,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "retrieve_and_rerank",
+      "label": "BM25 + embedding rerank",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.13333333333333333,
+        "lower_95": 0.08,
+        "upper_95": 0.19333333333333333
+      },
+      "recall_at_2g": {
+        "point": 0.6822063492063493,
+        "lower_95": 0.6485388888888889,
+        "upper_95": 0.7144920634920635
+      },
+      "recall_at_g": {
+        "point": 0.42780952380952386,
+        "lower_95": 0.3925547619047619,
+        "upper_95": 0.4631595238095238
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.7706422018348624,
+      "named_entity_fidelity_recall": 0.6825775656324582,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "open_model",
+      "label": "open model (Qwen3 32B)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.5266666666666666,
+        "lower_95": 0.44666666666666666,
+        "upper_95": 0.6066666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.7212063492063492,
+        "lower_95": 0.6551246031746033,
+        "upper_95": 0.7836357142857142
+      },
+      "recall_at_g": {
+        "point": 0.6398253968253969,
+        "lower_95": 0.5760583333333333,
+        "upper_95": 0.7003666666666667
+      },
+      "verbatim_exactness_given_recovered": 0.995398773006135,
+      "number_fidelity_recall": 0.7522935779816514,
+      "named_entity_fidelity_recall": 0.720763723150358,
+      "number_preservation_given_recovered": 0.9704142011834319,
+      "named_entity_preservation_given_recovered": 0.9966996699669967
+    },
+    {
+      "family_id": "open_model_alt",
+      "label": "open model (Llama 3.3 70B)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.6533333333333333,
+        "lower_95": 0.5733333333333334,
+        "upper_95": 0.7266666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.9056190476190477,
+        "lower_95": 0.8811428571428572,
+        "upper_95": 0.9292710317460317
+      },
+      "recall_at_g": {
+        "point": 0.775968253968254,
+        "lower_95": 0.7377452380952382,
+        "upper_95": 0.813206746031746
+      },
+      "verbatim_exactness_given_recovered": 0.9422382671480144,
+      "number_fidelity_recall": 0.9678899082568807,
+      "named_entity_fidelity_recall": 0.9093078758949881,
+      "number_preservation_given_recovered": 0.9976359338061466,
+      "named_entity_preservation_given_recovered": 0.9986893840104849
+    },
+    {
+      "family_id": "hosted_model",
+      "label": "hosted model (Claude Sonnet 4.5)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "recall_at_2g": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "recall_at_g": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "verbatim_exactness_given_recovered": 0.0,
+      "number_fidelity_recall": 0.0,
+      "named_entity_fidelity_recall": 0.0,
+      "number_preservation_given_recovered": 0.0,
+      "named_entity_preservation_given_recovered": 0.0
+    },
+    {
+      "family_id": "frontier_claude_sonnet_5",
+      "label": "Claude Sonnet 5 — added after the first results were seen (A26)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.82,
+        "lower_95": 0.76,
+        "upper_95": 0.88
+      },
+      "recall_at_2g": {
+        "point": 0.9491746031746032,
+        "lower_95": 0.929063492063492,
+        "upper_95": 0.9677940476190476
+      },
+      "recall_at_g": {
+        "point": 0.8890476190476191,
+        "lower_95": 0.8588571428571428,
+        "upper_95": 0.9174777777777777
+      },
+      "verbatim_exactness_given_recovered": 0.9975903614457832,
+      "number_fidelity_recall": 0.9403669724770642,
+      "named_entity_fidelity_recall": 0.9522673031026253,
+      "number_preservation_given_recovered": 0.9975669099756691,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "frontier_claude_opus_5",
+      "label": "Claude Opus 5 — added after the first results were seen (A26)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0
+      },
+      "recall_at_2g": {
+        "point": 0.7927142857142857,
+        "lower_95": 0.7771107142857143,
+        "upper_95": 0.8063178571428572
+      },
+      "recall_at_g": {
+        "point": 0.7501269841269842,
+        "lower_95": 0.7213150793650793,
+        "upper_95": 0.7755876984126984
+      },
+      "verbatim_exactness_given_recovered": 0.9987293519695044,
+      "number_fidelity_recall": 0.2798165137614679,
+      "named_entity_fidelity_recall": 0.7935560859188544,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "frontier_claude_fable_5_1",
+      "label": "Claude Fable 5.1 — added after the first results were seen (A26)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.4866666666666667,
+        "lower_95": 0.4066666666666667,
+        "upper_95": 0.5666666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.8876666666666667,
+        "lower_95": 0.8663488095238097,
+        "upper_95": 0.9084126984126984
+      },
+      "recall_at_g": {
+        "point": 0.8462222222222222,
+        "lower_95": 0.8184750000000001,
+        "upper_95": 0.8732539682539683
+      },
+      "verbatim_exactness_given_recovered": 0.9987714987714987,
+      "number_fidelity_recall": 0.6811926605504587,
+      "named_entity_fidelity_recall": 0.8878281622911695,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    },
+    {
+      "family_id": "frontier_grok_4_6",
+      "label": "Grok 4.6 — added after the first results were seen (A26)",
+      "item_count": 150,
+      "complete_closure_at_2g": {
+        "point": 0.03333333333333333,
+        "lower_95": 0.006666666666666667,
+        "upper_95": 0.06666666666666667
+      },
+      "recall_at_2g": {
+        "point": 0.03333333333333333,
+        "lower_95": 0.006666666666666667,
+        "upper_95": 0.06666666666666667
+      },
+      "recall_at_g": {
+        "point": 0.03238095238095238,
+        "lower_95": 0.006666666666666667,
+        "upper_95": 0.06285714285714286
+      },
+      "verbatim_exactness_given_recovered": 1.0,
+      "number_fidelity_recall": 0.020642201834862386,
+      "named_entity_fidelity_recall": 0.03341288782816229,
+      "number_preservation_given_recovered": 1.0,
+      "named_entity_preservation_given_recovered": 1.0
+    }
+  ],
+  "per_split": {
+    "construction_development": [
+      {
+        "family_id": "control__seeded_random",
+        "label": "random ordering (floor)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5073015873015873,
+          "lower_95": 0.4301587301587302,
+          "upper_95": 0.5807142857142857
+        },
+        "recall_at_g": {
+          "point": 0.28611111111111115,
+          "lower_95": 0.22222222222222224,
+          "upper_95": 0.34825396825396826
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.4105263157894737,
+        "named_entity_fidelity_recall": 0.5120481927710844,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__render_order",
+        "label": "render order",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5516666666666666,
+          "lower_95": 0.5046805555555556,
+          "upper_95": 0.6006349206349206
+        },
+        "recall_at_g": {
+          "point": 0.28785714285714287,
+          "lower_95": 0.24388888888888888,
+          "upper_95": 0.3331746031746032
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6210526315789474,
+        "named_entity_fidelity_recall": 0.5602409638554217,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_asc",
+        "label": "identifier order, ascending",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.1,
+          "lower_95": 0.0,
+          "upper_95": 0.2
+        },
+        "recall_at_2g": {
+          "point": 0.5663492063492064,
+          "lower_95": 0.48705753968253973,
+          "upper_95": 0.6469087301587302
+        },
+        "recall_at_g": {
+          "point": 0.2661904761904762,
+          "lower_95": 0.20952380952380953,
+          "upper_95": 0.3225436507936507
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6631578947368421,
+        "named_entity_fidelity_recall": 0.5602409638554217,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_desc",
+        "label": "identifier order, descending",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5442857142857143,
+          "lower_95": 0.46166666666666667,
+          "upper_95": 0.6211924603174602
+        },
+        "recall_at_g": {
+          "point": 0.2914285714285714,
+          "lower_95": 0.22428571428571428,
+          "upper_95": 0.3592063492063492
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.4421052631578947,
+        "named_entity_fidelity_recall": 0.5602409638554217,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__edit_token_overlap",
+        "label": "token overlap with the edit",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.06666666666666667,
+          "lower_95": 0.0,
+          "upper_95": 0.16666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.6836507936507936,
+          "lower_95": 0.6208730158730159,
+          "upper_95": 0.7423015873015874
+        },
+        "recall_at_g": {
+          "point": 0.4054761904761905,
+          "lower_95": 0.33602777777777776,
+          "upper_95": 0.4746051587301587
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.8526315789473684,
+        "named_entity_fidelity_recall": 0.6867469879518072,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__bm25_edit_query",
+        "label": "BM25 on the edit",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.13333333333333333,
+          "lower_95": 0.03333333333333333,
+          "upper_95": 0.26666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.6651587301587302,
+          "lower_95": 0.5920615079365079,
+          "upper_95": 0.7374603174603175
+        },
+        "recall_at_g": {
+          "point": 0.37285714285714283,
+          "lower_95": 0.311984126984127,
+          "upper_95": 0.4403988095238095
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.9052631578947369,
+        "named_entity_fidelity_recall": 0.6746987951807228,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "retrieve_and_rerank",
+        "label": "BM25 + embedding rerank",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.1,
+          "lower_95": 0.0,
+          "upper_95": 0.23333333333333334
+        },
+        "recall_at_2g": {
+          "point": 0.6628571428571429,
+          "lower_95": 0.5918234126984128,
+          "upper_95": 0.7320654761904761
+        },
+        "recall_at_g": {
+          "point": 0.39301587301587304,
+          "lower_95": 0.31928373015873013,
+          "upper_95": 0.4716686507936508
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7263157894736842,
+        "named_entity_fidelity_recall": 0.6626506024096386,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "open_model",
+        "label": "open model (Qwen3 32B)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.5666666666666667,
+          "lower_95": 0.4,
+          "upper_95": 0.7333333333333333
+        },
+        "recall_at_2g": {
+          "point": 0.7138888888888889,
+          "lower_95": 0.5666527777777778,
+          "upper_95": 0.853347222222222
+        },
+        "recall_at_g": {
+          "point": 0.5514285714285715,
+          "lower_95": 0.41095238095238096,
+          "upper_95": 0.6923095238095237
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7157894736842105,
+        "named_entity_fidelity_recall": 0.7048192771084337,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "open_model_alt",
+        "label": "open model (Llama 3.3 70B)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.7,
+          "lower_95": 0.5333333333333333,
+          "upper_95": 0.8666666666666667
+        },
+        "recall_at_2g": {
+          "point": 0.9115873015873016,
+          "lower_95": 0.8547619047619047,
+          "upper_95": 0.9615099206349207
+        },
+        "recall_at_g": {
+          "point": 0.7411904761904763,
+          "lower_95": 0.6458710317460319,
+          "upper_95": 0.8320634920634921
+        },
+        "verbatim_exactness_given_recovered": 0.9698795180722891,
+        "number_fidelity_recall": 0.9578947368421052,
+        "named_entity_fidelity_recall": 0.9156626506024096,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "hosted_model",
+        "label": "hosted model (Claude Sonnet 4.5)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "verbatim_exactness_given_recovered": 0.0,
+        "number_fidelity_recall": 0.0,
+        "named_entity_fidelity_recall": 0.0,
+        "number_preservation_given_recovered": 0.0,
+        "named_entity_preservation_given_recovered": 0.0
+      },
+      {
+        "family_id": "frontier_claude_sonnet_5",
+        "label": "Claude Sonnet 5 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.8,
+          "lower_95": 0.6666666666666666,
+          "upper_95": 0.9333333333333333
+        },
+        "recall_at_2g": {
+          "point": 0.9472222222222223,
+          "lower_95": 0.9033333333333334,
+          "upper_95": 0.9833333333333333
+        },
+        "recall_at_g": {
+          "point": 0.8744444444444445,
+          "lower_95": 0.7988611111111112,
+          "upper_95": 0.9411111111111111
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.9578947368421052,
+        "named_entity_fidelity_recall": 0.9518072289156626,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_opus_5",
+        "label": "Claude Opus 5 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.8003174603174603,
+          "lower_95": 0.7673015873015873,
+          "upper_95": 0.8228571428571428
+        },
+        "recall_at_g": {
+          "point": 0.7219841269841271,
+          "lower_95": 0.6326170634920636,
+          "upper_95": 0.7957162698412699
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.2736842105263158,
+        "named_entity_fidelity_recall": 0.8072289156626506,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_fable_5_1",
+        "label": "Claude Fable 5.1 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.5,
+          "lower_95": 0.3333333333333333,
+          "upper_95": 0.6666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.8896031746031745,
+          "lower_95": 0.8368253968253968,
+          "upper_95": 0.9354781746031745
+        },
+        "recall_at_g": {
+          "point": 0.834047619047619,
+          "lower_95": 0.7656329365079364,
+          "upper_95": 0.8960337301587301
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7157894736842105,
+        "named_entity_fidelity_recall": 0.891566265060241,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_grok_4_6",
+        "label": "Grok 4.6 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.06666666666666667,
+          "lower_95": 0.0,
+          "upper_95": 0.16666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.06666666666666667,
+          "lower_95": 0.0,
+          "upper_95": 0.16666666666666666
+        },
+        "recall_at_g": {
+          "point": 0.06666666666666667,
+          "lower_95": 0.0,
+          "upper_95": 0.16666666666666666
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.042105263157894736,
+        "named_entity_fidelity_recall": 0.060240963855421686,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      }
+    ],
+    "selection": [
+      {
+        "family_id": "control__seeded_random",
+        "label": "random ordering (floor)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.06666666666666667,
+          "lower_95": 0.0,
+          "upper_95": 0.16666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.593968253968254,
+          "lower_95": 0.5196785714285714,
+          "upper_95": 0.6666666666666666
+        },
+        "recall_at_g": {
+          "point": 0.2957142857142857,
+          "lower_95": 0.22984126984126985,
+          "upper_95": 0.36333730158730154
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6716417910447762,
+        "named_entity_fidelity_recall": 0.6130952380952381,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__render_order",
+        "label": "render order",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.560952380952381,
+          "lower_95": 0.506984126984127,
+          "upper_95": 0.613015873015873
+        },
+        "recall_at_g": {
+          "point": 0.2749206349206349,
+          "lower_95": 0.23142857142857143,
+          "upper_95": 0.3196825396825397
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7611940298507462,
+        "named_entity_fidelity_recall": 0.5714285714285714,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_asc",
+        "label": "identifier order, ascending",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5626190476190477,
+          "lower_95": 0.5077757936507936,
+          "upper_95": 0.6158730158730158
+        },
+        "recall_at_g": {
+          "point": 0.3002380952380952,
+          "lower_95": 0.23126984126984126,
+          "upper_95": 0.3698412698412698
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.44776119402985076,
+        "named_entity_fidelity_recall": 0.5535714285714286,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_desc",
+        "label": "identifier order, descending",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5278571428571428,
+          "lower_95": 0.47102976190476187,
+          "upper_95": 0.5835714285714285
+        },
+        "recall_at_g": {
+          "point": 0.2791269841269841,
+          "lower_95": 0.23238095238095238,
+          "upper_95": 0.3274623015873015
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6716417910447762,
+        "named_entity_fidelity_recall": 0.5416666666666666,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__edit_token_overlap",
+        "label": "token overlap with the edit",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.1,
+          "lower_95": 0.0,
+          "upper_95": 0.23333333333333334
+        },
+        "recall_at_2g": {
+          "point": 0.6413492063492063,
+          "lower_95": 0.5715079365079365,
+          "upper_95": 0.711827380952381
+        },
+        "recall_at_g": {
+          "point": 0.36253968253968255,
+          "lower_95": 0.3093650793650794,
+          "upper_95": 0.4196051587301587
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.9104477611940298,
+        "named_entity_fidelity_recall": 0.6488095238095238,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__bm25_edit_query",
+        "label": "BM25 on the edit",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.26666666666666666,
+          "lower_95": 0.13333333333333333,
+          "upper_95": 0.43333333333333335
+        },
+        "recall_at_2g": {
+          "point": 0.6354761904761904,
+          "lower_95": 0.5464285714285714,
+          "upper_95": 0.7292083333333333
+        },
+        "recall_at_g": {
+          "point": 0.33174603174603173,
+          "lower_95": 0.2708690476190476,
+          "upper_95": 0.4011111111111111
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.9701492537313433,
+        "named_entity_fidelity_recall": 0.6488095238095238,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "retrieve_and_rerank",
+        "label": "BM25 + embedding rerank",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.26666666666666666,
+          "lower_95": 0.13333333333333333,
+          "upper_95": 0.43333333333333335
+        },
+        "recall_at_2g": {
+          "point": 0.771031746031746,
+          "lower_95": 0.710156746031746,
+          "upper_95": 0.8303194444444443
+        },
+        "recall_at_g": {
+          "point": 0.5084126984126984,
+          "lower_95": 0.4343650793650794,
+          "upper_95": 0.5813511904761903
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7611940298507462,
+        "named_entity_fidelity_recall": 0.7559523809523809,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "open_model",
+        "label": "open model (Qwen3 32B)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.5,
+          "lower_95": 0.3333333333333333,
+          "upper_95": 0.6666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.6482539682539682,
+          "lower_95": 0.49047619047619045,
+          "upper_95": 0.8001587301587301
+        },
+        "recall_at_g": {
+          "point": 0.6192857142857143,
+          "lower_95": 0.467452380952381,
+          "upper_95": 0.7670654761904763
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6567164179104478,
+        "named_entity_fidelity_recall": 0.6726190476190477,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "open_model_alt",
+        "label": "open model (Llama 3.3 70B)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.6,
+          "lower_95": 0.43333333333333335,
+          "upper_95": 0.7666666666666667
+        },
+        "recall_at_2g": {
+          "point": 0.9138095238095238,
+          "lower_95": 0.8704761904761905,
+          "upper_95": 0.9530158730158731
+        },
+        "recall_at_g": {
+          "point": 0.7924603174603175,
+          "lower_95": 0.7178571428571429,
+          "upper_95": 0.8641269841269842
+        },
+        "verbatim_exactness_given_recovered": 0.9216867469879518,
+        "number_fidelity_recall": 0.9850746268656716,
+        "named_entity_fidelity_recall": 0.9166666666666666,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "hosted_model",
+        "label": "hosted model (Claude Sonnet 4.5)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "verbatim_exactness_given_recovered": 0.0,
+        "number_fidelity_recall": 0.0,
+        "named_entity_fidelity_recall": 0.0,
+        "number_preservation_given_recovered": 0.0,
+        "named_entity_preservation_given_recovered": 0.0
+      },
+      {
+        "family_id": "frontier_claude_sonnet_5",
+        "label": "Claude Sonnet 5 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.7,
+          "lower_95": 0.5333333333333333,
+          "upper_95": 0.8666666666666667
+        },
+        "recall_at_2g": {
+          "point": 0.9296825396825397,
+          "lower_95": 0.886904761904762,
+          "upper_95": 0.9688928571428571
+        },
+        "recall_at_g": {
+          "point": 0.8912698412698412,
+          "lower_95": 0.8247619047619048,
+          "upper_95": 0.9516666666666667
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.8507462686567164,
+        "named_entity_fidelity_recall": 0.9345238095238095,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_opus_5",
+        "label": "Claude Opus 5 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.7864285714285714,
+          "lower_95": 0.7542837301587302,
+          "upper_95": 0.8142876984126984
+        },
+        "recall_at_g": {
+          "point": 0.7385714285714287,
+          "lower_95": 0.6778571428571428,
+          "upper_95": 0.7894444444444445
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.14925373134328357,
+        "named_entity_fidelity_recall": 0.7857142857142857,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_fable_5_1",
+        "label": "Claude Fable 5.1 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.4,
+          "lower_95": 0.23333333333333334,
+          "upper_95": 0.5666666666666667
+        },
+        "recall_at_2g": {
+          "point": 0.8578571428571428,
+          "lower_95": 0.8080932539682539,
+          "upper_95": 0.9066666666666665
+        },
+        "recall_at_g": {
+          "point": 0.8333333333333334,
+          "lower_95": 0.7724603174603175,
+          "upper_95": 0.891986111111111
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6268656716417911,
+        "named_entity_fidelity_recall": 0.8630952380952381,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_grok_4_6",
+        "label": "Grok 4.6 — added after the first results were seen (A26)",
+        "item_count": 30,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "verbatim_exactness_given_recovered": 0.0,
+        "number_fidelity_recall": 0.0,
+        "named_entity_fidelity_recall": 0.0,
+        "number_preservation_given_recovered": 0.0,
+        "named_entity_preservation_given_recovered": 0.0
+      }
+    ],
+    "report": [
+      {
+        "family_id": "control__seeded_random",
+        "label": "random ordering (floor)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5282804232804234,
+          "lower_95": 0.4939140211640211,
+          "upper_95": 0.5636256613756613
+        },
+        "recall_at_g": {
+          "point": 0.25087301587301586,
+          "lower_95": 0.2149206349206349,
+          "upper_95": 0.2896825396825397
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.5875912408759124,
+        "named_entity_fidelity_recall": 0.5337301587301587,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__render_order",
+        "label": "render order",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.5748148148148148,
+          "lower_95": 0.5434636243386244,
+          "upper_95": 0.6057149470899471
+        },
+        "recall_at_g": {
+          "point": 0.2810846560846561,
+          "lower_95": 0.25833333333333336,
+          "upper_95": 0.30404761904761907
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.5182481751824818,
+        "named_entity_fidelity_recall": 0.5773809523809523,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_asc",
+        "label": "identifier order, ascending",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.022222222222222223,
+          "lower_95": 0.0,
+          "upper_95": 0.05555555555555555
+        },
+        "recall_at_2g": {
+          "point": 0.5446031746031745,
+          "lower_95": 0.5007665343915344,
+          "upper_95": 0.5865085978835979
+        },
+        "recall_at_g": {
+          "point": 0.2552116402116402,
+          "lower_95": 0.22076455026455027,
+          "upper_95": 0.2891005291005291
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.5145985401459854,
+        "named_entity_fidelity_recall": 0.5535714285714286,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__identifier_order_desc",
+        "label": "identifier order, descending",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.05555555555555555,
+          "lower_95": 0.011111111111111112,
+          "upper_95": 0.1111111111111111
+        },
+        "recall_at_2g": {
+          "point": 0.5682539682539682,
+          "lower_95": 0.5292850529100529,
+          "upper_95": 0.6089953703703703
+        },
+        "recall_at_g": {
+          "point": 0.29325396825396827,
+          "lower_95": 0.26105820105820104,
+          "upper_95": 0.3279914021164021
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.6167883211678832,
+        "named_entity_fidelity_recall": 0.5674603174603174,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__edit_token_overlap",
+        "label": "token overlap with the edit",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.15555555555555556,
+          "lower_95": 0.08888888888888889,
+          "upper_95": 0.23333333333333334
+        },
+        "recall_at_2g": {
+          "point": 0.6905555555555556,
+          "lower_95": 0.6454497354497355,
+          "upper_95": 0.734074074074074
+        },
+        "recall_at_g": {
+          "point": 0.3983862433862434,
+          "lower_95": 0.3531990740740741,
+          "upper_95": 0.44243452380952375
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.8321167883211679,
+        "named_entity_fidelity_recall": 0.6964285714285714,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "control__bm25_edit_query",
+        "label": "BM25 on the edit",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.2,
+          "lower_95": 0.12222222222222222,
+          "upper_95": 0.28888888888888886
+        },
+        "recall_at_2g": {
+          "point": 0.6716137566137567,
+          "lower_95": 0.6224338624338625,
+          "upper_95": 0.7197361111111111
+        },
+        "recall_at_g": {
+          "point": 0.37761904761904763,
+          "lower_95": 0.34089947089947087,
+          "upper_95": 0.4159265873015872
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.9014598540145985,
+        "named_entity_fidelity_recall": 0.6785714285714286,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "retrieve_and_rerank",
+        "label": "BM25 + embedding rerank",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.1,
+          "lower_95": 0.044444444444444446,
+          "upper_95": 0.16666666666666666
+        },
+        "recall_at_2g": {
+          "point": 0.6590476190476191,
+          "lower_95": 0.6143373015873015,
+          "upper_95": 0.7021448412698412
+        },
+        "recall_at_g": {
+          "point": 0.41253968253968254,
+          "lower_95": 0.3675132275132275,
+          "upper_95": 0.4588895502645502
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.7883211678832117,
+        "named_entity_fidelity_recall": 0.6646825396825397,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "open_model",
+        "label": "open model (Qwen3 32B)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.5222222222222223,
+          "lower_95": 0.4222222222222222,
+          "upper_95": 0.6222222222222222
+        },
+        "recall_at_2g": {
+          "point": 0.7479629629629629,
+          "lower_95": 0.6701851851851852,
+          "upper_95": 0.8201587301587302
+        },
+        "recall_at_g": {
+          "point": 0.6761375661375661,
+          "lower_95": 0.6016369047619048,
+          "upper_95": 0.7464556878306877
+        },
+        "verbatim_exactness_given_recovered": 0.9926650366748166,
+        "number_fidelity_recall": 0.7883211678832117,
+        "named_entity_fidelity_recall": 0.7420634920634921,
+        "number_preservation_given_recovered": 0.9557522123893806,
+        "named_entity_preservation_given_recovered": 0.9946808510638298
+      },
+      {
+        "family_id": "open_model_alt",
+        "label": "open model (Llama 3.3 70B)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.6555555555555556,
+          "lower_95": 0.5555555555555556,
+          "upper_95": 0.7555555555555555
+        },
+        "recall_at_2g": {
+          "point": 0.9008994708994709,
+          "lower_95": 0.866401455026455,
+          "upper_95": 0.9324345238095239
+        },
+        "recall_at_g": {
+          "point": 0.782063492063492,
+          "lower_95": 0.7326957671957671,
+          "upper_95": 0.829867724867725
+        },
+        "verbatim_exactness_given_recovered": 0.9398797595190381,
+        "number_fidelity_recall": 0.9671532846715328,
+        "named_entity_fidelity_recall": 0.9047619047619048,
+        "number_preservation_given_recovered": 0.9962406015037594,
+        "named_entity_preservation_given_recovered": 0.9978118161925602
+      },
+      {
+        "family_id": "hosted_model",
+        "label": "hosted model (Claude Sonnet 4.5)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "verbatim_exactness_given_recovered": 0.0,
+        "number_fidelity_recall": 0.0,
+        "named_entity_fidelity_recall": 0.0,
+        "number_preservation_given_recovered": 0.0,
+        "named_entity_preservation_given_recovered": 0.0
+      },
+      {
+        "family_id": "frontier_claude_sonnet_5",
+        "label": "Claude Sonnet 5 — added after the first results were seen (A26)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.8666666666666667,
+          "lower_95": 0.7888888888888889,
+          "upper_95": 0.9333333333333333
+        },
+        "recall_at_2g": {
+          "point": 0.9563227513227514,
+          "lower_95": 0.9279880952380953,
+          "upper_95": 0.9800793650793651
+        },
+        "recall_at_g": {
+          "point": 0.8931746031746032,
+          "lower_95": 0.8537566137566137,
+          "upper_95": 0.9303181216931217
+        },
+        "verbatim_exactness_given_recovered": 0.9959839357429718,
+        "number_fidelity_recall": 0.9562043795620438,
+        "named_entity_fidelity_recall": 0.9583333333333334,
+        "number_preservation_given_recovered": 0.9961977186311787,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_opus_5",
+        "label": "Claude Opus 5 — added after the first results were seen (A26)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.0,
+          "lower_95": 0.0,
+          "upper_95": 0.0
+        },
+        "recall_at_2g": {
+          "point": 0.7922751322751322,
+          "lower_95": 0.7705284391534392,
+          "upper_95": 0.8102652116402117
+        },
+        "recall_at_g": {
+          "point": 0.7633597883597883,
+          "lower_95": 0.7298670634920635,
+          "upper_95": 0.7924874338624339
+        },
+        "verbatim_exactness_given_recovered": 0.9978494623655914,
+        "number_fidelity_recall": 0.31386861313868614,
+        "named_entity_fidelity_recall": 0.7916666666666666,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_claude_fable_5_1",
+        "label": "Claude Fable 5.1 — added after the first results were seen (A26)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.5111111111111111,
+          "lower_95": 0.4111111111111111,
+          "upper_95": 0.6111111111111112
+        },
+        "recall_at_2g": {
+          "point": 0.8969576719576721,
+          "lower_95": 0.8699451058201058,
+          "upper_95": 0.9225667989417989
+        },
+        "recall_at_g": {
+          "point": 0.8545767195767197,
+          "lower_95": 0.8187030423280423,
+          "upper_95": 0.8883624338624337
+        },
+        "verbatim_exactness_given_recovered": 0.9979716024340771,
+        "number_fidelity_recall": 0.6824817518248175,
+        "named_entity_fidelity_recall": 0.8948412698412699,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      },
+      {
+        "family_id": "frontier_grok_4_6",
+        "label": "Grok 4.6 — added after the first results were seen (A26)",
+        "item_count": 90,
+        "complete_closure_at_2g": {
+          "point": 0.03333333333333333,
+          "lower_95": 0.0,
+          "upper_95": 0.07777777777777778
+        },
+        "recall_at_2g": {
+          "point": 0.03333333333333333,
+          "lower_95": 0.0,
+          "upper_95": 0.07777777777777778
+        },
+        "recall_at_g": {
+          "point": 0.031746031746031744,
+          "lower_95": 0.0,
+          "upper_95": 0.0746031746031746
+        },
+        "verbatim_exactness_given_recovered": 1.0,
+        "number_fidelity_recall": 0.01824817518248175,
+        "named_entity_fidelity_recall": 0.03571428571428571,
+        "number_preservation_given_recovered": 1.0,
+        "named_entity_preservation_given_recovered": 1.0
+      }
+    ]
+  },
+  "bootstrap": {
+    "seed": 20260819,
+    "resamples": 10000,
+    "cluster": "public source id"
+  }
+}

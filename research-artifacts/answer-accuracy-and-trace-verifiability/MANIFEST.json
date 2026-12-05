@@ -1,0 +1,190 @@
+{
+  "paper": "Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning",
+  "public_paper": "https://telegrapher.ai/papers/answer-accuracy-and-trace-verifiability/answer-accuracy-and-trace-verifiability.pdf",
+  "public_pdf_sha256": "0a9589196faf70bb41c4fd9b58ce8a57bf85d27cdc15ae675749352fdce5b811",
+  "public_pdf_pages": 26,
+  "scope": "Original v1/v1.1 trace checker, constructed examples, saved aggregate measurements and reproduction of five figures; excludes the answer grader and model training or inference replay.",
+  "file_count": 36,
+  "files": [
+    {
+      "path": "check_trace.py",
+      "bytes": 648,
+      "sha256": "d0793220bae21caa33419b0cb87804a4b0bcf705238bed556261503f2da84320"
+    },
+    {
+      "path": "examples/arithmetic.trace",
+      "bytes": 81,
+      "sha256": "70854574dc45a688c0aec61d582711bb01f54e2225ca9ecef6b4bdee0446d976"
+    },
+    {
+      "path": "examples/self_assertion.trace",
+      "bytes": 77,
+      "sha256": "9d34ff2efec1005bf71dfeef7b96c29fc67c90513325a3df1479abca760ee2c9"
+    },
+    {
+      "path": "figures/fig2_grid.manifest.json",
+      "bytes": 700,
+      "sha256": "1fca20af14752e8ca2c01769bee7cfe4378cc378bb19ebffa1d9fc9736b94a4e"
+    },
+    {
+      "path": "figures/fig2_grid.pdf",
+      "bytes": 90242,
+      "sha256": "d50c958df56846fb47a4753d2b9aba897db0ec1276fbb3a5b465d18a5c214720"
+    },
+    {
+      "path": "figures/fig2_grid.svg",
+      "bytes": 3748,
+      "sha256": "6189b16b7c1c6f1ccac01d5eae5e169762c750468ed60063a4dbde40928b6c72"
+    },
+    {
+      "path": "figures/fig3_paired.manifest.json",
+      "bytes": 759,
+      "sha256": "3f5c57fbff246b64bc548f94187636112b5748d7f1ee9cd8b162f11f5bb97e21"
+    },
+    {
+      "path": "figures/fig3_paired.pdf",
+      "bytes": 92334,
+      "sha256": "77fc101db68676e37ce5102669eb96a04b3f3a8ed3c91bb91c64e0b4d9dd157f"
+    },
+    {
+      "path": "figures/fig3_paired.svg",
+      "bytes": 9773,
+      "sha256": "474ff970755e223d69bffeafac87bcbc9884fb49b05b8d3c66e71febfceb4749"
+    },
+    {
+      "path": "figures/fig4_trajectories.manifest.json",
+      "bytes": 713,
+      "sha256": "7412d9fad0afa6ad8c64a9258301fc9d31d1147982baa90cca368125b0d18ae8"
+    },
+    {
+      "path": "figures/fig4_trajectories.pdf",
+      "bytes": 117465,
+      "sha256": "afc4fc35c85528d62694e276b06b356e3a4f5c224c4e857a2e207749c5590b24"
+    },
+    {
+      "path": "figures/fig4_trajectories.svg",
+      "bytes": 62932,
+      "sha256": "782e301567c8beaaaf147a0b7edbe7519d6fe7a42e2dba68bb4b5ea5da43b382"
+    },
+    {
+      "path": "figures/fig5_checkpoint.manifest.json",
+      "bytes": 735,
+      "sha256": "e1244a780fa2e7c5f535a048e41170195d2a7b5198ad01a320500ce7514ec6bc"
+    },
+    {
+      "path": "figures/fig5_checkpoint.pdf",
+      "bytes": 92540,
+      "sha256": "0a595edae30850877a5ee2aa8b404e2e4e34c789ada7c5fd7de0702e79353829"
+    },
+    {
+      "path": "figures/fig5_checkpoint.svg",
+      "bytes": 6823,
+      "sha256": "6a9b6f4ae71a4b8cb559bfb7cf1b7d5519cc9ce09d901b0ef49717666ef41db7"
+    },
+    {
+      "path": "figures/figE1_bytegap.manifest.json",
+      "bytes": 688,
+      "sha256": "5bfa8c611c763e02f76524992930f96f1adcc46da1d819586f5c6c9580ea456b"
+    },
+    {
+      "path": "figures/figE1_bytegap.pdf",
+      "bytes": 93692,
+      "sha256": "556f25e18cf87d57e4bf41253207acf55663236eb0a357a92ad71c4de44c19a6"
+    },
+    {
+      "path": "figures/figE1_bytegap.svg",
+      "bytes": 12062,
+      "sha256": "26b79ea0cab8595cd68f693cb321ce7b16710e36cfbf1d6096c831116ea20b87"
+    },
+    {
+      "path": "figures/figure_data.json",
+      "bytes": 31549,
+      "sha256": "f25e7c9c5d468f479f2c3eb931feb13b1771d93a3bf5e972ef9ef9cf64ce7090"
+    },
+    {
+      "path": "figures/make_fig2_grid.py",
+      "bytes": 2208,
+      "sha256": "079ba553e60f2e552d89ee57fd374c5bf406a3183d83817d03618cc2009dc87a"
+    },
+    {
+      "path": "figures/make_fig3_paired.py",
+      "bytes": 2906,
+      "sha256": "7ed8c29a090458c1e9c31af241ce613841c24dcc4a5d214bfac3bdfac5c45487"
+    },
+    {
+      "path": "figures/make_fig4_trajectories.py",
+      "bytes": 2729,
+      "sha256": "a86e32ff63d40dc6676cc006770a0136f5e7bebc1dd67c1202746ffaf15bf0d2"
+    },
+    {
+      "path": "figures/make_fig5_checkpoint.py",
+      "bytes": 2608,
+      "sha256": "bb4c7f9e108c62a0a2f3e92389298dfc393d81ff628253efffc8f2cc6eb5fa72"
+    },
+    {
+      "path": "figures/make_figE1_bytegap.py",
+      "bytes": 1630,
+      "sha256": "87b3d9eb50be52c68f526f720ca8e5ab06e318bb225e41d3451804e0942f2733"
+    },
+    {
+      "path": "figures/paper_plot_style.py",
+      "bytes": 7268,
+      "sha256": "efac48beba4e1e67e9084ae6bb32c7d4b4e76849ef6612d1077345bab2f8ea4b"
+    },
+    {
+      "path": "figures/presentation_r4.json",
+      "bytes": 304,
+      "sha256": "95484f55bcd53f1fc430f0cedb5b55cca39b960073dda933ec4615aad23fb90d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2848,
+      "sha256": "5c15597a20840dda79f4c871a1c41ce5065ac47d16d1e0b2483126b98dc2e9bc"
+    },
+    {
+      "path": "render_figures.py",
+      "bytes": 545,
+      "sha256": "050f2e4881d85be30d269f1b9b717ee4821d84c0d8e1d1a9f7194889e8600ea7"
+    },
+    {
+      "path": "requirements-checker.txt",
+      "bytes": 28,
+      "sha256": "35b448ad7b41b8b2591c1a3e4543e681a52ea3707014020628badc65d35a8385"
+    },
+    {
+      "path": "requirements-figures.txt",
+      "bytes": 31,
+      "sha256": "0a4ef77c68167a8a45b619b285572ee923572eb5fce8804c7ea57ed24843b2c2"
+    },
+    {
+      "path": "results/checker_migration.json",
+      "bytes": 260,
+      "sha256": "816f7493a4fff1bcb60ca9f1ea1d16af7c0dd2f91e55bd1e95c8b3b2c898ffb2"
+    },
+    {
+      "path": "tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/te_expr_guard.py",
+      "bytes": 1034,
+      "sha256": "05e787da407f1a25c1f5a0c0850126f3a6403b5b9a2b783b01af5fe22ddcb139"
+    },
+    {
+      "path": "tools/te_linter_v1_1.py",
+      "bytes": 15399,
+      "sha256": "2e94f6a0e315f0b0b9014706fb46859e6367a2ba61ac8278d1cdb1acb9a3c5eb"
+    },
+    {
+      "path": "tools/te_linter.py",
+      "bytes": 22378,
+      "sha256": "c18b03261dc888c015b05952f59f4012922a1ec255581f9de90d8479261a60c0"
+    },
+    {
+      "path": "tools/te_structural_linter.py",
+      "bytes": 8920,
+      "sha256": "20893c621a55796a5c6874fdf7d26931b8151ce182a91d13a196953dd503edde"
+    }
+  ]
+}

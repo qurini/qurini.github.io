@@ -1,0 +1,19 @@
+{
+  "schema": "H-measurement-layout-v4",
+  "palette": {"reference": "#0072B2", "mistranslation": "#009E73"},
+  "implementation": "make_fig1_measurement.py",
+  "canvas": {"width_pt": 388.08, "height_pt": 276},
+  "panels": [
+    {"content": "reference equations and complete closure", "x": 8, "width": 174},
+    {"fixture_id": "self_consistent_mistranslation", "x": 207, "width": 176},
+    {"fixture_id": "exact_core", "content": "checker and agreement control footer"}
+  ],
+  "minimum_font_pt": 9.0,
+  "source": "figure_data.json:figure_1.panels",
+  "semantic_routes": [
+    "source -> reference projection -> reference facts -> rule system -> reference closure",
+    "code -> decoder -> decoded facts -> rule system -> code closure",
+    "code -> checker",
+    "reference closure and code closure -> closure agreement"
+  ]
+}

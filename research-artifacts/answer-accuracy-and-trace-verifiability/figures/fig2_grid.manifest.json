@@ -1,0 +1,19 @@
+{
+  "name": "fig2_grid",
+  "width_inches": 3.8499999999999996,
+  "height_inches": 2.7222222222222223,
+  "suggested_include_width": "0.70\\textwidth",
+  "minimum_font_pt": 9.2,
+  "maximum_font_pt": 20,
+  "source_fields": [
+    "joint.counts",
+    "joint.probabilities (rounded to 3 decimal places)",
+    "joint.p_a",
+    "joint.p_a_given_v",
+    "joint.p_v_given_a"
+  ],
+  "caption": "How does acceptance select answers? Overall and accepted-output accuracy accompany the joint counts and probabilities for 17,025 pooled checkpoint\u2013problem outputs at 2,048 tokens, using v1 acceptance.",
+  "caption_words": 26,
+  "text_bounds_checked": true,
+  "metadata_dates_removed": true
+}

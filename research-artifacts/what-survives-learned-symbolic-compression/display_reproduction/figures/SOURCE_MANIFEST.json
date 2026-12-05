@@ -1,0 +1,201 @@
+{
+  "data_sha256": "a730e94ccaea5417e85ddd61eb29d88eed3f425d48d3fc161facf6d03bbdedc0",
+  "sources": {
+    "analysis/rd_tables.json": {
+      "sha256": "50dd21b331c7b652924956da7281bee287f484c52c42bd9de740a16cf5a2f2d4"
+    },
+    "analysis/scale_frontier.json": {
+      "sha256": "a072764e647323e0d0de55be93894d03da9088b90fa49156faf1cde535a5a802"
+    },
+    "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json": {
+      "sha256": "791a8ce84dae407038dd4e30bb31f2f90fc8fd9d75f599068cb73f43a996b484"
+    },
+    "oracle/oracle_fixtures.json": {
+      "sha256": "5da0c2050cbba04f534b071a0932e716cf8729b46c999237ccc7b964a86d6267"
+    },
+    "oracle/fixture_results.json": {
+      "sha256": "f127fd21cd7350bac08b1c9c2af364086cfe00b736be707a7328c45269c1cdbb"
+    },
+    "displays/displays_manifest.json": {
+      "sha256": "3c71882053f2e10b5847da8bdcaffef5e78e16e4325ea3bfd71e4c4c1e4bcf60"
+    }
+  },
+  "extraction": [
+    {
+      "destination": "figure_1.panels[0]",
+      "source": "displays/displays_manifest.json",
+      "locator": "plotted.figure_1.panels[0]",
+      "transform": "verbatim"
+    },
+    {
+      "destination": "figure_1.panels[0].full_linter_valid",
+      "source": "oracle/fixture_results.json",
+      "locator": "item[fixture_id=exact_core].full_linter_valid",
+      "transform": "verbatim"
+    },
+    {
+      "destination": "figure_1.panels[0].decoded_equations",
+      "source": "oracle/oracle_fixtures.json",
+      "locator": "fixtures[fixture_id=exact_core].code.text",
+      "transform": "Extract GIVEN bindings and EQ lines; omit GOAL/CHECK/ANS per ORACLE_CONTRACT section 3.4"
+    },
+    {
+      "destination": "figure_1.panels[1]",
+      "source": "displays/displays_manifest.json",
+      "locator": "plotted.figure_1.panels[1]",
+      "transform": "verbatim"
+    },
+    {
+      "destination": "figure_1.panels[1].full_linter_valid",
+      "source": "oracle/fixture_results.json",
+      "locator": "item[fixture_id=self_consistent_mistranslation].full_linter_valid",
+      "transform": "verbatim"
+    },
+    {
+      "destination": "figure_1.panels[1].decoded_equations",
+      "source": "oracle/oracle_fixtures.json",
+      "locator": "fixtures[fixture_id=self_consistent_mistranslation].code.text",
+      "transform": "Extract GIVEN bindings and EQ lines; omit GOAL/CHECK/ANS per ORACLE_CONTRACT section 3.4"
+    },
+    {
+      "destination": "figure_2.series[ccl_min]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[ccl_min]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_2.series[ccl_core]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[ccl_core]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_2.series[structured_prose]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[structured_prose]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_2.series[canonical_json]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[canonical_json]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_2.series[te|EleutherAI/pythia-1b]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[te|EleutherAI/pythia-1b]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_2.series[te|EleutherAI/pythia-160m]",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes[te|EleutherAI/pythia-160m]",
+      "transform": "Select rate_points, mean_fidelity, normalized_auc; labels abbreviated"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-70m]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-70m]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-70m].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-70m].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-160m]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-160m]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-160m].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-160m].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-410m]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-410m]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-410m].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-410m].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[Qwen/Qwen3-0.6B-Base]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[Qwen/Qwen3-0.6B-Base]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[Qwen/Qwen3-0.6B-Base].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=Qwen/Qwen3-0.6B-Base].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-1b]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-1b]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-1b].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-1b].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-1.4b]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-1.4b]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-1.4b].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-1.4b].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[Qwen/Qwen3-1.7B-Base]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[Qwen/Qwen3-1.7B-Base]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[Qwen/Qwen3-1.7B-Base].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=Qwen/Qwen3-1.7B-Base].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-2.8b]",
+      "source": "analysis/scale_frontier.json",
+      "locator": "seed_auc_table[EleutherAI/pythia-2.8b]",
+      "transform": "mean_auc verbatim; seed keys sorted ascending and relabelled A/B/C"
+    },
+    {
+      "destination": "figure_3.models[EleutherAI/pythia-2.8b].declared_parameters",
+      "source": "runtime/FULL_GRID_RUNTIME_MANIFEST_V2.json",
+      "locator": "cells[model_id=EleutherAI/pythia-2.8b].declared_parameters",
+      "transform": "All repeated model parameter counts verified equal"
+    },
+    {
+      "destination": "figure_3.baseline",
+      "source": "analysis/rd_tables.json",
+      "locator": "auc_by_series_axis.bytes.ccl_min.normalized_auc",
+      "transform": "verbatim"
+    }
+  ],
+  "policy": "No new empirical statistic; no interpolation beyond straight connectors between supplied budget points or supplied model means. Fixture set arithmetic is verification of the supplied score.",
+  "date_transform": "Seed integers are replaced by A/B/C in ascending source-key order; source metadata and run paths are omitted."
+}

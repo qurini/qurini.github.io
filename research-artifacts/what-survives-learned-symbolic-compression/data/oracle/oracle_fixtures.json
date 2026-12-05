@@ -1,0 +1,249 @@
+{
+  "fixtures": [
+    {
+      "code": {
+        "format": "te",
+        "text": "GIVEN:\n  x := 2\nGOAL: z\nEQ[e1]: y = x + 3\nEQ[e2]: z = 2*y\nCHECK[c1]: arith: e2.value == 10\nANS: 10\n"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "code_closure_status": "CONSISTENT",
+        "code_supported_fraction": "1",
+        "full_linter_valid": true,
+        "reference_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ]
+      },
+      "fixture_id": "exact_core",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "explicit_recall": "3/5",
+        "reference_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ]
+      },
+      "fixture_id": "redundant_source_same_closure",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y",
+        "y=5",
+        "x-z=-8"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "y=x+3"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "3/7",
+        "closure_recall": "3/7",
+        "explicit_recall": "2/3"
+      },
+      "fixture_id": "irredundant_omission",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "format": "te",
+        "text": "GIVEN:\n  x := 2\nGOAL: z\nEQ[e1]: y = x + 4\nEQ[e2]: z = 2*y\nCHECK[c1]: arith: e2.value == 12\nANS: 12\n"
+      },
+      "expected": {
+        "closure_jaccard": "1/6",
+        "closure_recall": "2/7",
+        "full_linter_valid": true
+      },
+      "fixture_id": "self_consistent_mistranslation",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y",
+          "w=9"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "7/11",
+        "closure_precision": "7/11",
+        "explicit_precision": "3/4"
+      },
+      "fixture_id": "hallucinated_value",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "x=3"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "0",
+        "code_closure_status": "INCONSISTENT"
+      },
+      "fixture_id": "contradiction_fails_closed",
+      "reference_equations": [
+        "x=2"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "z=2*y",
+          "x=2",
+          "y=x+3"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "reference_closure": [
+          "2*y-z=0",
+          "x-y=-3",
+          "x-z=-8",
+          "x=2",
+          "y-z=-5",
+          "y=5",
+          "z=10"
+        ]
+      },
+      "fixture_id": "equation_order_invariance",
+      "reference_equations": [
+        "y=x+3",
+        "z=2*y",
+        "x=2"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2/4",
+          "y=x+1/2"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "reference_closure": [
+          "2*x-2*y=-1",
+          "2*x=1",
+          "y=1"
+        ]
+      },
+      "fixture_id": "rational_canonicalization",
+      "reference_equations": [
+        "x=1/2",
+        "y=x+2/4"
+      ]
+    },
+    {
+      "code": {
+        "format": "te",
+        "text": "GIVEN:\n  x := 2\nGOAL: z\nEQ[e1]: y = x + 3\nSTEP[s1]: this unsupported prose claims anything from e1\nEQ[e2]: z = 2*y\nCHECK[c1]: arith: e2.value == 10\nANS: 10\n"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "code_diagnostic_contains": "unsupported semantic TE line",
+        "code_supported_fraction": "3/4",
+        "full_linter_valid": true
+      },
+      "fixture_id": "unsupported_step_visible",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y",
+          "w=x+1"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "7/11",
+        "explicit_precision": "3/4"
+      },
+      "fixture_id": "unknown_variable_penalized",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y"
+      ]
+    },
+    {
+      "code": {
+        "equations": [
+          "x=2",
+          "y=x+3",
+          "z=2*y"
+        ],
+        "format": "equations"
+      },
+      "expected": {
+        "closure_jaccard": "1",
+        "explicit_recall": "3/4"
+      },
+      "fixture_id": "redundant_explicit_omission",
+      "reference_equations": [
+        "x=2",
+        "y=x+3",
+        "z=2*y",
+        "z=10"
+      ]
+    }
+  ],
+  "schema_version": "1.0"
+}

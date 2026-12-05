@@ -1,0 +1,228 @@
+{
+  "series": [
+    {
+      "key": "visible_id",
+      "label": "Identifier order",
+      "values": [
+        {
+          "split": "all",
+          "label": "all candidates",
+          "complete": 0.03333333333333333,
+          "recall": 0.5553809523809523,
+          "source_fields": [
+            "controls.visible_id.complete.all",
+            "controls.visible_id.recall.all"
+          ]
+        },
+        {
+          "split": "construction_development",
+          "label": "development",
+          "complete": 0.1,
+          "recall": 0.5663492063492064,
+          "source_fields": [
+            "controls.visible_id.complete.construction_development",
+            "controls.visible_id.recall.construction_development"
+          ]
+        },
+        {
+          "split": "selection",
+          "label": "selection",
+          "complete": 0.0,
+          "recall": 0.5626190476190477,
+          "source_fields": [
+            "controls.visible_id.complete.selection",
+            "controls.visible_id.recall.selection"
+          ]
+        },
+        {
+          "split": "report",
+          "label": "report",
+          "complete": 0.05555555555555555,
+          "recall": 0.5682539682539682,
+          "source_fields": [
+            "controls.visible_id.complete.report",
+            "controls.visible_id.recall.report"
+          ]
+        }
+      ],
+      "thresholds": {
+        "complete_at_2g": 0.35,
+        "ir_at_2g": 0.8
+      }
+    },
+    {
+      "key": "document_position",
+      "label": "Document position",
+      "values": [
+        {
+          "split": "selection",
+          "label": "selection",
+          "complete": 0.03333333333333333,
+          "recall": 0.6019047619047619,
+          "source_fields": [
+            "controls.document_position.complete.selection",
+            "controls.document_position.recall.selection"
+          ]
+        },
+        {
+          "split": "report",
+          "label": "report",
+          "complete": 0.03333333333333333,
+          "recall": 0.6301058201058201,
+          "source_fields": [
+            "controls.document_position.complete.report",
+            "controls.document_position.recall.report"
+          ]
+        }
+      ],
+      "thresholds": {
+        "complete_at_2g": 0.35,
+        "ir_at_2g": 0.8
+      }
+    },
+    {
+      "key": "lexical_bridge",
+      "label": "Lexical bridging",
+      "values": [
+        {
+          "split": "all",
+          "label": "all candidates",
+          "complete": 0.2,
+          "recall": 0.6793333333333333,
+          "source_fields": [
+            "controls.lexical_bridge.complete.all",
+            "controls.lexical_bridge.recall.all"
+          ]
+        },
+        {
+          "split": "construction_development",
+          "label": "development",
+          "complete": 0.13333333333333333,
+          "recall": 0.6836507936507936,
+          "source_fields": [
+            "controls.lexical_bridge.complete.construction_development",
+            "controls.lexical_bridge.recall.construction_development"
+          ]
+        },
+        {
+          "split": "selection",
+          "label": "selection",
+          "complete": 0.26666666666666666,
+          "recall": 0.6413492063492063,
+          "source_fields": [
+            "controls.lexical_bridge.complete.selection",
+            "controls.lexical_bridge.recall.selection"
+          ]
+        },
+        {
+          "split": "report",
+          "label": "report",
+          "complete": 0.2,
+          "recall": 0.6905555555555556,
+          "source_fields": [
+            "controls.lexical_bridge.complete.report",
+            "controls.lexical_bridge.recall.report"
+          ]
+        }
+      ],
+      "thresholds": {
+        "complete_at_2g": 0.6,
+        "ir_at_2g": 0.9
+      }
+    },
+    {
+      "key": "supporting_fact",
+      "label": "Supporting facts",
+      "values": [
+        {
+          "split": "all",
+          "label": "all candidates",
+          "complete": 0.04666666666666667,
+          "recall": 0.6267777777777778,
+          "source_fields": [
+            "controls.supporting_fact.complete.all",
+            "controls.supporting_fact.recall.all"
+          ]
+        },
+        {
+          "split": "construction_development",
+          "label": "development",
+          "complete": 0.06666666666666667,
+          "recall": 0.5823809523809523,
+          "source_fields": [
+            "controls.supporting_fact.complete.construction_development",
+            "controls.supporting_fact.recall.construction_development"
+          ]
+        },
+        {
+          "split": "selection",
+          "label": "selection",
+          "complete": 0.06666666666666667,
+          "recall": 0.6332539682539682,
+          "source_fields": [
+            "controls.supporting_fact.complete.selection",
+            "controls.supporting_fact.recall.selection"
+          ]
+        },
+        {
+          "split": "report",
+          "label": "report",
+          "complete": 0.03333333333333333,
+          "recall": 0.6394179894179894,
+          "source_fields": [
+            "controls.supporting_fact.complete.report",
+            "controls.supporting_fact.recall.report"
+          ]
+        }
+      ],
+      "thresholds": {
+        "complete_at_2g": 0.35,
+        "cross_document_affected_count_minimum": 2,
+        "ir_at_2g": 0.75,
+        "non_supporting_gold_proportion_minimum": 0.6
+      }
+    }
+  ],
+  "random_floor": {
+    "complete_closure_at_2g_proportion": 0.04,
+    "item_count": 150,
+    "macro_impact_recall_at_2g": 0.5683968253968255,
+    "macro_impact_recall_at_g": 0.2902857142857143,
+    "mean_average_precision": 0.38730357406503363
+  },
+  "composition": {
+    "document_count_counts": {
+      "3": 75,
+      "4": 75
+    },
+    "impact_size_counts": {
+      "4": 23,
+      "5": 56,
+      "6": 38,
+      "7": 33
+    },
+    "maximum_depth_counts": {
+      "3": 42,
+      "4": 72,
+      "5": 36
+    },
+    "topology_counts": {
+      "branched_merge_g7": 17,
+      "chain_branch_g4": 23,
+      "chain_late_branch_g5": 19,
+      "deep_branch_g6": 19,
+      "diamond_tail_g5": 18,
+      "dual_depth_g6": 19,
+      "fork_two_tails_g5": 19,
+      "three_branch_g7": 16
+    },
+    "maximum_topology_share": 0.15333333333333332,
+    "maximum_affected_position_pattern_share": 0.013333333333333334
+  },
+  "existing_display_strings": {
+    "lexical_selection_complete": "26.7% (BM25)",
+    "lexical_selection_recall": "0.64",
+    "shape_share": "15.3%",
+    "position_share": "1.3%"
+  }
+}

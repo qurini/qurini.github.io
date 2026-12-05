@@ -1,0 +1,4 @@
+{"id": "normalization", "prediction": "The Amber-Lab!", "gold_answers": ["amberlab"]}
+{"id": "repeated-token", "prediction": "alpha alpha", "gold_answers": ["alpha"]}
+{"id": "alias", "prediction": "North Harbor", "gold_answers": ["south harbor", "north harbor"]}
+{"id": "no-match", "prediction": "red", "gold_answers": ["blue"]}

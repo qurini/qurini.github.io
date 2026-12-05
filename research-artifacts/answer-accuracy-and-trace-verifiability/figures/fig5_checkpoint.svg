@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="2.4167in" viewBox="0 0 388.08 174">
+<rect width="100%" height="100%" fill="white"/>
+<text x="0.000" y="14.000" font-family="Times New Roman, serif" font-size="10.5" font-weight="bold" fill="#29262D" text-anchor="start">A  Checkpoint association</text>
+<text x="206.000" y="14.000" font-family="Times New Roman, serif" font-size="10.5" font-weight="bold" fill="#29262D" text-anchor="start">B  Matched separation</text>
+<text x="0.000" y="29.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="start">AMC/Olympiad subset; 25 checkpoints</text>
+<text x="206.000" y="29.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="start">Full suite excluding MATH500</text>
+<line x1="194.000" y1="165.000" x2="194.000" y2="7.000" stroke="#DCD8DE" stroke-width="0.6"/>
+<line x1="18.000" y1="99.000" x2="174.000" y2="99.000" stroke="#29262D" stroke-width="0.6"/>
+<line x1="18.000" y1="99.000" x2="18.000" y2="102.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="18.000" y="115.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">−1</text>
+<line x1="57.000" y1="99.000" x2="57.000" y2="102.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="57.000" y="115.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">−0.5</text>
+<line x1="96.000" y1="99.000" x2="96.000" y2="102.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="96.000" y="115.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">0</text>
+<line x1="135.000" y1="99.000" x2="135.000" y2="102.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="135.000" y="115.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">0.5</text>
+<line x1="174.000" y1="99.000" x2="174.000" y2="102.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="174.000" y="115.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">1</text>
+<line x1="96.000" y1="92.000" x2="96.000" y2="50.000" stroke="#DCD8DE" stroke-width="0.7"/>
+<line x1="64.800" y1="92.000" x2="64.800" y2="50.000" stroke="#713B64" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="60.307" y1="70.000" x2="120.110" y2="70.000" stroke="#29262D" stroke-width="1.2"/>
+<line x1="60.307" y1="75.000" x2="60.307" y2="65.000" stroke="#29262D" stroke-width="0.9"/>
+<line x1="120.110" y1="75.000" x2="120.110" y2="65.000" stroke="#29262D" stroke-width="0.9"/>
+<circle cx="89.214" cy="70.000" r="3" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<text x="96.000" y="44.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="bold" fill="#29262D" text-anchor="middle">ρ = -0.087</text>
+<text x="96.000" y="133.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">Rank correlation</text>
+<text x="0.000" y="150.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="start">95% interval [-0.4576, +0.3091]</text>
+<text x="0.000" y="165.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#713B64" text-anchor="start">Target: ρ ≤ −0.40; interval below zero</text>
+<line x1="232.000" y1="135.000" x2="380.500" y2="135.000" stroke="#29262D" stroke-width="0.6"/>
+<line x1="367.000" y1="129.000" x2="367.000" y2="44.000" stroke="#713B64" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="232.000" y1="135.000" x2="232.000" y2="138.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="232.000" y="150.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">0</text>
+<line x1="286.000" y1="135.000" x2="286.000" y2="138.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="286.000" y="150.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">2</text>
+<line x1="340.000" y1="135.000" x2="340.000" y2="138.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="340.000" y="150.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">4</text>
+<line x1="367.000" y1="135.000" x2="367.000" y2="138.000" stroke="#29262D" stroke-width="0.6"/>
+<text x="367.000" y="150.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="middle">5</text>
+<circle cx="335.410" cy="47.000" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="307.600" cy="54.100" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="284.380" cy="61.200" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="245.500" cy="68.300" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="261.160" cy="75.400" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="276.280" cy="82.500" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="339.460" cy="89.600" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="254.950" cy="96.700" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="287.890" cy="103.800" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="259.270" cy="110.900" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="260.620" cy="118.000" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<circle cx="247.660" cy="125.100" r="2.25" fill="#713B64" stroke="#713B64" stroke-width=".95"/>
+<text x="226.000" y="50.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="end">1</text>
+<text x="226.000" y="85.500" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="end">6</text>
+<text x="226.000" y="128.100" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="end">12</text>
+<text x="206.000" y="41.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#6C6670" text-anchor="start">Pair</text>
+<text x="378.000" y="42.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#713B64" text-anchor="end">5 pp</text>
+<text x="297.000" y="165.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#29262D" text-anchor="middle">Absolute verified-fraction gap (pp)</text>
+</svg>

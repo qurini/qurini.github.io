@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="4.3056in" viewBox="0 0 388.08 310">
+<rect width="100%" height="100%" fill="white"/>
+<text x="5.000" y="15.000" font-family="Times New Roman, serif" font-size="10.5" font-weight="bold" fill="#242424" text-anchor="start">Recovering many units can still leave the closure incomplete</text>
+<text x="5.000" y="29.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#666666" text-anchor="start">All 150 candidates; primary parser; source-cluster intervals</text>
+<text x="5.000" y="45.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">System</text>
+<text x="162.000" y="45.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#75507B" text-anchor="start">Complete-closure@2G</text>
+<text x="279.000" y="45.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#B65D20" text-anchor="start">Recall@2G</text>
+<line x1="162.000" y1="190.000" x2="162.000" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="162.000" y1="281.000" x2="162.000" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="211.500" y1="190.000" x2="211.500" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="211.500" y1="281.000" x2="211.500" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="261.000" y1="190.000" x2="261.000" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="261.000" y1="281.000" x2="261.000" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="162.000" y1="283.000" x2="261.000" y2="283.000" stroke="#242424" stroke-width="0.6"/>
+<line x1="279.000" y1="190.000" x2="279.000" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="279.000" y1="281.000" x2="279.000" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="328.500" y1="190.000" x2="328.500" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="328.500" y1="281.000" x2="328.500" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="378.000" y1="190.000" x2="378.000" y2="56.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="378.000" y1="281.000" x2="378.000" y2="228.000" stroke="#DCD8DC" stroke-width="0.45"/>
+<line x1="279.000" y1="283.000" x2="378.000" y2="283.000" stroke="#242424" stroke-width="0.6"/>
+<text x="162.000" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">0</text>
+<text x="211.500" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">50</text>
+<text x="261.000" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">100%</text>
+<text x="279.000" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">0</text>
+<text x="328.500" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">0.5</text>
+<text x="378.000" y="297.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="middle">1.0</text>
+<text x="5.000" y="69.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Random ordering</text>
+<line x1="162.000" y1="66.000" x2="165.300" y2="66.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.000" y1="68.500" x2="162.000" y2="63.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="165.300" y1="68.500" x2="165.300" y2="63.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="163.320" cy="66.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="329.165" y1="66.000" x2="335.114" y2="66.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="329.165" y1="68.500" x2="329.165" y2="63.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="335.114" y1="68.500" x2="335.114" y2="63.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="332.185,62.875 335.060,66.000 332.185,69.125 329.310,66.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="82.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Render order</text>
+<line x1="162.000" y1="79.000" x2="162.000" y2="79.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.000" y1="81.500" x2="162.000" y2="76.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="162.000" y1="81.500" x2="162.000" y2="76.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="162.000" cy="79.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="332.851" y1="79.000" x2="337.484" y2="79.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="332.851" y1="81.500" x2="332.851" y2="76.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="337.484" y1="81.500" x2="337.484" y2="76.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="335.174,75.875 338.049,79.000 335.174,82.125 332.299,79.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="95.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Identifier order (ascending)</text>
+<line x1="162.660" y1="92.000" x2="168.600" y2="92.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.660" y1="94.500" x2="162.660" y2="89.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="168.600" y1="94.500" x2="168.600" y2="89.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="165.300" cy="92.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="330.471" y1="92.000" x2="336.942" y2="92.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="330.471" y1="94.500" x2="330.471" y2="89.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="336.942" y1="94.500" x2="336.942" y2="89.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="333.703,88.875 336.578,92.000 333.703,95.125 330.828,92.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="108.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Identifier order (descending)</text>
+<line x1="162.660" y1="105.000" x2="168.600" y2="105.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.660" y1="107.500" x2="162.660" y2="102.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="168.600" y1="107.500" x2="168.600" y2="102.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="165.300" cy="105.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="330.849" y1="105.000" x2="337.089" y2="105.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="330.849" y1="107.500" x2="330.849" y2="102.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="337.089" y1="107.500" x2="337.089" y2="102.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="333.983,101.875 336.858,105.000 333.983,108.125 331.108,105.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="121.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Token overlap with edit</text>
+<line x1="169.260" y1="118.000" x2="179.820" y2="118.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="169.260" y1="120.500" x2="169.260" y2="115.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="179.820" y1="120.500" x2="179.820" y2="115.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="174.540" cy="118.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="343.025" y1="118.000" x2="349.490" y2="118.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="343.025" y1="120.500" x2="343.025" y2="115.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="349.490" y1="120.500" x2="349.490" y2="115.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="346.254,114.875 349.129,118.000 346.254,121.125 343.379,118.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="134.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">BM25 on edit</text>
+<line x1="175.860" y1="131.000" x2="188.400" y2="131.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="175.860" y1="133.500" x2="175.860" y2="128.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="188.400" y1="133.500" x2="188.400" y2="128.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="181.800" cy="131.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="341.008" y1="131.000" x2="348.363" y2="131.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="341.008" y1="133.500" x2="341.008" y2="128.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="348.363" y1="133.500" x2="348.363" y2="128.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="344.646,127.875 347.521,131.000 344.646,134.125 341.771,131.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="147.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">BM25 + embedding rerank</text>
+<line x1="169.920" y1="144.000" x2="181.140" y2="144.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="169.920" y1="146.500" x2="169.920" y2="141.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="181.140" y1="146.500" x2="181.140" y2="141.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="175.200" cy="144.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="343.205" y1="144.000" x2="349.735" y2="144.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="343.205" y1="146.500" x2="343.205" y2="141.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="349.735" y1="146.500" x2="349.735" y2="141.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="346.538,140.875 349.413,144.000 346.538,147.125 343.663,144.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="160.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Qwen3 32B</text>
+<line x1="206.220" y1="157.000" x2="222.060" y2="157.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="206.220" y1="159.500" x2="206.220" y2="154.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="222.060" y1="159.500" x2="222.060" y2="154.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="214.140" cy="157.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="343.857" y1="157.000" x2="356.580" y2="157.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="343.857" y1="159.500" x2="343.857" y2="154.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="356.580" y1="159.500" x2="356.580" y2="154.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="350.399,153.875 353.274,157.000 350.399,160.125 347.524,157.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="173.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Llama 3.3 70B</text>
+<line x1="218.760" y1="170.000" x2="233.940" y2="170.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="218.760" y1="172.500" x2="218.760" y2="167.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="233.940" y1="172.500" x2="233.940" y2="167.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="226.680" cy="170.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="366.233" y1="170.000" x2="370.998" y2="170.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="366.233" y1="172.500" x2="366.233" y2="167.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="370.998" y1="172.500" x2="370.998" y2="167.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="368.656,166.875 371.531,170.000 368.656,173.125 365.781,170.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="186.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Claude Sonnet 4.5 (parse failure)</text>
+<line x1="162.000" y1="183.000" x2="162.000" y2="183.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.000" y1="185.500" x2="162.000" y2="180.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="162.000" y1="185.500" x2="162.000" y2="180.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="162.000" cy="183.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="279.000" y1="183.000" x2="279.000" y2="183.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="279.000" y1="185.500" x2="279.000" y2="180.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="279.000" y1="185.500" x2="279.000" y2="180.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="279.000,179.875 281.875,183.000 279.000,186.125 276.125,183.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="238.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Claude Sonnet 5</text>
+<line x1="237.240" y1="235.000" x2="249.120" y2="235.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="237.240" y1="237.500" x2="237.240" y2="232.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="249.120" y1="237.500" x2="249.120" y2="232.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="243.180" cy="235.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="370.977" y1="235.000" x2="374.812" y2="235.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="370.977" y1="237.500" x2="370.977" y2="232.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="374.812" y1="237.500" x2="374.812" y2="232.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="372.968,231.875 375.843,235.000 372.968,238.125 370.093,235.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="251.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Claude Opus 5</text>
+<line x1="162.000" y1="248.000" x2="162.000" y2="248.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.000" y1="250.500" x2="162.000" y2="245.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="162.000" y1="250.500" x2="162.000" y2="245.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="162.000" cy="248.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="355.934" y1="248.000" x2="358.825" y2="248.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="355.934" y1="250.500" x2="355.934" y2="245.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="358.825" y1="250.500" x2="358.825" y2="245.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="357.479,244.875 360.354,248.000 357.479,251.125 354.604,248.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="264.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Claude Fable 5.1</text>
+<line x1="202.260" y1="261.000" x2="218.100" y2="261.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="202.260" y1="263.500" x2="202.260" y2="258.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="218.100" y1="263.500" x2="218.100" y2="258.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="210.180" cy="261.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="364.769" y1="261.000" x2="368.933" y2="261.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="364.769" y1="263.500" x2="364.769" y2="258.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="368.933" y1="263.500" x2="368.933" y2="258.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="366.879,257.875 369.754,261.000 366.879,264.125 364.004,261.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<text x="5.000" y="277.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="bold" fill="#242424" text-anchor="start">Grok 4.6</text>
+<line x1="162.660" y1="274.000" x2="168.600" y2="274.000" stroke="#75507B" stroke-width="0.9"/>
+<line x1="162.660" y1="276.500" x2="162.660" y2="271.500" stroke="#75507B" stroke-width="0.7"/>
+<line x1="168.600" y1="276.500" x2="168.600" y2="271.500" stroke="#75507B" stroke-width="0.7"/>
+<circle cx="165.300" cy="274.000" r="2.5" fill="white" stroke="#75507B" stroke-width=".95"/>
+<line x1="279.660" y1="274.000" x2="285.600" y2="274.000" stroke="#B65D20" stroke-width="0.9"/>
+<line x1="279.660" y1="276.500" x2="279.660" y2="271.500" stroke="#B65D20" stroke-width="0.7"/>
+<line x1="285.600" y1="276.500" x2="285.600" y2="271.500" stroke="#B65D20" stroke-width="0.7"/>
+<polygon points="282.300,270.875 285.175,274.000 282.300,277.125 279.425,274.000" fill="white" stroke="#B65D20" stroke-width="0.8"/>
+<line x1="5.000" y1="194.000" x2="383.000" y2="194.000" stroke="#DCD8DC" stroke-width="0.7"/>
+<text x="5.000" y="207.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="bold" fill="#242424" text-anchor="start">Hosted additions: added after the first results were seen</text>
+<text x="5.000" y="220.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#666666" text-anchor="start">These four models used provider-default temperature.</text>
+</svg>

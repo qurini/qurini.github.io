@@ -1,0 +1,146 @@
+{
+  "type": "two-panel point-range plot",
+  "data": [
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "points": [
+        {
+          "requested_ratio": "0.25",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "0.6082",
+            "median": "0.3648",
+            "min": "0.1729",
+            "n": 1184,
+            "p10": "0.2731",
+            "p90": "0.4341"
+          },
+          "closed_98_to_100": 18,
+          "all_cells": 1200,
+          "no_parsed_attempt": 16
+        },
+        {
+          "requested_ratio": "0.40",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "0.9238",
+            "median": "0.6267",
+            "min": "0.4048",
+            "n": 1198,
+            "p10": "0.55",
+            "p90": "0.7149"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        },
+        {
+          "requested_ratio": "0.55",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.0695",
+            "median": "0.7719",
+            "min": "0.4591",
+            "n": 1200,
+            "p10": "0.6903",
+            "p90": "0.8841"
+          },
+          "closed_98_to_100": 3,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.70",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.2326",
+            "median": "0.8643",
+            "min": "0.6759",
+            "n": 1200,
+            "p10": "0.7659",
+            "p90": "0.9833"
+          },
+          "closed_98_to_100": 11,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        }
+      ]
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "points": [
+        {
+          "requested_ratio": "0.25",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.0883",
+            "median": "0.6567",
+            "min": "0.2782",
+            "n": 1200,
+            "p10": "0.5202",
+            "p90": "0.7962"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.40",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.4048",
+            "median": "0.842",
+            "min": "0.3376",
+            "n": 1198,
+            "p10": "0.7003",
+            "p90": "1.018"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        },
+        {
+          "requested_ratio": "0.55",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.432",
+            "median": "0.954",
+            "min": "0.5711",
+            "n": 1200,
+            "p10": "0.7855",
+            "p90": "1.1513"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.70",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.6339",
+            "median": "1.0118",
+            "min": "0.5922",
+            "n": 1198,
+            "p10": "0.8324",
+            "p90": "1.2403"
+          },
+          "closed_98_to_100": 1,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        }
+      ]
+    }
+  ],
+  "x_axis": "requested_ratio",
+  "y_axis": "realized_over_full_nl",
+  "point": "median",
+  "range": [
+    "p10",
+    "p90"
+  ],
+  "range_is_confidence_interval": false,
+  "parsed_subset_scope": "last parsed attempt, same Qwen token ruler; no unparsed rows represented"
+}

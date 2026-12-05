@@ -1,5 +1,5 @@
-import {escapeHTML as esc,SHOP_STEPS,SHOP_ROWS,SHOP_SOURCE,calculateMarket,calculateMarketDistribution,calculateFunnel,calculateGateCoverage,reviewRankings,MARKET_REPORTED,REVIEW_REPORTED} from '../demos-systems.js?v=39fa33bc1fb5c1cba8ef';
-import {renderPeerContribution} from './story-views.js?v=39fa33bc1fb5c1cba8ef';
+import {escapeHTML as esc,SHOP_STEPS,SHOP_ROWS,SHOP_SOURCE,calculateMarket,calculateMarketDistribution,calculateFunnel,calculateGateCoverage,reviewRankings,MARKET_REPORTED,REVIEW_REPORTED} from '../demos-systems.js?v=eab92ffa8c7b4574ef37';
+import {renderPeerContribution} from './story-views.js?v=eab92ffa8c7b4574ef37';
 
 const num=(v,d=0)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
 const compact=v=>Math.abs(v)>=10000?new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(v):num(v,1);

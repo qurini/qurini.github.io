@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="3.2222in" viewBox="0 0 388.08 232">
+<rect width="100%" height="100%" fill="white"/>
+<text x="27.000" y="17.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="start">Modified F1</text>
+<text x="73.000" y="36.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="middle">Llama 3.1</text>
+<line x1="27.000" y1="163.000" x2="119.000" y2="163.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="22.000" y="165.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.3</text>
+<line x1="27.000" y1="124.667" x2="119.000" y2="124.667" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="22.000" y="127.267" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.4</text>
+<line x1="27.000" y1="86.333" x2="119.000" y2="86.333" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="22.000" y="88.933" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="27.000" y1="48.000" x2="119.000" y2="48.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="22.000" y="50.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.6</text>
+<line x1="27.000" y1="163.000" x2="119.000" y2="163.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="27.000" y1="163.000" x2="27.000" y2="48.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="32.287" y1="163.000" x2="32.287" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="32.287" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.3</text>
+<line x1="74.586" y1="163.000" x2="74.586" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="74.586" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<line x1="116.885" y1="163.000" x2="116.885" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="116.885" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">1.1</text>
+<polyline points="35.862,118.802 64.646,112.170 80.529,104.158 89.941,101.743" fill="none" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="35.862" cy="118.802" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="64.646" cy="112.170" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="80.529" cy="104.158" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="89.941" cy="101.743" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<polyline points="69.426,103.277 92.320,95.495 105.189,95.188 113.406,92.390" fill="none" stroke="#D55E00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="66.926" y="100.777" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="89.820" y="92.995" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="102.689" y="92.688" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="110.906" y="89.890" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="198.000" y="36.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="middle">Mistral 7B</text>
+<line x1="152.000" y1="163.000" x2="244.000" y2="163.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="147.000" y="165.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.3</text>
+<line x1="152.000" y1="124.667" x2="244.000" y2="124.667" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="147.000" y="127.267" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.4</text>
+<line x1="152.000" y1="86.333" x2="244.000" y2="86.333" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="147.000" y="88.933" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="152.000" y1="48.000" x2="244.000" y2="48.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="147.000" y="50.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.6</text>
+<line x1="152.000" y1="163.000" x2="244.000" y2="163.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="152.000" y1="163.000" x2="152.000" y2="48.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="157.287" y1="163.000" x2="157.287" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="157.287" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.3</text>
+<line x1="199.586" y1="163.000" x2="199.586" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="199.586" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<line x1="241.885" y1="163.000" x2="241.885" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="241.885" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">1.1</text>
+<polyline points="163.273,133.867 193.897,114.240 210.489,108.298 220.228,108.720" fill="none" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="163.273" cy="133.867" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="193.897" cy="114.240" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="210.489" cy="108.298" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="220.228" cy="108.720" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<polyline points="196.498,106.113 219.139,103.277 231.712,102.050 239.686,104.848" fill="none" stroke="#D55E00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="193.998" y="103.613" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="216.639" y="100.777" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="229.212" y="99.550" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="237.186" y="102.348" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="323.000" y="36.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="middle">Qwen 3.5</text>
+<line x1="277.000" y1="163.000" x2="369.000" y2="163.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="272.000" y="165.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.3</text>
+<line x1="277.000" y1="124.667" x2="369.000" y2="124.667" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="272.000" y="127.267" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.4</text>
+<line x1="277.000" y1="86.333" x2="369.000" y2="86.333" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="272.000" y="88.933" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="277.000" y1="48.000" x2="369.000" y2="48.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="272.000" y="50.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.6</text>
+<line x1="277.000" y1="163.000" x2="369.000" y2="163.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="277.000" y1="163.000" x2="277.000" y2="48.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="282.287" y1="163.000" x2="282.287" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="282.287" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.3</text>
+<line x1="324.586" y1="163.000" x2="324.586" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="324.586" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<line x1="366.885" y1="163.000" x2="366.885" y2="166.000" stroke="#273238" stroke-width="0.6"/>
+<text x="366.885" y="176.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">1.1</text>
+<polyline points="287.532,114.470 317.596,78.015 333.892,75.447 343.674,66.898" fill="none" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="287.532" cy="114.470" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="317.596" cy="78.015" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="333.892" cy="75.447" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="343.674" cy="66.898" r="2.5" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<polyline points="320.081,70.885 342.246,66.477 354.597,60.497 362.497,63.448" fill="none" stroke="#D55E00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="317.581" y="68.385" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="339.746" y="63.977" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="352.097" y="57.997" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="359.997" y="60.948" width="5.000" height="5.000" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="194.040" y="190.000" font-family="Times, serif" font-size="10" font-weight="normal" fill="#273238" text-anchor="middle">Mean token ratio</text>
+<text x="194.040" y="203.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">(measured; requested on failure)</text>
+<line x1="80.000" y1="219.000" x2="97.000" y2="219.000" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="88.500" cy="219.000" r="2.2" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<text x="103.000" y="222.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">GPT-5.6 Sol</text>
+<line x1="220.000" y1="219.000" x2="237.000" y2="219.000" stroke="#D55E00" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="226.300" y="216.800" width="4.400" height="4.400" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="243.000" y="222.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Sonnet 5</text>
+</svg>

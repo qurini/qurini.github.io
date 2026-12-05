@@ -1,0 +1,110 @@
+{
+  "paper": "RippleKB: Finding What an Edit Changes Across Linked Documents",
+  "public_paper": "https://telegrapher.ai/papers/ripplekb/ripplekb.pdf",
+  "public_pdf_sha256": "546b4ea971662db7b22d83932a0ca5c2896706d7460c83316fba1cbcac60968f",
+  "public_pdf_pages": 21,
+  "scope": "Saved primary and secondary aggregate measurements, construction summaries and reproduction of three figures; excludes benchmark construction, response scoring and model replay.",
+  "file_count": 20,
+  "files": [
+    {
+      "path": "figures/figure_1_task.manifest.json",
+      "bytes": 3798,
+      "sha256": "1ba2e7f173cfd17ee48c8fdf2774fb736657f4453f3b01c973ea148ee68bac85"
+    },
+    {
+      "path": "figures/figure_1_task.pdf",
+      "bytes": 92069,
+      "sha256": "02e86eda89b82c7d24d58d3a37c161bc84c457e2a7c8631b2c17ea1ef292b4c6"
+    },
+    {
+      "path": "figures/figure_1_task.svg",
+      "bytes": 6801,
+      "sha256": "57cb6cddad2018235885925c5f755ef8d01086d2b5ff2dca09301464f1d3b8a1"
+    },
+    {
+      "path": "figures/figure_2_controls.manifest.json",
+      "bytes": 5828,
+      "sha256": "d3226f92ebe44c1571180e428be6be42baa43410e33d424cd71916fea07acb8b"
+    },
+    {
+      "path": "figures/figure_2_controls.pdf",
+      "bytes": 92906,
+      "sha256": "64913e927f1c8b654d87d345d4da77637ac3abb126f85ff2c7a6f29e562eb4cf"
+    },
+    {
+      "path": "figures/figure_2_controls.svg",
+      "bytes": 14499,
+      "sha256": "75facdb663381db603e87f0758f8f9770c116e260c059fc800b4e1aab1075c44"
+    },
+    {
+      "path": "figures/figure_3_results.manifest.json",
+      "bytes": 5149,
+      "sha256": "2aaca882ecdee9c5e18543a40d0f0aec15ccb06e26c3328a0a4261dc1ce66a73"
+    },
+    {
+      "path": "figures/figure_3_results.pdf",
+      "bytes": 93169,
+      "sha256": "3b2f8a5ceb58d49731d72237f087d7030bc69d3d349090b5bba2ec23f1e86ca7"
+    },
+    {
+      "path": "figures/figure_3_results.svg",
+      "bytes": 17366,
+      "sha256": "5f0d953be0236acc19db68cd7790c858b3c0fc0eb9a7f477dee92081392d0e5e"
+    },
+    {
+      "path": "figures/figure_data.json",
+      "bytes": 6467,
+      "sha256": "c4dc2631ccc3d7d9f0291fa8d93c483caa2084927815a0e2e9082180b7924333"
+    },
+    {
+      "path": "figures/make_fig1_task.py",
+      "bytes": 2641,
+      "sha256": "548d1a7188e0e164bc52635da1c9cc012cdbac9de09c814e0d1500852318e618"
+    },
+    {
+      "path": "figures/make_fig2_controls.py",
+      "bytes": 3479,
+      "sha256": "dabde4e4bfef6da184bc9df590b0b8dbc0f8b75e0d4d4899fa9fad1bcbd30e94"
+    },
+    {
+      "path": "figures/make_fig3_results.py",
+      "bytes": 2921,
+      "sha256": "b3e6797006f2953b32587efdd47fff5fed567103e909b0a0f310e620fcd77732"
+    },
+    {
+      "path": "figures/paper_plot_style.py",
+      "bytes": 7621,
+      "sha256": "cd74eb637d9761e0b5394301449483629ee231799b9e48c373cc78b6f68a7dce"
+    },
+    {
+      "path": "figures/results_numbers.json",
+      "bytes": 48864,
+      "sha256": "94dee139c06f75bca88c38a38c7e71ff468a5f47f9604d92eb6b678e97dec623"
+    },
+    {
+      "path": "figures/specs/figure_1_task.json",
+      "bytes": 1580,
+      "sha256": "c03b42dae4d9c287621309bb2d03a907c233444ea37a2733d95ec93996fbb4d4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2091,
+      "sha256": "912382ee3840e3f38aacc9314b1098966f018d2a08bd41f19934e46f01526771"
+    },
+    {
+      "path": "render_figures.py",
+      "bytes": 490,
+      "sha256": "6b9d2bd731ca77c5c0db5c4898bb01c514b8bc64e0aa1f0974484939d8288b1e"
+    },
+    {
+      "path": "requirements-figures.txt",
+      "bytes": 31,
+      "sha256": "0a4ef77c68167a8a45b619b285572ee923572eb5fce8804c7ea57ed24843b2c2"
+    },
+    {
+      "path": "results/secondary_numbers.json",
+      "bytes": 27653,
+      "sha256": "8dbbcefc832fa0ed6447fc493737c75ec2304b439fcf8a5c3673d230ef4eb953"
+    }
+  ]
+}

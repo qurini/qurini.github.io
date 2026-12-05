@@ -1,0 +1,16 @@
+{
+  "name": "fig4_trajectories",
+  "width_inches": 5.39,
+  "height_inches": 7.222222222222222,
+  "suggested_include_width": "0.98\\textwidth",
+  "minimum_font_pt": 9.2,
+  "maximum_font_pt": 10.4,
+  "source_fields": [
+    "pairs[].both_arm_trajectories.trajectory[].step",
+    "pairs[].both_arm_trajectories.trajectory[].{te,ff}.{heldout_acc,linter_pass_rate}"
+  ],
+  "caption": "How do between-interface gaps and within-run changes coexist? Both interface differences appear at the first measured checkpoint; trace-arm accuracy ends higher in every run, while its acceptance changes have mixed directions.",
+  "caption_words": 31,
+  "text_bounds_checked": true,
+  "metadata_dates_removed": true
+}

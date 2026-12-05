@@ -26,6 +26,9 @@ The build gives local scripts, styles and module imports a shared content-derive
 | --- | --- |
 | Name, public contact links, canonical domain | `content/profile.json` |
 | Paper title, authors, status, public resources, BibTeX | `content/publications.json` |
+| Artifact links, descriptions and resource-card rendering | `content/publications.json`, `modules/paper-artifacts.mjs` |
+| Curated research code and saved experimental outputs | `research-artifacts/` |
+| Downloadable research packages | `assets/artifacts/` |
 | Each paper's question, method, findings, takeaway and related reading | `content/enrichments-spatial.json`, `content/enrichments-language.json`, `content/enrichments-systems.json` |
 | Patent grants and published application records | `content/patents.json` |
 | Telegrapher and SkillFed descriptions and contribution sources | `content/initiatives.json` |
@@ -81,6 +84,10 @@ Following a source in the patent archive records its open disclosures and readin
 An optional `searchAliases` array in a paper record pairs an earlier title with its exact public version URL. Those titles are searchable and appear in a closed disclosure in the full library. They do not replace the current publication title, author list or citation.
 
 Custom pages expose available Code and Dataset links beside Read paper. Their Resources section also includes the stored PDF link when it differs from the paper destination, without duplicating resource URLs. Their return link opens the full library; related reading preserves full titles and publication status. Citation dialogs identify the selected paper, and Copy BibTeX appears above the citation text on both the homepage and paper pages.
+
+Paper records can provide `codeLabel`, `codeDescription`, `datasetDescription`, and an `artifacts` list of `{label, url, description}`. Use specific labels such as Prototype code, Model adapters, Experiment scripts or Saved results. The full library exposes these direct links, while custom pages use a compact Experimental artifacts action and descriptive resource cards. Paper/appendix documentation is labeled as documentation; it is not advertised as released implementation code. Existing official project sites remain primary.
+
+The four curated local releases are indexed in [research-artifacts/README.md](research-artifacts/README.md). Each source folder and its downloadable ZIP contain the same manifest-bound files. To update a release, select only the code/data needed for its stated public-paper version, review the contents for private material, check the documented offline commands, refresh its relative-path hash manifest and ZIP together, and then rebuild the site. Keep private reviews, author records, provider telemetry, credentials, raw restricted data and later unpublished experiments outside the public checkout. Preserve scientific values and upstream notices; do not assign a new license by implication.
 
 An enrichment's optional `relatedDescriptions` maps a related paper's target slug to a short explanation of the connection. Cards without an override use that paper's existing question.
 

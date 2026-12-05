@@ -1,0 +1,106 @@
+[
+  {
+    "name": "figure_1_measurement",
+    "status": "PASS",
+    "pdf_pages": 1,
+    "minimum_font_pt": 9.0,
+    "minimum_font_at_suggested_iclr_width_pt": 9.0,
+    "all_font_resources_embedded": [
+      "/AAAAAA+Consolas",
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_fonts_embedded": [
+      "/AAAAAA+Consolas",
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_vector_no_image_objects": true,
+    "svg_vector_editable_text": true,
+    "svg_minimum_font_pt": 9.0,
+    "dimensions_match": true,
+    "date_text_absent": true,
+    "metadata_dates_absent": true,
+    "caption_words": 29,
+    "caption_question_first": true,
+    "text_rectangle_collisions": [],
+    "figure_data_sha256": "a730e94ccaea5417e85ddd61eb29d88eed3f425d48d3fc161facf6d03bbdedc0",
+    "source_extract_unchanged": true,
+    "variable_visual_channels": [
+      "position",
+      "color"
+    ],
+    "rendered_data_marks": {}
+  },
+  {
+    "name": "figure_2_closure_vs_byte_budget",
+    "status": "PASS",
+    "pdf_pages": 1,
+    "minimum_font_pt": 9.2,
+    "minimum_font_at_suggested_iclr_width_pt": 9.200000000000001,
+    "all_font_resources_embedded": [
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_fonts_embedded": [
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_vector_no_image_objects": true,
+    "svg_vector_editable_text": true,
+    "svg_minimum_font_pt": 9.2,
+    "dimensions_match": true,
+    "date_text_absent": true,
+    "metadata_dates_absent": true,
+    "caption_words": 26,
+    "caption_question_first": true,
+    "text_rectangle_collisions": [],
+    "figure_data_sha256": "a730e94ccaea5417e85ddd61eb29d88eed3f425d48d3fc161facf6d03bbdedc0",
+    "source_extract_unchanged": true,
+    "variable_visual_channels": [
+      "position"
+    ],
+    "rendered_data_marks": {
+      "saved_budget_observations": 24,
+      "series": 6
+    }
+  },
+  {
+    "name": "figure_3_closure_auc_vs_parameters",
+    "status": "PASS",
+    "pdf_pages": 1,
+    "minimum_font_pt": 9.1,
+    "minimum_font_at_suggested_iclr_width_pt": 9.100000000000001,
+    "all_font_resources_embedded": [
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_fonts_embedded": [
+      "/AAAAAA+TimesNewRomanPS-BoldMT",
+      "/AAAAAA+TimesNewRomanPSMT"
+    ],
+    "pdf_vector_no_image_objects": true,
+    "svg_vector_editable_text": true,
+    "svg_minimum_font_pt": 9.1,
+    "dimensions_match": true,
+    "date_text_absent": true,
+    "metadata_dates_absent": true,
+    "caption_words": 26,
+    "caption_question_first": true,
+    "text_rectangle_collisions": [],
+    "figure_data_sha256": "a730e94ccaea5417e85ddd61eb29d88eed3f425d48d3fc161facf6d03bbdedc0",
+    "source_extract_unchanged": true,
+    "variable_visual_channels": [
+      "position",
+      "mark_form"
+    ],
+    "rendered_data_marks": {
+      "pythia_seed_observations": 18,
+      "repeated_detail_seeds": 12,
+      "pythia_mean_vertices": 6,
+      "repeated_detail_mean_vertices": 4,
+      "qwen3_means": 2,
+      "ccl_min_reference": 1
+    }
+  }
+]

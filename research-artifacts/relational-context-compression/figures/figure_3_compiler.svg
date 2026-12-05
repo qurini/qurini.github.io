@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="4.2778in" viewBox="0 0 388.08 308">
+<rect width="100%" height="100%" fill="white"/>
+<text x="29.000" y="16.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="start">Modified F1</text>
+<text x="228.000" y="16.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="start">From source to answers</text>
+<line x1="29.000" y1="191.000" x2="200.000" y2="191.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="193.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0</text>
+<line x1="29.000" y1="160.800" x2="200.000" y2="160.800" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="163.400" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.1</text>
+<line x1="29.000" y1="130.600" x2="200.000" y2="130.600" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="133.200" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.2</text>
+<line x1="29.000" y1="100.400" x2="200.000" y2="100.400" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="103.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.3</text>
+<line x1="29.000" y1="70.200" x2="200.000" y2="70.200" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="72.800" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.4</text>
+<line x1="29.000" y1="40.000" x2="200.000" y2="40.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="24.000" y="42.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="29.000" y1="191.000" x2="200.000" y2="191.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="29.000" y1="191.000" x2="29.000" y2="40.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="39.059" y1="191.000" x2="39.059" y2="194.000" stroke="#273238" stroke-width="0.6"/>
+<text x="39.059" y="204.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.25</text>
+<line x1="89.353" y1="191.000" x2="89.353" y2="194.000" stroke="#273238" stroke-width="0.6"/>
+<text x="89.353" y="204.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.4</text>
+<line x1="139.647" y1="191.000" x2="139.647" y2="194.000" stroke="#273238" stroke-width="0.6"/>
+<text x="139.647" y="204.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.55</text>
+<line x1="189.941" y1="191.000" x2="189.941" y2="194.000" stroke="#273238" stroke-width="0.6"/>
+<text x="189.941" y="204.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<text x="114.500" y="218.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Requested token ratio</text>
+<polyline points="39.059,176.706 89.353,170.274 139.647,169.842 189.941,169.758" fill="none" stroke="#D55E00" stroke-width="1.4"/>
+<rect x="36.459" y="174.106" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="86.753" y="167.674" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="137.047" y="167.242" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<rect x="187.341" y="167.158" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<polyline points="39.059,99.066 89.353,77.465 139.647,61.255 189.941,56.235" fill="none" stroke="#009E73" stroke-width="1.4" stroke-dasharray="3,2"/>
+<circle cx="39.059" cy="99.066" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="89.353" cy="77.465" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="139.647" cy="61.255" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<circle cx="189.941" cy="56.235" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<rect x="228.000" y="32.000" width="154.000" height="28.000" fill="white" stroke="#667075" stroke-width="0.6"/>
+<text x="305.000" y="49.000" font-family="Times, serif" font-size="9.5" font-weight="bold" fill="#273238" text-anchor="middle">Source units</text>
+<line x1="305.000" y1="60.000" x2="305.000" y2="73.000" stroke="#667075" stroke-width="0.8"/>
+<polygon points="305.000,77.000 302.000,72.000 308.000,72.000" fill="#667075" stroke="none" stroke-width="0.8"/>
+<rect x="228.000" y="77.000" width="154.000" height="41.000" fill="white" stroke="#667075" stroke-width="0.6"/>
+<text x="305.000" y="94.000" font-family="Times, serif" font-size="9.5" font-weight="bold" fill="#273238" text-anchor="middle">Open compiler plan</text>
+<text x="305.000" y="107.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Source-sized plan allowance</text>
+<line x1="305.000" y1="118.000" x2="305.000" y2="135.000" stroke="#667075" stroke-width="0.8"/>
+<polygon points="305.000,139.000 302.000,134.000 308.000,134.000" fill="#667075" stroke="none" stroke-width="0.8"/>
+<rect x="228.000" y="139.000" width="154.000" height="62.000" fill="#F4F7F6" stroke="#667075" stroke-width="0.6"/>
+<text x="305.000" y="156.000" font-family="Times, serif" font-size="9.5" font-weight="bold" fill="#273238" text-anchor="middle">Fixed-content serializer</text>
+<text x="305.000" y="169.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Requested text ceiling</text>
+<text x="305.000" y="182.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Longest fitting variant</text>
+<text x="305.000" y="195.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Reject if none fits</text>
+<line x1="305.000" y1="201.000" x2="305.000" y2="224.000" stroke="#667075" stroke-width="0.8"/>
+<polygon points="305.000,228.000 302.000,223.000 308.000,223.000" fill="#667075" stroke="none" stroke-width="0.8"/>
+<text x="313.000" y="218.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Delivered TE</text>
+<rect x="228.000" y="228.000" width="154.000" height="30.000" fill="white" stroke="#667075" stroke-width="0.6"/>
+<text x="305.000" y="245.000" font-family="Times, serif" font-size="9.5" font-weight="bold" fill="#273238" text-anchor="middle">Consumer answers</text>
+<line x1="29.000" y1="276.000" x2="46.000" y2="276.000" stroke="#D55E00" stroke-width="1.2"/>
+<rect x="35.300" y="273.800" width="4.400" height="4.400" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="52.000" y="279.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Open compiler (TE-Cache)</text>
+<line x1="29.000" y1="293.000" x2="46.000" y2="293.000" stroke="#009E73" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="37.500" cy="293.000" r="2.2" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<text x="52.000" y="296.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">LongLLMLingua (budget-targeted)</text>
+<text x="29.000" y="239.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Pooled across in-domain datasets</text>
+<text x="29.000" y="252.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">and consumer families</text>
+</svg>

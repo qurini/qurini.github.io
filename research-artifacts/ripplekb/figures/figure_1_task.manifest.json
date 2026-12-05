@@ -1,0 +1,227 @@
+{
+  "name": "figure_1_task",
+  "width_inches": 5.39,
+  "height_inches": 3.75,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9.0,
+  "maximum_font_pt": 10.5,
+  "source_fields": [
+    "specs/figure_1_task.json (conceptual, not experimental evidence)"
+  ],
+  "caption": "When does a useful ranking still miss the full impact? A conceptual count edit changes a total and comparison; the illustrative ranking leaves an affected unit beyond its review cutoff.",
+  "caption_words": 30,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "An edit propagates through linked statements",
+      5,
+      255,
+      205.052,
+      10.5
+    ],
+    [
+      "Edit record: A: n \u2192 n + \u03b4",
+      5,
+      240,
+      104.546,
+      9.5
+    ],
+    [
+      "n, m, q are fixed pre-edit values; \u03b4 > 0.",
+      143,
+      240,
+      144.432,
+      9.3
+    ],
+    [
+      "Assume n + m < q \u2264 n + \u03b4 + m so the comparison changes.",
+      5,
+      226,
+      219.022,
+      9.3
+    ],
+    [
+      "Source unit A",
+      10,
+      201,
+      56.536,
+      9.6
+    ],
+    [
+      "North stores n crates.",
+      10,
+      186,
+      79.027,
+      9.3
+    ],
+    [
+      "After: n + \u03b4",
+      10,
+      159,
+      47.037,
+      9.4
+    ],
+    [
+      "Derived total B",
+      140,
+      201,
+      62.386,
+      9.6
+    ],
+    [
+      "Combined stock is",
+      140,
+      186,
+      69.232,
+      9.3
+    ],
+    [
+      "n + m crates.",
+      140,
+      175,
+      48.112,
+      9.3
+    ],
+    [
+      "After: n + \u03b4 + m",
+      140,
+      159,
+      64.923,
+      9.4
+    ],
+    [
+      "Comparison C",
+      270,
+      201,
+      60.005,
+      9.6
+    ],
+    [
+      "Combined stock is",
+      270,
+      186,
+      69.232,
+      9.3
+    ],
+    [
+      "below q crates.",
+      270,
+      175,
+      56.036,
+      9.3
+    ],
+    [
+      "After: not below q",
+      270,
+      159,
+      73.359,
+      9.4
+    ],
+    [
+      "Rules: total = North + South; comparison = (total < q).",
+      5,
+      138,
+      203.601,
+      9.3
+    ],
+    [
+      "Unchanged: D  South stores m crates.    E  North opens at dawn.",
+      5,
+      125,
+      236.851,
+      9.2
+    ],
+    [
+      "Illustrative ranking",
+      5,
+      104,
+      81.11,
+      9.7
+    ],
+    [
+      "Coverage and copying differ",
+      236,
+      104,
+      117.736,
+      9.7
+    ],
+    [
+      "A  North stores n crates.",
+      5,
+      90,
+      88.45,
+      9.1
+    ],
+    [
+      "B  Combined stock is n + m crates.",
+      5,
+      78,
+      127.715,
+      9.1
+    ],
+    [
+      "\u2026 other unchanged units \u2026",
+      5,
+      66,
+      103.113,
+      9.1
+    ],
+    [
+      "scorer's top K cutoff",
+      73.325,
+      47,
+      73.349,
+      9.0
+    ],
+    [
+      "C  Combined stock is below q crates.",
+      5,
+      35,
+      135.469,
+      9.1
+    ],
+    [
+      "A and B are copied exactly.",
+      236,
+      90,
+      102.179,
+      9.2
+    ],
+    [
+      "C falls below the cutoff.",
+      236,
+      75,
+      89.165,
+      9.2
+    ],
+    [
+      "Full coverage needs A, B, C;",
+      236,
+      57,
+      106.546,
+      9.2
+    ],
+    [
+      "returned words stay unchanged.",
+      236,
+      44,
+      117.008,
+      9.2
+    ],
+    [
+      "G = {A, B, C}; K = min(|U|, 2|G|). The edit record is excluded.",
+      5,
+      15,
+      231.999,
+      9.2
+    ],
+    [
+      "Conceptual example; lists are abbreviated and the ranking is illustrative.",
+      5,
+      2,
+      262.807,
+      9.1
+    ]
+  ],
+  "metadata_dates_removed": true
+}

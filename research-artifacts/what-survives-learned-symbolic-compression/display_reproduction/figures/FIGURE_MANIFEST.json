@@ -1,0 +1,75 @@
+[
+  {
+    "name": "figure_1_measurement",
+    "width_inches": 5.39,
+    "height_inches": 3.8333333333333335,
+    "suggested_include_width": "0.98\\linewidth",
+    "minimum_font_pt": 9.0,
+    "maximum_font_pt": 12,
+    "source_fields": [
+      "figure_data.json:figure_1.panels[*]",
+      "SOURCE_MANIFEST.json"
+    ],
+    "caption": "Can valid code change its source? This constructed fixture changes x+3 to x+4 and passes its code-only checker, but closure agreement falls from the exact-code fixture's 1.000 to 0.167.",
+    "caption_words": 29,
+    "text_bounds_checked": true,
+    "metadata_dates_removed": true,
+    "files": {
+      ".pdf": {
+        "sha256": "62d554b8440272f838b2c810a7b112408619da5d3caa2ef7339ef63bea3c776d"
+      },
+      ".svg": {
+        "sha256": "327b8bfca936c0ca5db1b7f4d0d509fff35c1f89d8f87ab0e2e40498624d3e35"
+      }
+    }
+  },
+  {
+    "name": "figure_2_closure_vs_byte_budget",
+    "width_inches": 4.949999999999999,
+    "height_inches": 3.5694444444444446,
+    "suggested_include_width": "0.90\\linewidth",
+    "minimum_font_pt": 9.2,
+    "maximum_font_pt": 10.5,
+    "source_fields": [
+      "figure_data.json:figure_2.series[*]",
+      "SOURCE_MANIFEST.json"
+    ],
+    "caption": "How much closure agreement fits each byte budget? Shared axes show each system's four saved measurements, including JSON's initial decline and the low 160M trace scores.",
+    "caption_words": 26,
+    "text_bounds_checked": true,
+    "metadata_dates_removed": true,
+    "files": {
+      ".pdf": {
+        "sha256": "a2493947573218764cd589fe6d71f897039491e92cec38ac08e5fb3af0729047"
+      },
+      ".svg": {
+        "sha256": "2d20463024f3c6cccb052393f16f1ac86edea7cc3d1667a5ebcdb1d7c0c81874"
+      }
+    }
+  },
+  {
+    "name": "figure_3_closure_auc_vs_parameters",
+    "width_inches": 4.949999999999999,
+    "height_inches": 3.361111111111111,
+    "suggested_include_width": "0.90\\linewidth",
+    "minimum_font_pt": 9.1,
+    "maximum_font_pt": 10.5,
+    "source_fields": [
+      "figure_data.json:figure_3.models[*]",
+      "figure_data.json:figure_3.baseline",
+      "SOURCE_MANIFEST.json"
+    ],
+    "caption": "Does scale close the measured byte-axis gap? Scores stay below CCL-Min; the larger-Pythia detail resolves seed variation, with circles showing seeds A/B/C from left to right.",
+    "caption_words": 26,
+    "text_bounds_checked": true,
+    "metadata_dates_removed": true,
+    "files": {
+      ".pdf": {
+        "sha256": "ef84a99e0d9e5bb6a7ffb1a0b9a2d8e3a6472e3a371b00c64a8bb173d695cd7c"
+      },
+      ".svg": {
+        "sha256": "d2a0c56116b9c062322274dfda8c3e0cce676ef8ae145b0bac6bf36f1dc581bb"
+      }
+    }
+  }
+]

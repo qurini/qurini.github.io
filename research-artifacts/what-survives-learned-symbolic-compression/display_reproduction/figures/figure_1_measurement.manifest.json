@@ -1,0 +1,207 @@
+{
+  "name": "figure_1_measurement",
+  "width_inches": 5.39,
+  "height_inches": 3.8333333333333335,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9.0,
+  "maximum_font_pt": 12,
+  "source_fields": [
+    "figure_data.json:figure_1.panels[*]",
+    "SOURCE_MANIFEST.json"
+  ],
+  "caption": "Can valid code change its source? This constructed fixture changes x+3 to x+4 and passes its code-only checker, but closure agreement falls from the exact-code fixture's 1.000 to 0.167.",
+  "caption_words": 29,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "Constructed source",
+      7,
+      260,
+      84.703,
+      10.2
+    ],
+    [
+      "x is 2; y is x plus 3; z is 2 times y.",
+      7,
+      245,
+      135.84,
+      10
+    ],
+    [
+      "Reference projection",
+      7,
+      221,
+      90.904,
+      10.2
+    ],
+    [
+      "Self-consistent mistranslation",
+      206,
+      221,
+      128.347,
+      10.2
+    ],
+    [
+      "x=2",
+      8,
+      207,
+      15.34,
+      9.3
+    ],
+    [
+      "y=x+3",
+      8,
+      195,
+      25.566,
+      9.3
+    ],
+    [
+      "z=2*y",
+      8,
+      183,
+      25.566,
+      9.3
+    ],
+    [
+      "GIVEN:",
+      207,
+      207,
+      29.689,
+      9.0
+    ],
+    [
+      "  x := 2",
+      207,
+      195,
+      39.586,
+      9.0
+    ],
+    [
+      "GOAL: z",
+      207,
+      183,
+      34.638,
+      9.0
+    ],
+    [
+      "EQ[e1]: y = x + 4",
+      207,
+      171,
+      84.12,
+      9.0
+    ],
+    [
+      "EQ[e2]: z = 2*y",
+      207,
+      159,
+      74.224,
+      9.0
+    ],
+    [
+      "CHECK[c1]: arith: e2.value == 12",
+      207,
+      147,
+      158.344,
+      9.0
+    ],
+    [
+      "ANS: 12",
+      207,
+      135,
+      34.638,
+      9.0
+    ],
+    [
+      "Code-only checker: accepts",
+      207,
+      120,
+      110.804,
+      9.5
+    ],
+    [
+      "Apply fixed consequence rules",
+      8,
+      120,
+      114.919,
+      9.3
+    ],
+    [
+      "Decode; apply the same rules",
+      207,
+      104,
+      109.493,
+      9.3
+    ],
+    [
+      "Reference closure",
+      8,
+      87,
+      74.275,
+      9.8
+    ],
+    [
+      "Decoded-code closure",
+      207,
+      87,
+      90.626,
+      9.8
+    ],
+    [
+      "2*y-z=0; x-y=-3",
+      8,
+      73,
+      74.224,
+      9.0
+    ],
+    [
+      "x-z=-8; x=2",
+      8,
+      61,
+      54.431,
+      9.0
+    ],
+    [
+      "y-z=-5; y=5; z=10",
+      8,
+      49,
+      84.12,
+      9.0
+    ],
+    [
+      "2*y-z=0; x-y=-4",
+      207,
+      73,
+      74.224,
+      9.0
+    ],
+    [
+      "x-z=-10; x=2",
+      207,
+      61,
+      59.379,
+      9.0
+    ],
+    [
+      "y-z=-6; y=6; z=12",
+      207,
+      49,
+      84.12,
+      9.0
+    ],
+    [
+      "Source agreement: 2/12 = 0.167",
+      113.768,
+      28,
+      160.465,
+      12
+    ],
+    [
+      "Exact-code fixture: checker accepts; closure agreement 1.000",
+      78.517,
+      6,
+      230.966,
+      9.4
+    ]
+  ],
+  "metadata_dates_removed": true
+}

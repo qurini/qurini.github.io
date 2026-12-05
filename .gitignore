@@ -2,3 +2,5 @@ node_modules/
 .local/
 *.tar.gz
 *.zip
+!assets/artifacts/*.zip
+!dist/assets/artifacts/*.zip

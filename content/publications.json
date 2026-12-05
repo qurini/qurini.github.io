@@ -134,7 +134,15 @@
         "source": "https://aclanthology.org/2026.acl-long.2034.pdf#page=5"
       },
       "scope": "These findings concern behavioral prediction in the study’s online shopping setting."
-    }
+    },
+    "datasetDescription": "Official released shopping-session data with context, structured action and synthesized rationale fields.",
+    "artifacts": [
+      {
+        "label": "Train and test files",
+        "url": "https://huggingface.co/datasets/NEU-HAI/ShopCART/tree/main/data",
+        "description": "Seven training Parquet shards and one test Parquet file."
+      }
+    ]
   },
   {
     "slug": "omnicad",
@@ -178,8 +186,8 @@
     "project": "https://www.omnieda.com/omnicad/",
     "paper": "https://arxiv.org/abs/2608.22637",
     "pdf": "https://arxiv.org/pdf/2608.22637",
-    "code": null,
-    "dataset": null,
+    "code": "https://www.omnieda.com/omnicad/res/omnicad_code.zip",
+    "dataset": "https://huggingface.co/datasets/OmniEDA/OmniCAD",
     "bibtex": "@misc{omnicad2026,\n  title={OmniCAD: A Large-Scale Benchmark for 3D Spatial Reasoning in Robotics Assemblies},\n  author={Mingjia Wang and Taiting Lu and Ziwei Dong and Sisong Bei and Jingying Zeng and Runze Liu and Kaiyuan Lin and Hongxing Pan and Kai Zhang and Yizheng Hou and Yangshoudu Zheng and Chenchen Guo and Weiyuan Meng and Shubin Lyu and Zhijun Zheng and Dexu Wang and Xinyu Bai and Shurui Qian and Zhangzixin and Mengyu Pan and Guoliang Shi and Ling Ma and Yifan Yang and Qi He and Yi-Chao Chen and Yincheng Jin and Sung-Liang Chen and Mahanth Gowda},\n  year={2026},\n  eprint={2608.22637},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2608.22637}\n}",
     "sources": [
       "https://arxiv.org/abs/2608.22637",
@@ -188,7 +196,18 @@
     ],
     "image": "/assets/images/omnicad-overview.webp",
     "imageAlt": "Examples of industrial mechanical assemblies in the OmniCAD benchmark",
-    "imageSource": "https://www.omnieda.com/omnicad/"
+    "imageSource": "https://www.omnieda.com/omnicad/",
+    "codeLabel": "Experiment code (ZIP)",
+    "codeDescription": "Experiment runners, prediction evaluation, dataset preparation and visualization from the official release.",
+    "datasetLabel": "Dataset · request access",
+    "datasetDescription": "The OmniCAD dataset listing and access-request form.",
+    "artifacts": [
+      {
+        "label": "Sample data (ZIP)",
+        "url": "https://www.omnieda.com/omnicad/res/omnicad_samples.zip",
+        "description": "Sample assemblies supplied by the project."
+      }
+    ]
   },
   {
     "slug": "omnimech",
@@ -225,14 +244,24 @@
     "project": "https://omnimech.dev/",
     "paper": "https://arxiv.org/abs/2608.05539",
     "pdf": "https://arxiv.org/pdf/2608.05539",
-    "code": null,
+    "code": "https://omnimech.dev/res/omnimech_code.zip",
     "dataset": "https://huggingface.co/datasets/OmniEDA/OmniMech",
     "bibtex": "@misc{omnimech2026,\n  title={OmniMech: All-in-one Multimodal Mechanical Benchmark for 3D Reconstruction},\n  author={Taiting Lu and Runze Liu and Ziwei Dong and Sisong Bei and Jingying Zeng and Mingjia Wang and Zhenghao Li and Kaiyuan Lin and Yi-Shan Wu and Yangshoudu Zheng and Hongxing Pan and Kai Zhang and Guoliang Shi and Ling Ma and Yifan Yang and Jiaying Lu and Qi He and Sung-Liang Chen and Yi-Chao Chen and Yincheng Jin and Mahanth Gowda},\n  year={2026},\n  eprint={2608.05539},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2608.05539}\n}",
     "sources": [
       "https://arxiv.org/abs/2608.05539",
       "https://omnimech.dev/"
     ],
-    "datasetLabel": "5K dataset · request access"
+    "datasetLabel": "5K dataset · request access",
+    "codeLabel": "Experiment code (ZIP)",
+    "codeDescription": "CAD conversion, rendering, model-querying and geometric-evaluation scripts from the official release.",
+    "datasetDescription": "Public description and access request for the 5K release.",
+    "artifacts": [
+      {
+        "label": "Sample data (ZIP)",
+        "url": "https://omnimech.dev/res/omnimech_samples.zip",
+        "description": "Sample geometry and drawing data supplied by the project."
+      }
+    ]
   },
   {
     "slug": "omnirouting",
@@ -269,12 +298,23 @@
     "project": "https://www.omnieda.com/routing/",
     "paper": "https://arxiv.org/abs/2608.04434",
     "pdf": "https://arxiv.org/pdf/2608.04434",
-    "code": null,
-    "dataset": null,
+    "code": "https://drive.google.com/file/d/1FtoFcszuL10ngoBfbJ0b2aBfy9Yt_lto/view?usp=sharing",
+    "dataset": "https://huggingface.co/datasets/OmniEDA/OmniRouting",
     "bibtex": "@misc{omnirouting2026,\n  title={OmniRouting: A Semantic-Coupled Multimodal Benchmark for Constraint-Aware Spatial Reasoning in PCB Routing},\n  author={Taiting Lu and Kaiyuan Lin and Ziwei Dong and Sisong Bei and Haolin Ye and Yuxin Tian and Runze Liu and Mingjia Wang and Jingying Zeng and Hongxing Pan and Kai Zhang and Haoyu Wang and Guoliang Shi and Ling Ma and Yifan Yang and Jiaying Lu and Qi He and Yi-Chao Chen and Sung-Liang Chen and Yincheng Jin and Mahanth Gowda},\n  year={2026},\n  eprint={2608.04434},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2608.04434}\n}",
     "sources": [
       "https://arxiv.org/abs/2608.04434",
       "https://www.omnieda.com/routing/"
+    ],
+    "codeLabel": "Visualization code",
+    "codeDescription": "The project’s graph-to-image renderer.",
+    "datasetLabel": "Dataset information · request access",
+    "datasetDescription": "Dataset documentation and access-request form.",
+    "artifacts": [
+      {
+        "label": "Sample board inputs",
+        "url": "https://drive.google.com/file/d/1ECPGYEQNGtf1Y6FA5otz73DyYL_N20Rb/view?usp=sharing",
+        "description": "The project’s five-board experimental input archive."
+      }
     ]
   },
   {
@@ -308,7 +348,10 @@
       "https://agent-ccpo.github.io/",
       "https://github.com/phai-lab/CCPO"
     ],
-    "visual": "ccpo"
+    "visual": "ccpo",
+    "codeLabel": "Code & tests",
+    "codeDescription": "Credit calculation, context features, the verl-agent adapter and unit tests.",
+    "artifacts": []
   },
   {
     "slug": "viewnext",
@@ -342,7 +385,21 @@
       "https://phai-lab.github.io/ViewNext/",
       "https://github.com/phai-lab/ViewNext"
     ],
-    "visual": "views"
+    "visual": "views",
+    "codeLabel": "Inference code",
+    "codeDescription": "Inference implementation, setup instructions and CPU tests.",
+    "artifacts": [
+      {
+        "label": "Model adapters",
+        "url": "https://huggingface.co/Journey9ni/ViewNeXt",
+        "description": "Standard and six-step model adapters. A separate MiniMax base model is required."
+      },
+      {
+        "label": "Interactive demo",
+        "url": "https://huggingface.co/spaces/Journey9ni/ViewNeXt",
+        "description": "The project’s hosted view-synthesis demo."
+      }
+    ]
   },
   {
     "slug": "rac",
@@ -373,6 +430,15 @@
     "sources": [
       "https://arxiv.org/abs/2603.05925",
       "https://world-snapshot.github.io/RAC/"
+    ],
+    "codeLabel": "Prototype code",
+    "codeDescription": "Initial nano proof-of-concept implementation.",
+    "artifacts": [
+      {
+        "label": "Evaluation protocol & scripts",
+        "url": "https://github.com/World-Snapshot/RAC/tree/main/evaluation",
+        "description": "Evaluation adapters, metric scripts, protocol and experiment configurations."
+      }
     ]
   },
   {
@@ -442,7 +508,19 @@
         "The evaluated single-agent implementations match homogeneous workflow performance with an efficiency advantage; automated workflow optimization preserves this strong baseline."
       ],
       "scope": "The shared-model construction does not establish equivalence to genuinely heterogeneous systems."
-    }
+    },
+    "artifacts": [
+      {
+        "label": "Published prompts",
+        "url": "https://arxiv.org/html/2601.12307v1#A1.SS5",
+        "description": "Designer and critic system prompts included in Appendix A.5."
+      },
+      {
+        "label": "Benchmark setup",
+        "url": "https://arxiv.org/html/2601.12307v1#A1.SS7",
+        "description": "Dataset descriptions and experimental setup in Appendix A.7."
+      }
+    ]
   },
   {
     "slug": "estimated-dynamic-equilibrium",
@@ -461,7 +539,7 @@
     "project": null,
     "paper": "https://arxiv.org/abs/2605.15472",
     "pdf": "https://arxiv.org/pdf/2605.15472",
-    "code": "https://github.com/sibmike/dynamic-disequilibrium",
+    "code": "https://github.com/sibmike/dynamic-disequilibrium/tree/main/python_simulation",
     "dataset": null,
     "bibtex": "@misc{estimateddynamicequilibrium2026,\n  title={Estimated Dynamic Equilibrium Model: Supply and Demand as a Sample Path of a Stochastic Process},\n  author={Mikhail L. Arbuzov and Sisong Bei and Alexey Shvets},\n  year={2026},\n  eprint={2605.15472},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2605.15472}\n}",
     "sources": [
@@ -504,7 +582,21 @@
         "The model separates zero-mean estimation errors from the directional effects introduced by selection and feedback."
       ],
       "scope": "The work develops a theoretical and simulated mechanism, not a validated forecasting system."
-    }
+    },
+    "codeLabel": "Simulation code",
+    "codeDescription": "Python/Mesa market model, install instructions, tests and MIT code license.",
+    "artifacts": [
+      {
+        "label": "Experiment scripts",
+        "url": "https://github.com/sibmike/dynamic-disequilibrium/tree/main/python_simulation/experiments",
+        "description": "Nine figure-generating experiments, including the bubble, balancer sweep, growing-error and sensitivity cases."
+      },
+      {
+        "label": "Figures and run summaries",
+        "url": "https://github.com/sibmike/dynamic-disequilibrium/tree/main/paper/figures",
+        "description": "Committed PDF/PNG figures and nine small Markdown run summaries."
+      }
+    ]
   },
   {
     "slug": "context-compression-is-not-one-thing",
@@ -556,12 +648,21 @@
     "project": "https://telegrapher.ai/research/telegraph-english/",
     "paper": "https://arxiv.org/abs/2605.04426",
     "pdf": "https://arxiv.org/pdf/2605.04426",
-    "code": null,
+    "code": "https://github.com/sibmike/telegrapher/tree/main/code",
     "dataset": null,
     "bibtex": "@misc{telegraphenglish2026,\n  title={Telegraph English: Semantic Prompt Compression via Structured Symbolic Rewriting},\n  author={Mikhail L. Arbuzov and Sisong Bei and Ziwei Dong and Dmitri Kalaev and Alexey A. Shvets},\n  year={2026},\n  eprint={2605.04426},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2605.04426}\n}",
     "sources": [
       "https://arxiv.org/abs/2605.04426",
       "https://telegrapher.ai/research/telegraph-english/"
+    ],
+    "codeLabel": "Code & grammar",
+    "codeDescription": "Compression CLI, canonical grammar and evaluation utilities for the original Telegraph English study.",
+    "artifacts": [
+      {
+        "label": "Benchmark & results",
+        "url": "https://github.com/sibmike/telegrapher/tree/main/benchmark",
+        "description": "QA datasets, prompts, evaluation harness and saved CSV results for the original study."
+      }
     ]
   },
   {
@@ -590,6 +691,13 @@
     "sources": [
       "https://arxiv.org/abs/2605.30628",
       "https://telegrapher.ai/research/architecture-of-errors/"
+    ],
+    "artifacts": [
+      {
+        "label": "Proof & manuscript source",
+        "url": "https://arxiv.org/src/2605.30628v1",
+        "description": "TeX source and bibliography for the linked arXiv version of the paper."
+      }
     ]
   },
   {
@@ -611,13 +719,16 @@
     "project": "https://telegrapher.ai/research/beyond-exponential-decay/",
     "paper": "https://arxiv.org/abs/2505.24187",
     "pdf": "https://arxiv.org/pdf/2505.24187",
-    "code": null,
+    "code": "https://github.com/sibmike/telegrapher/blob/main/arxiv/beyond%20exponential%20decay/figures/make_fig1_data.py",
     "dataset": null,
     "bibtex": "@misc{beyondexponentialdecay2025,\n  title={Beyond Exponential Decay: Rethinking Error Accumulation in Large Language Models},\n  author={Mikhail L. Arbuzov and Sisong Bei and Ziwei Dong and Dmitri Kalaev and Alexey A. Shvets},\n  year={2025},\n  eprint={2505.24187},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2505.24187}\n}",
     "sources": [
       "https://arxiv.org/abs/2505.24187",
       "https://telegrapher.ai/research/beyond-exponential-decay/"
-    ]
+    ],
+    "codeLabel": "Illustrative figure-data script",
+    "codeDescription": "Generate the illustrative decay-regime data used by the paper’s figure.",
+    "artifacts": []
   },
   {
     "slug": "clarify-then-focus",
@@ -707,7 +818,14 @@
         "In the modeled setting, selective allocation of full reads improves the efficiency–selection trade-off."
       ],
       "scope": "The reported improvements are simulation results and depend on screening, ranking and reviewer assumptions."
-    }
+    },
+    "artifacts": [
+      {
+        "label": "Simulation specification",
+        "url": "https://arxiv.org/html/2611.01076v1#A1.SS0.SSS0.Px9",
+        "description": "The paper's simulation procedure and settings, in Appendix A."
+      }
+    ]
   },
   {
     "slug": "iclr-acceptance",
@@ -767,7 +885,29 @@
         "The analysis associates a more crowded acceptance boundary with greater selection uncertainty and increasing expert effort."
       ],
       "scope": "The model describes consensus in reviewer ratings, not an independent measurement of scientific truth; the latest cycle is a first-round snapshot."
-    }
+    },
+    "artifacts": [
+      {
+        "label": "Data sources and snapshot guide",
+        "url": "https://arxiv.org/html/2611.40199v1#Ax2",
+        "description": "Appendix B identifies the source and snapshot used for each cycle."
+      },
+      {
+        "label": "ICLR 2023 source data",
+        "url": "https://github.com/fedebotu/ICLR2023-OpenReviewData",
+        "description": "Original OpenReview crawl and its data-download link; distinct from the paper's later analysis."
+      },
+      {
+        "label": "ICLR 2024–2025 rating changes",
+        "url": "https://github.com/papercopilot/iclr-insights/tree/main/dataset",
+        "description": "Paper Copilot's paired initial/final rating archive, cited by the paper."
+      },
+      {
+        "label": "Paper Copilot paper lists",
+        "url": "https://github.com/papercopilot/paperlists",
+        "description": "Cited conference paper-list records; consult Appendix B for the paper's exact snapshots and use."
+      }
+    ]
   },
   {
     "slug": "frontier-and-localhost",
@@ -794,6 +934,13 @@
     "sources": [
       "https://telegrapher.ai/research/",
       "https://telegrapher.ai/"
+    ],
+    "artifacts": [
+      {
+        "label": "Extended survey corpus",
+        "url": "https://github.com/sibmike/telegrapher/tree/main/arxiv/frontier_and_localhost/supplementary",
+        "description": "Corpus records, coding notes and scores accompanying the extended survey manuscript."
+      }
     ]
   },
   {
@@ -816,12 +963,21 @@
     "project": "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/",
     "paper": "https://telegrapher.ai/papers/what-survives-learned-symbolic-compression/what-survives-learned-symbolic-compression.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/what-survives-learned-symbolic-compression",
     "dataset": null,
     "bibtex": "@misc{whatsurviveslearnedsymboliccompression2026,\n  title={What Survives Learned Symbolic Compression?},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Dmitri Kalaev and Yanxin Zhang and Alexey Shvets},\n  year={2026},\n  url={https://telegrapher.ai/papers/what-survives-learned-symbolic-compression/what-survives-learned-symbolic-compression.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/",
       "https://telegrapher.ai/research/what-survives-learned-symbolic-compression/read/"
+    ],
+    "codeLabel": "Reference methods",
+    "codeDescription": "Affine closure, codec decoders, controlled worlds and target construction, with offline examples.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/what-survives-learned-symbolic-compression.zip",
+        "description": "Reference methods, constructed oracle fixtures, saved measurements and three figure renderers."
+      }
     ]
   },
   {
@@ -845,7 +1001,7 @@
     "project": "https://telegrapher.ai/research/relational-context-compression/",
     "paper": "https://telegrapher.ai/papers/relational-context-compression/relational-context-compression.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/relational-context-compression",
     "dataset": null,
     "bibtex": "@misc{relationalcontextcompression2026,\n  title={Evaluating Relational Context Compression at Realized Token Budgets},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Yan Han and Dmitri Kalaev and Yanxin Zhang and Alexey Shvets},\n  year={2026},\n  url={https://telegrapher.ai/papers/relational-context-compression/relational-context-compression.pdf}\n}",
     "sources": [
@@ -855,7 +1011,16 @@
     "relatedVersion": {
       "slug": "context-compression-is-not-one-thing",
       "label": "Earlier work: Context Compression Is Not One Thing"
-    }
+    },
+    "codeLabel": "Scoring & figure code",
+    "codeDescription": "The study’s modified answer scorer and portable figure renderer.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/relational-context-compression.zip",
+        "description": "Saved frontier and budget data, scoring examples, and three reproducible figure displays."
+      }
+    ]
   },
   {
     "slug": "ripplekb",
@@ -876,13 +1041,22 @@
     "project": "https://telegrapher.ai/research/ripplekb/",
     "paper": "https://telegrapher.ai/papers/ripplekb/ripplekb.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/ripplekb",
     "dataset": null,
     "bibtex": "@misc{ripplekb2026,\n  title={RippleKB: Finding What an Edit Changes Across Linked Documents},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Alexey Shvets and Dmitri Kalaev},\n  year={2026},\n  url={https://telegrapher.ai/papers/ripplekb/ripplekb.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/ripplekb/"
     ],
-    "visual": "ripple"
+    "visual": "ripple",
+    "codeLabel": "Figure code",
+    "codeDescription": "Render the paper’s three figures from saved aggregate inputs.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/ripplekb.zip",
+        "description": "Primary and secondary aggregate results, construction-control summaries and figure code."
+      }
+    ]
   },
   {
     "slug": "telegraph-reasoning",
@@ -931,11 +1105,20 @@
     "project": "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/",
     "paper": "https://telegrapher.ai/papers/answer-accuracy-and-trace-verifiability/answer-accuracy-and-trace-verifiability.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/answer-accuracy-and-trace-verifiability",
     "dataset": null,
     "bibtex": "@misc{answeraccuracyandtraceverifiability2026,\n  title={Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Yan Han and Dmitri Kalaev and Yanxin Zhang and Alexey Shvets},\n  year={2026},\n  url={https://telegrapher.ai/papers/answer-accuracy-and-trace-verifiability/answer-accuracy-and-trace-verifiability.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/answer-accuracy-and-trace-verifiability/"
+    ],
+    "codeLabel": "Checker code",
+    "codeDescription": "Original v1/v1.1 trace checkers and constructed local examples.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/answer-accuracy-and-trace-verifiability.zip",
+        "description": "Saved aggregate measurements and five figure renderers; includes the checker examples."
+      }
     ]
   },
   {

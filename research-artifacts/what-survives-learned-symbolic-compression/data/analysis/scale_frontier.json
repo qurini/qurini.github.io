@@ -1,0 +1,176 @@
+{
+  "adjacent_differences": [
+    {
+      "ci_lower": 0.002576956900642726,
+      "ci_upper": 0.0038104838818473954,
+      "label": "EleutherAI/pythia-160m-minus-EleutherAI/pythia-70m",
+      "point_estimate": 0.003188593934961856
+    },
+    {
+      "ci_lower": 0.6352509850433915,
+      "ci_upper": 0.6564637610200103,
+      "label": "EleutherAI/pythia-410m-minus-EleutherAI/pythia-160m",
+      "point_estimate": 0.6459014555422541
+    },
+    {
+      "ci_lower": 0.01469415627034125,
+      "ci_upper": 0.020633261602628336,
+      "label": "EleutherAI/pythia-1b-minus-EleutherAI/pythia-410m",
+      "point_estimate": 0.017516545082086443
+    },
+    {
+      "ci_lower": -0.004599058404320006,
+      "ci_upper": -0.0021190922823030225,
+      "label": "EleutherAI/pythia-1.4b-minus-EleutherAI/pythia-1b",
+      "point_estimate": -0.003289162416732716
+    },
+    {
+      "ci_lower": 0.002119092282303023,
+      "ci_upper": 0.004599058404320006,
+      "label": "EleutherAI/pythia-2.8b-minus-EleutherAI/pythia-1.4b",
+      "point_estimate": 0.003289162416732716
+    }
+  ],
+  "axis": "bytes",
+  "breakpoint": {
+    "breakpoint_model_id": null,
+    "eligible_models": [],
+    "equivalence_margin": 0.02,
+    "reference_model_id": "EleutherAI/pythia-2.8b",
+    "status": "NO_BREAKPOINT_IN_RANGE"
+  },
+  "comparisons_to_reference": [
+    {
+      "auc_ci_lower": -0.6782241549793866,
+      "auc_ci_upper": -0.6548516079746453,
+      "auc_difference": -0.6666065945593025,
+      "declared_parameters": 70000000,
+      "linter_valid_rate_difference": -0.02927083333333333,
+      "model_id": "EleutherAI/pythia-70m"
+    },
+    {
+      "auc_ci_lower": -0.6749685444058766,
+      "auc_ci_upper": -0.65164441601713,
+      "auc_difference": -0.6634180006243405,
+      "declared_parameters": 160000000,
+      "linter_valid_rate_difference": 0.029479166666666667,
+      "model_id": "EleutherAI/pythia-160m"
+    },
+    {
+      "auc_ci_lower": -0.020633261602628336,
+      "auc_ci_upper": -0.014694156270341251,
+      "auc_difference": -0.017516545082086443,
+      "declared_parameters": 410000000,
+      "linter_valid_rate_difference": -0.08385416666666666,
+      "model_id": "EleutherAI/pythia-410m"
+    },
+    {
+      "auc_ci_lower": 0.0,
+      "auc_ci_upper": 0.0,
+      "auc_difference": 0.0,
+      "declared_parameters": 1000000000,
+      "linter_valid_rate_difference": -0.04885416666666664,
+      "model_id": "EleutherAI/pythia-1b"
+    },
+    {
+      "auc_ci_lower": -0.004599058404320006,
+      "auc_ci_upper": -0.0021190922823030225,
+      "auc_difference": -0.003289162416732716,
+      "declared_parameters": 1400000000,
+      "linter_valid_rate_difference": -0.042083333333333334,
+      "model_id": "EleutherAI/pythia-1.4b"
+    }
+  ],
+  "models_present": [
+    "EleutherAI/pythia-70m",
+    "EleutherAI/pythia-160m",
+    "EleutherAI/pythia-410m",
+    "EleutherAI/pythia-1b",
+    "EleutherAI/pythia-1.4b",
+    "EleutherAI/pythia-2.8b"
+  ],
+  "nonmonotonicity": {
+    "criterion": "upper_95ci_larger_minus_smaller_below_negative_margin",
+    "failed_adjacent_comparisons": [],
+    "margin": 0.02,
+    "materially_nonmonotone": false
+  },
+  "producer": "scale_frontier",
+  "schema_version": "1.0",
+  "scientific_claim_use": true,
+  "scope": "REPORT",
+  "seed_auc_table": {
+    "EleutherAI/pythia-1.4b": {
+      "log10_parameters": null,
+      "mean_auc": 0.6682382591454156,
+      "seed_auc": {
+        "A": 0.6658343982083171,
+        "B": 0.671524814272423,
+        "C": 0.6673555649555066
+      }
+    },
+    "EleutherAI/pythia-160m": {
+      "log10_parameters": null,
+      "mean_auc": 0.008109420937807593,
+      "seed_auc": {
+        "A": 0.004979602002986305,
+        "B": 0.012983436453079913,
+        "C": 0.0063652243573565585
+      }
+    },
+    "EleutherAI/pythia-1b": {
+      "log10_parameters": null,
+      "mean_auc": 0.6715274215621484,
+      "seed_auc": {
+        "A": 0.6715274215621484,
+        "B": 0.6715274215621484,
+        "C": 0.6715274215621484
+      }
+    },
+    "EleutherAI/pythia-2.8b": {
+      "log10_parameters": null,
+      "mean_auc": 0.6715274215621484,
+      "seed_auc": {
+        "A": 0.6715274215621484,
+        "B": 0.6715274215621484,
+        "C": 0.6715274215621484
+      }
+    },
+    "EleutherAI/pythia-410m": {
+      "log10_parameters": null,
+      "mean_auc": 0.6540108764800618,
+      "seed_auc": {
+        "A": 0.6359756272560659,
+        "B": 0.6616823058550553,
+        "C": 0.6643746963290642
+      }
+    },
+    "EleutherAI/pythia-70m": {
+      "log10_parameters": null,
+      "mean_auc": 0.0049208270028457375,
+      "seed_auc": {
+        "A": 0.004257076482820218,
+        "B": 0.007485683480578365,
+        "C": 0.00301972104513863
+      }
+    },
+    "Qwen/Qwen3-0.6B-Base": {
+      "log10_parameters": null,
+      "mean_auc": 0.5864339546566667,
+      "seed_auc": {
+        "A": 0.5868858714407077,
+        "B": 0.5864752805835824,
+        "C": 0.58594071194571
+      }
+    },
+    "Qwen/Qwen3-1.7B-Base": {
+      "log10_parameters": null,
+      "mean_auc": 0.5867143799465792,
+      "seed_auc": {
+        "A": 0.5865595252868615,
+        "B": 0.5867362046506299,
+        "C": 0.5868474099022462
+      }
+    }
+  }
+}

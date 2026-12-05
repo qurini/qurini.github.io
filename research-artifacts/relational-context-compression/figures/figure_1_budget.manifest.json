@@ -1,0 +1,193 @@
+{
+  "name": "figure_1_budget",
+  "width_inches": 5.39,
+  "height_inches": 3.5972222222222223,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9,
+  "maximum_font_pt": 10.5,
+  "source_fields": [
+    "requested_lengths_{gpt56sol,sonnet5}.json:per_requested_ratio.*.realized_over_full_nl.{median,p10,p90,n}",
+    "Public paper Figure 1 and Section 3.4: closure count 33 of 9,600"
+  ],
+  "caption": "Do requested budgets predict realized lengths? Among parsed outputs, medians and 10th\u201390th percentiles exceed the identity line on the Qwen tokenizer; 33 of all 9,600 cells close within 98\u2013100% of target.",
+  "caption_words": 31,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "Realized token ratio",
+      30,
+      244,
+      86.1,
+      10
+    ],
+    [
+      "GPT-5.6 Sol",
+      69.579,
+      225,
+      54.841,
+      10.5
+    ],
+    [
+      "0.2",
+      13.75,
+      73.4,
+      11.25,
+      9
+    ],
+    [
+      "0.5",
+      13.75,
+      110.218,
+      11.25,
+      9
+    ],
+    [
+      "0.8",
+      13.75,
+      147.036,
+      11.25,
+      9
+    ],
+    [
+      "1.1",
+      13.75,
+      183.855,
+      11.25,
+      9
+    ],
+    [
+      "0.25",
+      30.301,
+      63,
+      15.75,
+      9
+    ],
+    [
+      "0.4",
+      73.434,
+      63,
+      11.25,
+      9
+    ],
+    [
+      "0.55",
+      112.066,
+      63,
+      15.75,
+      9
+    ],
+    [
+      "0.7",
+      155.199,
+      63,
+      11.25,
+      9
+    ],
+    [
+      "Requested token ratio",
+      60.255,
+      49,
+      78.489,
+      9
+    ],
+    [
+      "Parsed n: 1184, 1198, 1200, 1200",
+      30,
+      34,
+      120.996,
+      9
+    ],
+    [
+      "Sonnet 5",
+      273.601,
+      225,
+      38.797,
+      10.5
+    ],
+    [
+      "0.2",
+      209.75,
+      73.4,
+      11.25,
+      9
+    ],
+    [
+      "0.5",
+      209.75,
+      110.218,
+      11.25,
+      9
+    ],
+    [
+      "0.8",
+      209.75,
+      147.036,
+      11.25,
+      9
+    ],
+    [
+      "1.1",
+      209.75,
+      183.855,
+      11.25,
+      9
+    ],
+    [
+      "0.25",
+      226.301,
+      63,
+      15.75,
+      9
+    ],
+    [
+      "0.4",
+      269.434,
+      63,
+      11.25,
+      9
+    ],
+    [
+      "0.55",
+      308.066,
+      63,
+      15.75,
+      9
+    ],
+    [
+      "0.7",
+      351.199,
+      63,
+      11.25,
+      9
+    ],
+    [
+      "Requested token ratio",
+      256.255,
+      49,
+      78.489,
+      9
+    ],
+    [
+      "Parsed n: 1200, 1198, 1200, 1198",
+      226,
+      34,
+      120.996,
+      9
+    ],
+    [
+      "identity",
+      51,
+      12,
+      27.504,
+      9
+    ],
+    [
+      "Last parsed outputs; bars show 10th\u201390th percentiles.",
+      109,
+      12,
+      193.23,
+      9
+    ]
+  ],
+  "metadata_dates_removed": true
+}

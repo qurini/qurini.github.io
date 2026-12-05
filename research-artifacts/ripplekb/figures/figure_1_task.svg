@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="3.7500in" viewBox="0 0 388.08 270">
+<rect width="100%" height="100%" fill="white"/>
+<text x="5.000" y="15.000" font-family="Times New Roman, serif" font-size="10.5" font-weight="bold" fill="#242424" text-anchor="start">An edit propagates through linked statements</text>
+<text x="5.000" y="30.000" font-family="Times New Roman, serif" font-size="9.5" font-weight="bold" fill="#75507B" text-anchor="start">Edit record: A: n → n + δ</text>
+<text x="143.000" y="30.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">n, m, q are fixed pre-edit values; δ &gt; 0.</text>
+<text x="5.000" y="44.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Assume n + m &lt; q ≤ n + δ + m so the comparison changes.</text>
+<rect x="5.000" y="55.000" width="118.000" height="64.000" fill="#F5F1F5" stroke="none" stroke-width="0.6"/>
+<line x1="5.000" y1="55.000" x2="123.000" y2="55.000" stroke="#75507B" stroke-width="1.5"/>
+<text x="10.000" y="69.000" font-family="Times New Roman, serif" font-size="9.6" font-weight="bold" fill="#242424" text-anchor="start">Source unit A</text>
+<text x="10.000" y="84.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">North stores n crates.</text>
+<text x="10.000" y="111.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="bold" fill="#B65D20" text-anchor="start">After: n + δ</text>
+<rect x="135.000" y="55.000" width="118.000" height="64.000" fill="#F5F1F5" stroke="none" stroke-width="0.6"/>
+<line x1="135.000" y1="55.000" x2="253.000" y2="55.000" stroke="#75507B" stroke-width="1.5"/>
+<text x="140.000" y="69.000" font-family="Times New Roman, serif" font-size="9.6" font-weight="bold" fill="#242424" text-anchor="start">Derived total B</text>
+<text x="140.000" y="84.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Combined stock is</text>
+<text x="140.000" y="95.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">n + m crates.</text>
+<text x="140.000" y="111.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="bold" fill="#B65D20" text-anchor="start">After: n + δ + m</text>
+<rect x="265.000" y="55.000" width="118.000" height="64.000" fill="#F5F1F5" stroke="none" stroke-width="0.6"/>
+<line x1="265.000" y1="55.000" x2="383.000" y2="55.000" stroke="#75507B" stroke-width="1.5"/>
+<text x="270.000" y="69.000" font-family="Times New Roman, serif" font-size="9.6" font-weight="bold" fill="#242424" text-anchor="start">Comparison C</text>
+<text x="270.000" y="84.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Combined stock is</text>
+<text x="270.000" y="95.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">below q crates.</text>
+<text x="270.000" y="111.000" font-family="Times New Roman, serif" font-size="9.4" font-weight="bold" fill="#B65D20" text-anchor="start">After: not below q</text>
+<line x1="123.000" y1="85.000" x2="131.000" y2="85.000" stroke="#75507B" stroke-width="0.9"/>
+<polygon points="134.000,85.000 130.000,82.000 130.000,88.000" fill="#75507B" stroke="none" stroke-width="0.8"/>
+<line x1="253.000" y1="85.000" x2="261.000" y2="85.000" stroke="#75507B" stroke-width="0.9"/>
+<polygon points="264.000,85.000 260.000,82.000 260.000,88.000" fill="#75507B" stroke="none" stroke-width="0.8"/>
+<text x="5.000" y="132.000" font-family="Times New Roman, serif" font-size="9.3" font-weight="normal" fill="#242424" text-anchor="start">Rules: total = North + South; comparison = (total &lt; q).</text>
+<text x="5.000" y="145.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#666666" text-anchor="start">Unchanged: D  South stores m crates.    E  North opens at dawn.</text>
+<line x1="5.000" y1="152.000" x2="383.000" y2="152.000" stroke="#DCD8DC" stroke-width="0.7"/>
+<text x="5.000" y="166.000" font-family="Times New Roman, serif" font-size="9.7" font-weight="bold" fill="#242424" text-anchor="start">Illustrative ranking</text>
+<text x="236.000" y="166.000" font-family="Times New Roman, serif" font-size="9.7" font-weight="bold" fill="#242424" text-anchor="start">Coverage and copying differ</text>
+<text x="5.000" y="180.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="start">A  North stores n crates.</text>
+<text x="5.000" y="192.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="start">B  Combined stock is n + m crates.</text>
+<text x="5.000" y="204.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#666666" text-anchor="start">… other unchanged units …</text>
+<line x1="5.000" y1="214.000" x2="220.000" y2="214.000" stroke="#666666" stroke-width="0.65" stroke-dasharray="3,2"/>
+<text x="110.000" y="223.000" font-family="Times New Roman, serif" font-size="9.0" font-weight="normal" fill="#666666" text-anchor="middle">scorer&#x27;s top K cutoff</text>
+<text x="5.000" y="235.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#242424" text-anchor="start">C  Combined stock is below q crates.</text>
+<text x="236.000" y="180.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#242424" text-anchor="start">A and B are copied exactly.</text>
+<text x="236.000" y="195.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#B65D20" text-anchor="start">C falls below the cutoff.</text>
+<text x="236.000" y="213.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#242424" text-anchor="start">Full coverage needs A, B, C;</text>
+<text x="236.000" y="226.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#242424" text-anchor="start">returned words stay unchanged.</text>
+<line x1="5.000" y1="242.000" x2="383.000" y2="242.000" stroke="#DCD8DC" stroke-width="0.7"/>
+<text x="5.000" y="255.000" font-family="Times New Roman, serif" font-size="9.2" font-weight="normal" fill="#242424" text-anchor="start">G = {A, B, C}; K = min(|U|, 2|G|). The edit record is excluded.</text>
+<text x="5.000" y="268.000" font-family="Times New Roman, serif" font-size="9.1" font-weight="normal" fill="#666666" text-anchor="start">Conceptual example; lists are abbreviated and the ranking is illustrative.</text>
+</svg>

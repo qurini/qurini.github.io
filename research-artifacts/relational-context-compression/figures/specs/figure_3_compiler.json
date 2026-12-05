@@ -1,0 +1,49 @@
+{
+  "type": "requested-grid accuracy curves and procedural stage schematic",
+  "data": {
+    "item1": {
+      "comparator_aucs": {
+        "longllmlingua": "0.3936313191501773"
+      },
+      "comparator_curves": {
+        "longllmlingua": {
+          "0.25": "0.30441794634607955",
+          "0.4": "0.3759438804944934",
+          "0.55": "0.429620412689386",
+          "0.7": "0.4462413821872254"
+        }
+      },
+      "delta_ci95": [
+        "-0.34884702894452824",
+        "-0.30726434691774845"
+      ],
+      "delta_point": "-0.3277910233529865",
+      "draws": 10000,
+      "pass": false,
+      "seed": 0,
+      "te_cache_auc": "0.06584029579719082",
+      "te_cache_curve": {
+        "0.25": "0.04732947789493272",
+        "0.4": "0.06862942679618882",
+        "0.55": "0.07005855517268561",
+        "0.7": "0.07033633295046339"
+      }
+    }
+  },
+  "x_axis": "requested_ratio; fixed registered grid; AUC divided by grid width",
+  "y_axis": "equal-weighted modified token-overlap F1 across datasets and consumers",
+  "comparator": "LongLLMLingua (budget-targeted); realized matching not asserted",
+  "schematic": {
+    "stages": [
+      "Source units",
+      "Open compiler plan",
+      "Fixed-content serializer",
+      "Consumer answers"
+    ],
+    "plan_allowance": "determined by source unit count and character length",
+    "text_ceiling": "requested consumer-token budget applied after plan construction",
+    "rendering": "longest fitting fixed-content variant; reject if none fits",
+    "meaning": "recorded procedural structure, not a causal decomposition of the score gap"
+  },
+  "failure_scope": "construction-failure, invalid, refusal and over-context cells score F1=0; QASPER absent gold excluded"
+}

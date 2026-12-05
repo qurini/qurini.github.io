@@ -1,0 +1,142 @@
+{
+  "anchor": "gpt56sol",
+  "consumer": "qwen35",
+  "per_requested_ratio": {
+    "0.25": {
+      "attempt2_used": 1184,
+      "closed_98_to_100": 18,
+      "first_attempt_over_target": {
+        "basis": "first attempt that parsed / target",
+        "max": 3.412,
+        "median": 2.0316,
+        "min": 1.057,
+        "n": 1184,
+        "p10": 1.6511,
+        "p90": 2.4772
+      },
+      "n": 1200,
+      "no_parsed_attempt": 16,
+      "output_truncated_at_ceiling_attempts": 0,
+      "realized_over_full_nl": {
+        "basis": "last attempt that parsed / N[i,c]",
+        "max": 0.6082,
+        "median": 0.3648,
+        "min": 0.1729,
+        "n": 1184,
+        "p10": 0.2731,
+        "p90": 0.4341
+      },
+      "realized_over_target": {
+        "basis": "last attempt that parsed / target",
+        "max": 2.4358,
+        "median": 1.4615,
+        "min": 0.6918,
+        "n": 1184,
+        "p10": 1.0938,
+        "p90": 1.7377
+      }
+    },
+    "0.40": {
+      "attempt2_used": 1196,
+      "closed_98_to_100": 0,
+      "first_attempt_over_target": {
+        "basis": "first attempt that parsed / target",
+        "max": 2.8184,
+        "median": 1.9883,
+        "min": 1.3024,
+        "n": 1198,
+        "p10": 1.7463,
+        "p90": 2.261
+      },
+      "n": 1200,
+      "no_parsed_attempt": 2,
+      "output_truncated_at_ceiling_attempts": 0,
+      "realized_over_full_nl": {
+        "basis": "last attempt that parsed / N[i,c]",
+        "max": 0.9238,
+        "median": 0.6267,
+        "min": 0.4048,
+        "n": 1198,
+        "p10": 0.55,
+        "p90": 0.7149
+      },
+      "realized_over_target": {
+        "basis": "last attempt that parsed / target",
+        "max": 2.3099,
+        "median": 1.5674,
+        "min": 1.0152,
+        "n": 1198,
+        "p10": 1.3759,
+        "p90": 1.7893
+      }
+    },
+    "0.55": {
+      "attempt2_used": 1198,
+      "closed_98_to_100": 3,
+      "first_attempt_over_target": {
+        "basis": "first attempt that parsed / target",
+        "max": 2.4097,
+        "median": 1.7028,
+        "min": 1.1789,
+        "n": 1200,
+        "p10": 1.5088,
+        "p90": 1.9715
+      },
+      "n": 1200,
+      "no_parsed_attempt": 0,
+      "output_truncated_at_ceiling_attempts": 0,
+      "realized_over_full_nl": {
+        "basis": "last attempt that parsed / N[i,c]",
+        "max": 1.0695,
+        "median": 0.7719,
+        "min": 0.4591,
+        "n": 1200,
+        "p10": 0.6903,
+        "p90": 0.8841
+      },
+      "realized_over_target": {
+        "basis": "last attempt that parsed / target",
+        "max": 1.9467,
+        "median": 1.4044,
+        "min": 0.8348,
+        "n": 1200,
+        "p10": 1.2554,
+        "p90": 1.6087
+      }
+    },
+    "0.70": {
+      "attempt2_used": 1199,
+      "closed_98_to_100": 11,
+      "first_attempt_over_target": {
+        "basis": "first attempt that parsed / target",
+        "max": 2.233,
+        "median": 1.5008,
+        "min": 1.0,
+        "n": 1200,
+        "p10": 1.3308,
+        "p90": 1.7744
+      },
+      "n": 1200,
+      "no_parsed_attempt": 0,
+      "output_truncated_at_ceiling_attempts": 0,
+      "realized_over_full_nl": {
+        "basis": "last attempt that parsed / N[i,c]",
+        "max": 1.2326,
+        "median": 0.8643,
+        "min": 0.6759,
+        "n": 1200,
+        "p10": 0.7659,
+        "p90": 0.9833
+      },
+      "realized_over_target": {
+        "basis": "last attempt that parsed / target",
+        "max": 1.7624,
+        "median": 1.2351,
+        "min": 0.9656,
+        "n": 1200,
+        "p10": 1.0943,
+        "p90": 1.4057
+      }
+    }
+  }
+}

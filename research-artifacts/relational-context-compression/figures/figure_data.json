@@ -1,0 +1,1044 @@
+{
+  "sweeps": [
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "points": [
+        {
+          "requested_ratio": "0.25",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "0.6082",
+            "median": "0.3648",
+            "min": "0.1729",
+            "n": 1184,
+            "p10": "0.2731",
+            "p90": "0.4341"
+          },
+          "closed_98_to_100": 18,
+          "all_cells": 1200,
+          "no_parsed_attempt": 16
+        },
+        {
+          "requested_ratio": "0.40",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "0.9238",
+            "median": "0.6267",
+            "min": "0.4048",
+            "n": 1198,
+            "p10": "0.55",
+            "p90": "0.7149"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        },
+        {
+          "requested_ratio": "0.55",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.0695",
+            "median": "0.7719",
+            "min": "0.4591",
+            "n": 1200,
+            "p10": "0.6903",
+            "p90": "0.8841"
+          },
+          "closed_98_to_100": 3,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.70",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.2326",
+            "median": "0.8643",
+            "min": "0.6759",
+            "n": 1200,
+            "p10": "0.7659",
+            "p90": "0.9833"
+          },
+          "closed_98_to_100": 11,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        }
+      ]
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "points": [
+        {
+          "requested_ratio": "0.25",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.0883",
+            "median": "0.6567",
+            "min": "0.2782",
+            "n": 1200,
+            "p10": "0.5202",
+            "p90": "0.7962"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.40",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.4048",
+            "median": "0.842",
+            "min": "0.3376",
+            "n": 1198,
+            "p10": "0.7003",
+            "p90": "1.018"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        },
+        {
+          "requested_ratio": "0.55",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.432",
+            "median": "0.954",
+            "min": "0.5711",
+            "n": 1200,
+            "p10": "0.7855",
+            "p90": "1.1513"
+          },
+          "closed_98_to_100": 0,
+          "all_cells": 1200,
+          "no_parsed_attempt": 0
+        },
+        {
+          "requested_ratio": "0.70",
+          "realized_over_full_nl": {
+            "basis": "last attempt that parsed / N[i,c]",
+            "max": "1.6339",
+            "median": "1.0118",
+            "min": "0.5922",
+            "n": 1198,
+            "p10": "0.8324",
+            "p90": "1.2403"
+          },
+          "closed_98_to_100": 1,
+          "all_cells": 1200,
+          "no_parsed_attempt": 2
+        }
+      ]
+    }
+  ],
+  "frontier_pooled": [
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3338",
+      "mean_f1": "0.4153",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6060",
+      "mean_f1": "0.4326",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7562",
+      "mean_f1": "0.4535",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8452",
+      "mean_f1": "0.4598",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3566",
+      "mean_f1": "0.3760",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6462",
+      "mean_f1": "0.4272",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8031",
+      "mean_f1": "0.4427",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8952",
+      "mean_f1": "0.4416",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3496",
+      "mean_f1": "0.4266",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6339",
+      "mean_f1": "0.5217",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7880",
+      "mean_f1": "0.5284",
+      "datasets": "3"
+    },
+    {
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8805",
+      "mean_f1": "0.5507",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6512",
+      "mean_f1": "0.4558",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8677",
+      "mean_f1": "0.4761",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9894",
+      "mean_f1": "0.4769",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0671",
+      "mean_f1": "0.4842",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6708",
+      "mean_f1": "0.4484",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8849",
+      "mean_f1": "0.4558",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "1.0038",
+      "mean_f1": "0.4590",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0792",
+      "mean_f1": "0.4517",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6574",
+      "mean_f1": "0.5403",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8670",
+      "mean_f1": "0.5518",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9838",
+      "mean_f1": "0.5674",
+      "datasets": "3"
+    },
+    {
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0585",
+      "mean_f1": "0.5597",
+      "datasets": "3"
+    }
+  ],
+  "frontier_per_dataset": [
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3062",
+      "mean_f1": "0.4009"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6320",
+      "mean_f1": "0.4225"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8078",
+      "mean_f1": "0.4313"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8976",
+      "mean_f1": "0.4661"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3205",
+      "mean_f1": "0.3202"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6649",
+      "mean_f1": "0.4155"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8469",
+      "mean_f1": "0.4461"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.9392",
+      "mean_f1": "0.4445"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3148",
+      "mean_f1": "0.3891"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6548",
+      "mean_f1": "0.4858"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8351",
+      "mean_f1": "0.4927"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.9285",
+      "mean_f1": "0.5376"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6899",
+      "mean_f1": "0.4406"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.9675",
+      "mean_f1": "0.4664"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "1.1025",
+      "mean_f1": "0.4463"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.2052",
+      "mean_f1": "0.4778"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.7042",
+      "mean_f1": "0.4530"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.9783",
+      "mean_f1": "0.4878"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "1.1090",
+      "mean_f1": "0.4535"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.2085",
+      "mean_f1": "0.4559"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6925",
+      "mean_f1": "0.4968"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.9593",
+      "mean_f1": "0.4981"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "1.0868",
+      "mean_f1": "0.5237"
+    },
+    {
+      "dataset": "2wiki",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.1850",
+      "mean_f1": "0.5182"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3288",
+      "mean_f1": "0.6010"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.5933",
+      "mean_f1": "0.6216"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7423",
+      "mean_f1": "0.6555"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8389",
+      "mean_f1": "0.6543"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3526",
+      "mean_f1": "0.5718"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6347",
+      "mean_f1": "0.6283"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7914",
+      "mean_f1": "0.6266"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8921",
+      "mean_f1": "0.6364"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3466",
+      "mean_f1": "0.5345"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6231",
+      "mean_f1": "0.6539"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7755",
+      "mean_f1": "0.6740"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8774",
+      "mean_f1": "0.6828"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6179",
+      "mean_f1": "0.6315"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8347",
+      "mean_f1": "0.6622"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9774",
+      "mean_f1": "0.6762"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0559",
+      "mean_f1": "0.6726"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6385",
+      "mean_f1": "0.6334"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8541",
+      "mean_f1": "0.6175"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9946",
+      "mean_f1": "0.6738"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0714",
+      "mean_f1": "0.6345"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6265",
+      "mean_f1": "0.6726"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8387",
+      "mean_f1": "0.6896"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9772",
+      "mean_f1": "0.7113"
+    },
+    {
+      "dataset": "hotpotqa",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "1.0531",
+      "mean_f1": "0.6977"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3666",
+      "mean_f1": "0.2440"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.5927",
+      "mean_f1": "0.2536"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7185",
+      "mean_f1": "0.2736"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.7991",
+      "mean_f1": "0.2591"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3968",
+      "mean_f1": "0.2361"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6389",
+      "mean_f1": "0.2378"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7711",
+      "mean_f1": "0.2553"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8541",
+      "mean_f1": "0.2438"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.3873",
+      "mean_f1": "0.3563"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.6238",
+      "mean_f1": "0.4253"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.7536",
+      "mean_f1": "0.4184"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "gpt56sol",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.8356",
+      "mean_f1": "0.4318"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6459",
+      "mean_f1": "0.2954"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8008",
+      "mean_f1": "0.2995"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8883",
+      "mean_f1": "0.3081"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "llama31",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.9401",
+      "mean_f1": "0.3021"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6697",
+      "mean_f1": "0.2590"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8223",
+      "mean_f1": "0.2621"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.9078",
+      "mean_f1": "0.2496"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "mistral7",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.9577",
+      "mean_f1": "0.2647"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.25",
+      "mean_realized_ratio": "0.6533",
+      "mean_f1": "0.4515"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.4",
+      "mean_realized_ratio": "0.8031",
+      "mean_f1": "0.4677"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.55",
+      "mean_realized_ratio": "0.8876",
+      "mean_f1": "0.4673"
+    },
+    {
+      "dataset": "musique",
+      "anchor": "sonnet5",
+      "consumer": "qwen35",
+      "method": "te_neutral",
+      "requested_ratio": "0.7",
+      "mean_realized_ratio": "0.9372",
+      "mean_f1": "0.4633"
+    }
+  ],
+  "frontier_notes": {
+    "construction_failure_cells_imputed_at_requested_position": 66,
+    "x_axis": "realized ratio = realized_tokens / full-NL tokens under the consumer's tokenizer",
+    "closure_98_to_100_cells": "33 / 9,600; public paper Figure 1 and Section 3.4"
+  },
+  "compiler_item1": {
+    "comparator_aucs": {
+      "longllmlingua": "0.3936313191501773"
+    },
+    "comparator_curves": {
+      "longllmlingua": {
+        "0.25": "0.30441794634607955",
+        "0.4": "0.3759438804944934",
+        "0.55": "0.429620412689386",
+        "0.7": "0.4462413821872254"
+      }
+    },
+    "delta_ci95": [
+      "-0.34884702894452824",
+      "-0.30726434691774845"
+    ],
+    "delta_point": "-0.3277910233529865",
+    "draws": 10000,
+    "pass": false,
+    "seed": 0,
+    "te_cache_auc": "0.06584029579719082",
+    "te_cache_curve": {
+      "0.25": "0.04732947789493272",
+      "0.4": "0.06862942679618882",
+      "0.55": "0.07005855517268561",
+      "0.7": "0.07033633295046339"
+    }
+  },
+  "compiler_parts": {
+    "1": false,
+    "2": false,
+    "3": null,
+    "4": null,
+    "5": false,
+    "6": false
+  },
+  "compiler_verdict": "NO-GO",
+  "compiler_scored_datasets": [
+    "musique",
+    "2wiki",
+    "hotpotqa"
+  ],
+  "compiler_gold_unavailable": {
+    "cells_excluded": {
+      "qasper": 19500
+    },
+    "datasets_scored": [
+      "musique",
+      "2wiki",
+      "hotpotqa"
+    ],
+    "note": "empty gold_answers in the terminal gold file; cells excluded from F1 means and counted; item 3 OOD component unavailable",
+    "rows": 500,
+    "rows_by_dataset": {
+      "qasper": 500
+    }
+  },
+  "compiler_x_axis": "requested_ratio; fixed registered grid; AUC divided by grid width",
+  "precision_policy": "Exact exported lexical values retained; no numerical result rounded or recomputed."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "answer-accuracy-and-trace-verifiability",
+    "files": 37,
+    "source_bytes": 695207,
+    "archive_bytes": 517175,
+    "archive_sha256": "fa21cb7aaee1ef3ade2f0ff07b70bf09bd0a9a171ca1500b0fc7356c953429e4",
+    "manifest_sha256": "922040f0ed4c57a7547c3e60fe30ee64e382a0c1952cb65323cc699268b58b72",
+    "title": "Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning",
+    "archive": "/assets/artifacts/answer-accuracy-and-trace-verifiability.zip"
+  },
+  {
+    "slug": "relational-context-compression",
+    "files": 33,
+    "source_bytes": 140216,
+    "archive_bytes": 44481,
+    "archive_sha256": "6678a1bed9e9c6f43c37c92053ef89edacf3b58a928f8927e521f841d769df75",
+    "manifest_sha256": "bc44e2d449f8b2d1b7dab218181db98bb83897489736838aae866bee4a492e12",
+    "title": "Evaluating Relational Context Compression at Realized Token Budgets",
+    "archive": "/assets/artifacts/relational-context-compression.zip"
+  },
+  {
+    "slug": "ripplekb",
+    "files": 21,
+    "source_bytes": 439284,
+    "archive_bytes": 302280,
+    "archive_sha256": "9c496bc39517b6333bc299d3f6cd9ca3f6dbbede14d87fd4ffe50f1d7b7f1855",
+    "manifest_sha256": "c8144385ac8f7f017077ed83e605870758147453b8c9f71b7dbdb3f3ddd1e326",
+    "title": "RippleKB: Finding What an Edit Changes Across Linked Documents",
+    "archive": "/assets/artifacts/ripplekb.zip"
+  },
+  {
+    "slug": "what-survives-learned-symbolic-compression",
+    "files": 37,
+    "source_bytes": 474680,
+    "archive_bytes": 343042,
+    "archive_sha256": "ae37584596a793eda5a5677a71b2089bc629973f635c8fbc8dde3e5b8b68ef5c",
+    "manifest_sha256": "ed3d33fa54c7838d884521e06f2435d9edf1741b057a1034404da1c8d42735de",
+    "title": "What Survives Learned Symbolic Compression?",
+    "archive": "/assets/artifacts/what-survives-learned-symbolic-compression.zip"
+  }
+]

@@ -1,0 +1,26 @@
+| anchor | consumer | requested_ratio | mean_realized_ratio | mean_f1 | datasets |
+|---|---|---|---|---|---|
+| gpt56sol | llama31 | 0.25 | 0.3338 | 0.4153 | 3 |
+| gpt56sol | llama31 | 0.4 | 0.6060 | 0.4326 | 3 |
+| gpt56sol | llama31 | 0.55 | 0.7562 | 0.4535 | 3 |
+| gpt56sol | llama31 | 0.7 | 0.8452 | 0.4598 | 3 |
+| gpt56sol | mistral7 | 0.25 | 0.3566 | 0.3760 | 3 |
+| gpt56sol | mistral7 | 0.4 | 0.6462 | 0.4272 | 3 |
+| gpt56sol | mistral7 | 0.55 | 0.8031 | 0.4427 | 3 |
+| gpt56sol | mistral7 | 0.7 | 0.8952 | 0.4416 | 3 |
+| gpt56sol | qwen35 | 0.25 | 0.3496 | 0.4266 | 3 |
+| gpt56sol | qwen35 | 0.4 | 0.6339 | 0.5217 | 3 |
+| gpt56sol | qwen35 | 0.55 | 0.7880 | 0.5284 | 3 |
+| gpt56sol | qwen35 | 0.7 | 0.8805 | 0.5507 | 3 |
+| sonnet5 | llama31 | 0.25 | 0.6512 | 0.4558 | 3 |
+| sonnet5 | llama31 | 0.4 | 0.8677 | 0.4761 | 3 |
+| sonnet5 | llama31 | 0.55 | 0.9894 | 0.4769 | 3 |
+| sonnet5 | llama31 | 0.7 | 1.0671 | 0.4842 | 3 |
+| sonnet5 | mistral7 | 0.25 | 0.6708 | 0.4484 | 3 |
+| sonnet5 | mistral7 | 0.4 | 0.8849 | 0.4558 | 3 |
+| sonnet5 | mistral7 | 0.55 | 1.0038 | 0.4590 | 3 |
+| sonnet5 | mistral7 | 0.7 | 1.0792 | 0.4517 | 3 |
+| sonnet5 | qwen35 | 0.25 | 0.6574 | 0.5403 | 3 |
+| sonnet5 | qwen35 | 0.4 | 0.8670 | 0.5518 | 3 |
+| sonnet5 | qwen35 | 0.55 | 0.9838 | 0.5674 | 3 |
+| sonnet5 | qwen35 | 0.7 | 1.0585 | 0.5597 | 3 |

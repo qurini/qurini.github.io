@@ -1,0 +1,222 @@
+{
+  "name": "figure_2_frontier",
+  "width_inches": 5.39,
+  "height_inches": 3.2222222222222223,
+  "suggested_include_width": "0.98\\linewidth",
+  "minimum_font_pt": 9,
+  "maximum_font_pt": 10,
+  "source_fields": [
+    "frontier_pooled.md:all 24 supplied mean_realized_ratio/mean_f1 pairs",
+    "frontier_notes.json:construction_failure_cells_imputed_at_requested_position",
+    "Public paper Figure 2 and Section 3.4: descriptive means and comparator scope"
+  ],
+  "caption": "Dataset-balanced modified token-overlap F1 across budget requests. Horizontal means use measured context-token ratios for successful constructions and requested ratios for failures; failures also receive zero F1. Lines connect the recorded points for each encoder. Comparator curves are unavailable.",
+  "caption_words": 38,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "Modified F1",
+      27,
+      215,
+      52.5,
+      10
+    ],
+    [
+      "Llama 3.1",
+      51.61,
+      196,
+      42.78,
+      10
+    ],
+    [
+      "0.3",
+      10.75,
+      66.4,
+      11.25,
+      9
+    ],
+    [
+      "0.4",
+      10.75,
+      104.733,
+      11.25,
+      9
+    ],
+    [
+      "0.5",
+      10.75,
+      143.067,
+      11.25,
+      9
+    ],
+    [
+      "0.6",
+      10.75,
+      181.4,
+      11.25,
+      9
+    ],
+    [
+      "0.3",
+      26.662,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "0.7",
+      68.961,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "1.1",
+      111.26,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "Mistral 7B",
+      175.085,
+      196,
+      45.83,
+      10
+    ],
+    [
+      "0.3",
+      135.75,
+      66.4,
+      11.25,
+      9
+    ],
+    [
+      "0.4",
+      135.75,
+      104.733,
+      11.25,
+      9
+    ],
+    [
+      "0.5",
+      135.75,
+      143.067,
+      11.25,
+      9
+    ],
+    [
+      "0.6",
+      135.75,
+      181.4,
+      11.25,
+      9
+    ],
+    [
+      "0.3",
+      151.662,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "0.7",
+      193.961,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "1.1",
+      236.26,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "Qwen 3.5",
+      303.0,
+      196,
+      40.0,
+      10
+    ],
+    [
+      "0.3",
+      260.75,
+      66.4,
+      11.25,
+      9
+    ],
+    [
+      "0.4",
+      260.75,
+      104.733,
+      11.25,
+      9
+    ],
+    [
+      "0.5",
+      260.75,
+      143.067,
+      11.25,
+      9
+    ],
+    [
+      "0.6",
+      260.75,
+      181.4,
+      11.25,
+      9
+    ],
+    [
+      "0.3",
+      276.662,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "0.7",
+      318.961,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "1.1",
+      361.26,
+      56,
+      11.25,
+      9
+    ],
+    [
+      "Mean token ratio",
+      159.88,
+      42,
+      68.32,
+      10
+    ],
+    [
+      "(measured; requested on failure)",
+      135.684,
+      29,
+      116.712,
+      9
+    ],
+    [
+      "GPT-5.6 Sol",
+      103,
+      10,
+      45.504,
+      9
+    ],
+    [
+      "Sonnet 5",
+      243,
+      10,
+      31.752,
+      9
+    ]
+  ],
+  "metadata_dates_removed": true
+}

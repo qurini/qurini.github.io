@@ -1,0 +1,194 @@
+{
+  "name": "figure_3_closure_auc_vs_parameters",
+  "width_inches": 4.949999999999999,
+  "height_inches": 3.361111111111111,
+  "suggested_include_width": "0.90\\linewidth",
+  "minimum_font_pt": 9.1,
+  "maximum_font_pt": 10.5,
+  "source_fields": [
+    "figure_data.json:figure_3.models[*]",
+    "figure_data.json:figure_3.baseline",
+    "SOURCE_MANIFEST.json"
+  ],
+  "caption": "Does scale close the measured byte-axis gap? Scores stay below CCL-Min; the larger-Pythia detail resolves seed variation, with circles showing seeds A/B/C from left to right.",
+  "caption_words": 26,
+  "text_bounds_checked": true,
+  "text_bounds": [
+    [
+      "Byte closure-AUC",
+      31,
+      227,
+      81.354,
+      10.5
+    ],
+    [
+      "All translators",
+      31,
+      211,
+      59.461,
+      9.6
+    ],
+    [
+      "0.0",
+      14.625,
+      74.2,
+      11.375,
+      9.1
+    ],
+    [
+      "0.2",
+      14.625,
+      100.287,
+      11.375,
+      9.1
+    ],
+    [
+      "0.4",
+      14.625,
+      126.374,
+      11.375,
+      9.1
+    ],
+    [
+      "0.6",
+      14.625,
+      152.461,
+      11.375,
+      9.1
+    ],
+    [
+      "0.8",
+      14.625,
+      178.548,
+      11.375,
+      9.1
+    ],
+    [
+      "70M",
+      28.666,
+      63,
+      17.191,
+      9.1
+    ],
+    [
+      "160M",
+      59.973,
+      63,
+      21.741,
+      9.1
+    ],
+    [
+      "410M",
+      98.198,
+      63,
+      21.741,
+      9.1
+    ],
+    [
+      "1B",
+      139.978,
+      63,
+      10.62,
+      9.1
+    ],
+    [
+      "2.8B",
+      178.391,
+      63,
+      17.445,
+      9.1
+    ],
+    [
+      "CCL-Min: 0.860",
+      133.824,
+      198,
+      61.176,
+      9.1
+    ],
+    [
+      "Larger Pythia: detail",
+      228,
+      211,
+      86.381,
+      9.6
+    ],
+    [
+      "0.63",
+      207.075,
+      74.2,
+      15.925,
+      9.1
+    ],
+    [
+      "0.65",
+      207.075,
+      122.2,
+      15.925,
+      9.1
+    ],
+    [
+      "0.67",
+      207.075,
+      170.2,
+      15.925,
+      9.1
+    ],
+    [
+      "410M",
+      225.45,
+      63,
+      21.741,
+      9.1
+    ],
+    [
+      "1B",
+      277.901,
+      63,
+      10.62,
+      9.1
+    ],
+    [
+      "1.4B",
+      292.184,
+      63,
+      17.445,
+      9.1
+    ],
+    [
+      "2.8B",
+      328.637,
+      63,
+      17.445,
+      9.1
+    ],
+    [
+      "Translator parameters (log scale in each panel)",
+      97.114,
+      46,
+      177.772,
+      9.5
+    ],
+    [
+      "Pythia mean",
+      52,
+      24,
+      47.226,
+      9.5
+    ],
+    [
+      "Qwen3 mean",
+      200,
+      24,
+      50.385,
+      9.5
+    ],
+    [
+      "Seeds A / B / C: -4 / 0 / +4 pt horizontal offsets",
+      36,
+      7,
+      172.202,
+      9.1
+    ]
+  ],
+  "metadata_dates_removed": true
+}

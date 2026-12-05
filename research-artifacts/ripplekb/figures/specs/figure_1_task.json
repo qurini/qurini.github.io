@@ -1,0 +1,26 @@
+{
+  "schema": "E-conceptual-numeric-edit-v3",
+  "scope": "Constructed teaching schematic, not a benchmark item, observed ranking, or empirical result. Candidate and ranking lists are abbreviated.",
+  "canvas": {"width": 388.08, "height": 270},
+  "edit": "A: n → n + δ",
+  "constants": "n, m, q are fixed pre-edit values; δ > 0.",
+  "condition": "n + m < q ≤ n + δ + m",
+  "units": [
+    {"id":"A","document":"Source","text":"North stores n crates.","affected":true},
+    {"id":"B","document":"Inventory","text":"Combined stock is n + m crates.","affected":true},
+    {"id":"C","document":"Comparison","text":"Combined stock is below q crates.","affected":true},
+    {"id":"D","document":"Inventory","text":"South stores m crates.","affected":false},
+    {"id":"E","document":"Source","text":"North opens at dawn.","affected":false}
+  ],
+  "rules": ["total = North + South", "comparison = (total < q)"],
+  "hidden_impact_set": ["A","B","C"],
+  "hidden_edges": [["edit","A"],["A","B"],["D","B"],["B","C"]],
+  "ranking": [
+    {"id":"A","text":"North stores n crates.","within_cutoff":true},
+    {"id":"B","text":"Combined stock is n + m crates.","within_cutoff":true},
+    {"kind":"ellipsis","text":"… other unchanged units …"},
+    {"kind":"cutoff","text":"scorer's top K cutoff"},
+    {"id":"C","text":"Combined stock is below q crates.","within_cutoff":false}
+  ],
+  "caption": "When does a useful ranking still miss the full impact? A conceptual count edit changes a total and comparison; the illustrative ranking leaves an affected unit beyond its review cutoff."
+}

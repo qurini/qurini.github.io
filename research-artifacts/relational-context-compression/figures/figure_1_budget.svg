@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5.3900in" height="3.5972in" viewBox="0 0 388.08 259">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30.000" y="15.000" font-family="Times, serif" font-size="10" font-weight="bold" fill="#273238" text-anchor="start">Realized token ratio</text>
+<text x="97.000" y="34.000" font-family="Times, serif" font-size="10.5" font-weight="bold" fill="#273238" text-anchor="middle">GPT-5.6 Sol</text>
+<line x1="30.000" y1="183.000" x2="169.000" y2="183.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="25.000" y="185.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.2</text>
+<line x1="30.000" y1="146.182" x2="169.000" y2="146.182" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="25.000" y="148.782" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="30.000" y1="109.364" x2="169.000" y2="109.364" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="25.000" y="111.964" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.8</text>
+<line x1="30.000" y1="72.545" x2="169.000" y2="72.545" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="25.000" y="75.145" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">1.1</text>
+<line x1="30.000" y1="183.000" x2="169.000" y2="183.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="30.000" y1="183.000" x2="30.000" y2="48.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="38.176" y1="183.000" x2="38.176" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="38.176" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.25</text>
+<line x1="79.059" y1="183.000" x2="79.059" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="79.059" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.4</text>
+<line x1="119.941" y1="183.000" x2="119.941" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="119.941" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.55</text>
+<line x1="160.824" y1="183.000" x2="160.824" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="160.824" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<text x="99.500" y="210.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Requested token ratio</text>
+<line x1="38.176" y1="176.864" x2="160.824" y2="121.636" stroke="#667075" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="38.176" y1="174.029" x2="38.176" y2="154.270" stroke="#009E73" stroke-width="1.2"/>
+<line x1="35.176" y1="174.029" x2="41.176" y2="174.029" stroke="#009E73" stroke-width="1.2"/>
+<line x1="35.176" y1="154.270" x2="41.176" y2="154.270" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="38.176" cy="162.775" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<line x1="79.059" y1="140.045" x2="79.059" y2="119.808" stroke="#009E73" stroke-width="1.2"/>
+<line x1="76.059" y1="140.045" x2="82.059" y2="140.045" stroke="#009E73" stroke-width="1.2"/>
+<line x1="76.059" y1="119.808" x2="82.059" y2="119.808" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="79.059" cy="130.632" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<line x1="119.941" y1="122.827" x2="119.941" y2="99.042" stroke="#009E73" stroke-width="1.2"/>
+<line x1="116.941" y1="122.827" x2="122.941" y2="122.827" stroke="#009E73" stroke-width="1.2"/>
+<line x1="116.941" y1="99.042" x2="122.941" y2="99.042" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="119.941" cy="112.812" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<line x1="160.824" y1="113.549" x2="160.824" y2="86.868" stroke="#009E73" stroke-width="1.2"/>
+<line x1="157.824" y1="113.549" x2="163.824" y2="113.549" stroke="#009E73" stroke-width="1.2"/>
+<line x1="157.824" y1="86.868" x2="163.824" y2="86.868" stroke="#009E73" stroke-width="1.2"/>
+<circle cx="160.824" cy="101.472" r="2.6" fill="#009E73" stroke="#009E73" stroke-width=".95"/>
+<text x="30.000" y="225.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Parsed n: 1184, 1198, 1200, 1200</text>
+<text x="293.000" y="34.000" font-family="Times, serif" font-size="10.5" font-weight="bold" fill="#273238" text-anchor="middle">Sonnet 5</text>
+<line x1="226.000" y1="183.000" x2="365.000" y2="183.000" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="221.000" y="185.600" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.2</text>
+<line x1="226.000" y1="146.182" x2="365.000" y2="146.182" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="221.000" y="148.782" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.5</text>
+<line x1="226.000" y1="109.364" x2="365.000" y2="109.364" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="221.000" y="111.964" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">0.8</text>
+<line x1="226.000" y1="72.545" x2="365.000" y2="72.545" stroke="#DEE4E2" stroke-width="0.4"/>
+<text x="221.000" y="75.145" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="end">1.1</text>
+<line x1="226.000" y1="183.000" x2="365.000" y2="183.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="226.000" y1="183.000" x2="226.000" y2="48.000" stroke="#273238" stroke-width="0.6"/>
+<line x1="234.176" y1="183.000" x2="234.176" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="234.176" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.25</text>
+<line x1="275.059" y1="183.000" x2="275.059" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="275.059" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.4</text>
+<line x1="315.941" y1="183.000" x2="315.941" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="315.941" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.55</text>
+<line x1="356.824" y1="183.000" x2="356.824" y2="186.000" stroke="#273238" stroke-width="0.6"/>
+<text x="356.824" y="196.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">0.7</text>
+<text x="295.500" y="210.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="middle">Requested token ratio</text>
+<line x1="234.176" y1="176.864" x2="356.824" y2="121.636" stroke="#667075" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="234.176" y1="143.703" x2="234.176" y2="109.830" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="231.176" y1="143.703" x2="237.176" y2="143.703" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="231.176" y1="109.830" x2="237.176" y2="109.830" stroke="#D55E00" stroke-width="1.2"/>
+<rect x="231.576" y="124.350" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<line x1="275.059" y1="121.600" x2="275.059" y2="82.609" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="272.059" y1="121.600" x2="278.059" y2="121.600" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="272.059" y1="82.609" x2="278.059" y2="82.609" stroke="#D55E00" stroke-width="1.2"/>
+<rect x="272.459" y="101.609" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<line x1="315.941" y1="111.143" x2="315.941" y2="66.250" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="312.941" y1="111.143" x2="318.941" y2="111.143" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="312.941" y1="66.250" x2="318.941" y2="66.250" stroke="#D55E00" stroke-width="1.2"/>
+<rect x="313.341" y="87.864" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<line x1="356.824" y1="105.387" x2="356.824" y2="55.327" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="353.824" y1="105.387" x2="359.824" y2="105.387" stroke="#D55E00" stroke-width="1.2"/>
+<line x1="353.824" y1="55.327" x2="359.824" y2="55.327" stroke="#D55E00" stroke-width="1.2"/>
+<rect x="354.224" y="80.770" width="5.200" height="5.200" fill="#D55E00" stroke="#D55E00" stroke-width="0.85"/>
+<text x="226.000" y="225.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Parsed n: 1200, 1198, 1200, 1198</text>
+<line x1="30.000" y1="244.000" x2="46.000" y2="244.000" stroke="#667075" stroke-width="0.8" stroke-dasharray="3,2"/>
+<text x="51.000" y="247.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">identity</text>
+<text x="109.000" y="247.000" font-family="Times, serif" font-size="9" font-weight="normal" fill="#273238" text-anchor="start">Last parsed outputs; bars show 10th–90th percentiles.</text>
+</svg>

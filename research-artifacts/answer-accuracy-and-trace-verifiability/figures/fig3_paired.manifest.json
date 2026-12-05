@@ -1,0 +1,16 @@
+{
+  "name": "fig3_paired",
+  "width_inches": 5.39,
+  "height_inches": 3.0416666666666665,
+  "suggested_include_width": "0.98\\textwidth",
+  "minimum_font_pt": 9.2,
+  "maximum_font_pt": 10.2,
+  "source_fields": [
+    "pairs[].paired_differences.{fixed_example,fixed_token}.{acc_final_diff,vf_final_diff}",
+    "paired_means (supplied means; proportions displayed as percentage points)"
+  ],
+  "caption": "Paired differences in answer accuracy and checker acceptance, trace interface minus free-form. Free-form acceptance is always zero, so acceptance differences equal the trace-arm rates. All six pairs have lower accuracy under both exposure matches.",
+  "caption_words": 34,
+  "text_bounds_checked": true,
+  "metadata_dates_removed": true
+}

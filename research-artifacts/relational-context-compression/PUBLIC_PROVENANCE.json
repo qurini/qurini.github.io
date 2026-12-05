@@ -1,0 +1,15 @@
+{
+  "paper_title": "Evaluating Relational Context Compression at Realized Token Budgets",
+  "paper_url": "https://telegrapher.ai/papers/relational-context-compression/relational-context-compression.pdf",
+  "public_pdf_sha256": "b65da2db8d14efe4b8341500c69b00660a3b10548f3775763f92b3d3b02a6fb2",
+  "public_pdf_pages": 19,
+  "scope": "Saved aggregate figure data, portable figure renderer and extracted scoring primitives. No model experiment is rerun.",
+  "transformations": [
+    "Scientific aggregate values preserved at their exported precision.",
+    "Unused private workflow documents, paths, row identifiers and telemetry omitted.",
+    "Figure captions match the public PDF.",
+    "PDF base fonts replace local Windows font dependencies; graphics are regenerated copies, not byte-identical manuscript PDFs.",
+    "Scoring function bodies extracted without changes; CLI and synthetic examples are packaging additions."
+  ],
+  "license": "No new license is assigned by this package."
+}
