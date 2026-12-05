@@ -1,8 +1,8 @@
-import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRankings} from '../demos-systems.js?v=40c8fd55e5384434ee7a';
-import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js?v=40c8fd55e5384434ee7a';
-import {marketUpdateBridge} from './story-views.js?v=40c8fd55e5384434ee7a';
-import {initializeShopReported} from './shop-reported.js?v=40c8fd55e5384434ee7a';
-import {releasePendingControls} from '../demo-readiness.js?v=40c8fd55e5384434ee7a';
+import {SHOP_STEPS,MARKET_DEFAULTS,FUNNEL_DEFAULTS,REVIEW_DEFAULTS,reviewRankings} from '../demos-systems.js?v=acdc964c4ffcb6452be7';
+import {shopExperience,shopEvidence,marketScene,marketFeedback,marketEvidence,funnelJourney,funnelFlow,funnelBudget,funnelCoverage,funnelEvidence,reviewBoards,reviewEvidence} from './deep-views.js?v=acdc964c4ffcb6452be7';
+import {marketUpdateBridge} from './story-views.js?v=acdc964c4ffcb6452be7';
+import {initializeShopReported} from './shop-reported.js?v=acdc964c4ffcb6452be7';
+import {releasePendingControls} from '../demo-readiness.js?v=acdc964c4ffcb6452be7';
 
 const SCENE_TOP=140;
 
@@ -15,6 +15,18 @@ export function reviewOutcomeMessage(result, includeOverlap=true) {
   const paper=`P${String(result.selected.rank).padStart(2,'0')}`;
   const decisions=`${paper}. Committee A: rank ${result.selectedRankA}, ${result.selected.acceptA?'selected':'not selected'}. Committee B: rank ${result.selectedRankB}, ${result.selected.acceptB?'selected':'not selected'}.`;
   return (includeOverlap?`${result.overlap} of ${result.k} committee A selections are also selected by B (${result.overlapPct.toFixed(1)}%). `:'')+decisions;
+}
+
+function verticalReviewChip(chips,chip,direction) {
+  // The full-width quota divider can end a partially filled grid row.
+  const positions=chips.map(element=>({element,box:element.getBoundingClientRect()})).filter(({box})=>box.width>0&&box.height>0&&Number.isFinite(box.top)&&Number.isFinite(box.left));
+  const current=positions.find(({element})=>element===chip);
+  if(!current||!positions.some(({box})=>Math.abs(box.top-current.box.top)>1))return null;
+  const candidates=positions.filter(({box})=>direction*(box.top-current.box.top)>1);
+  if(!candidates.length)return chip;
+  const distance=Math.min(...candidates.map(({box})=>Math.abs(box.top-current.box.top)));
+  const center=current.box.left+current.box.width/2;
+  return candidates.filter(({box})=>Math.abs(Math.abs(box.top-current.box.top)-distance)<=1).sort((a,b)=>Math.abs(a.box.left+a.box.width/2-center)-Math.abs(b.box.left+b.box.width/2-center))[0].element;
 }
 
 export function initializeDeepSystems(scope=document) {
@@ -253,8 +265,17 @@ export function initializeDeepSystems(scope=document) {
       const cols=getComputedStyle(board.querySelector('.sd-paper-grid')).gridTemplateColumns.split(' ').length;
       const moves={ArrowLeft:at-1,ArrowRight:at+1,ArrowUp:at-cols,ArrowDown:at+cols,Home:0,End:chips.length-1};
       if(!(event.key in moves))return;event.preventDefault();pause();
-      const next=chips[Math.max(0,Math.min(chips.length-1,moves[event.key]))],id=next.id;
-      setInputs({rank:Number(next.dataset.reviewPaper)});renderReview();document.getElementById(id)?.focus({preventScroll:true});announceReviewOutcome(false);
+      const vertical=event.key==='ArrowUp'||event.key==='ArrowDown';
+      const next=(vertical?verticalReviewChip(chips,chip,event.key==='ArrowUp'?-1:1):null)||chips[Math.max(0,Math.min(chips.length-1,moves[event.key]))],id=next.id;
+      setInputs({rank:Number(next.dataset.reviewPaper)});renderReview();
+      const focused=document.getElementById(id);
+      if(focused){
+        focused.focus({preventScroll:true});
+        const rect=focused.getBoundingClientRect(),bottom=window.innerHeight-24;
+        const shift=rect.top<SCENE_TOP?rect.top-SCENE_TOP:rect.bottom>bottom?rect.bottom-bottom:0;
+        if(rect.width>0&&rect.height>0&&bottom>SCENE_TOP&&shift)window.scrollTo({top:Math.max(0,window.scrollY+shift),behavior:'instant'});
+      }
+      announceReviewOutcome(false);
     });
     root.addEventListener('change',event=>{
       if(event.target.matches('input,select,textarea'))pause();

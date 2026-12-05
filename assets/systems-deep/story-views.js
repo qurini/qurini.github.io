@@ -8,7 +8,7 @@ export const SYSTEMS_STORY_SOURCES = Object.freeze({
   marketImplementation:'https://arxiv.org/html/2605.15472v1#S4.SS2',
   funnelPeers:'https://arxiv.org/html/2611.01076v1#S5',
   funnelAccounting:'https://arxiv.org/html/2611.01076v1#A1',
-  reviewVariance:'https://arxiv.org/html/2611.40199v1'
+  reviewVariance:'https://arxiv.org/html/2611.40199v1#Ax4'
 });
 
 // Authored arithmetic inputs, not observations from the paper or an agent-model run.
