@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "dataset": "MuSiQue",
+    "n_rows": 2417,
+    "n_boot": 10000,
+    "seed": 0,
+    "metric": "F1 (multiset, _normalize tokens)",
+    "ci_method": "percentile 95% on paired-row bootstrap",
+    "budget_mismatch_note": "E10-v2 operates at ~10% of β's qwen-token budget (median 126 vs 1251 qwen-tokens per row). Not a matched-budget comparison — framing is 'extreme-density at ~10% of β's budget'.",
+    "beta_note": "β same-job F1 = 0.4240, differs 0.0034 from Phase-A f3 β (0.4274); paired contrast here uses the same-job β. Deterministic decode but different batch order across consumer-eval jobs can produce sub-half-percent shifts."
+  },
+  "mean_f1": {
+    "e10v2_te": 0.4803710844710475,
+    "beta_same_job": 0.4239955587542343,
+    "nl_default": 0.3750017222656692,
+    "llml2_50": 0.35070109986327486
+  },
+  "hop_stratified_f1": {
+    "e10v2_te": {
+      "2": [
+        1252,
+        0.5412486578294368
+      ],
+      "3": [
+        760,
+        0.4096602147542188
+      ],
+      "4": [
+        405,
+        0.4248687119774336
+      ]
+    },
+    "beta_same_job": {
+      "2": [
+        1252,
+        0.43336280758760126
+      ],
+      "3": [
+        760,
+        0.3805537396751569
+      ],
+      "4": [
+        405,
+        0.4765584895214525
+      ]
+    },
+    "nl_default": {
+      "2": [
+        1252,
+        0.38131102245949344
+      ],
+      "3": [
+        760,
+        0.34386359388936427
+      ],
+      "4": [
+        405,
+        0.41392945985412277
+      ]
+    },
+    "llml2_50": {
+      "2": [
+        1252,
+        0.36886579643353673
+      ],
+      "3": [
+        760,
+        0.3103149343190229
+      ],
+      "4": [
+        405,
+        0.3703339040797283
+      ]
+    }
+  },
+  "bootstrap_95ci_pp": {
+    "e10v2_minus_llml2": {
+      "mean_pp": 12.966998460777257,
+      "lo_pp": 11.004869818379913,
+      "hi_pp": 14.91535217232183,
+      "n": 2417,
+      "ci_strictly_positive": true,
+      "label": "E10-v2 − LLML2  (primary pilot test)"
+    },
+    "e10v2_minus_beta": {
+      "mean_pp": 5.637552571681319,
+      "lo_pp": 3.759596591018112,
+      "hi_pp": 7.542763725953145,
+      "n": 2417,
+      "ci_strictly_positive": true,
+      "label": "E10-v2 − β       (density finding; same-job pairing)"
+    },
+    "e10v2_minus_nl": {
+      "mean_pp": 10.536936220537827,
+      "lo_pp": 8.552858717859463,
+      "hi_pp": 12.525837630544812,
+      "n": 2417,
+      "ci_strictly_positive": true,
+      "label": "E10-v2 − NL      (compression utility)"
+    }
+  }
+}

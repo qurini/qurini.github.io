@@ -1,0 +1,85 @@
+{
+  "paper": "Telegraph Reasoning: Lintable Traces for Mechanically Verified Chain-of-Thought",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "check_examples.py",
+      "bytes": 1047,
+      "sha256": "96e508403cf23570cf4928cceadfb55cc91ea345b5370dbbf6975aed1202affb"
+    },
+    {
+      "path": "check_trace.py",
+      "bytes": 440,
+      "sha256": "8b19d2a04ba894e6c02e189eb5933cd21778681378e104c40033a36b23527e65"
+    },
+    {
+      "path": "examples/arithmetic.trace",
+      "bytes": 81,
+      "sha256": "70854574dc45a688c0aec61d582711bb01f54e2225ca9ecef6b4bdee0446d976"
+    },
+    {
+      "path": "examples/check_mismatch.trace",
+      "bytes": 81,
+      "sha256": "74d356bbe45689a4145da9e097c0dd089915e62633fca56ef61012065995cb94"
+    },
+    {
+      "path": "examples/undefined_variable.trace",
+      "bytes": 81,
+      "sha256": "6dd90d2cdd9eb49f6ae90131517031a0322a68724c5512a2d71d1a667c85b728"
+    },
+    {
+      "path": "prompts/llm_judge.txt",
+      "bytes": 1526,
+      "sha256": "eeca03c015fc1063b643a978e125f147830510f59fc25bd52a67fd8db9cc21d9"
+    },
+    {
+      "path": "prompts/natural_program_verify.txt",
+      "bytes": 1560,
+      "sha256": "231dbde17dd1fcbea4ca7f22e89193e09e9dd43df11be66e45ab710ecc2e29d8"
+    },
+    {
+      "path": "PUBLIC_PROVENANCE.json",
+      "bytes": 685,
+      "sha256": "35ee0364eeb7462e202f2a1ceb1e1f765543f035377507721441822f25f7875b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2967,
+      "sha256": "22e3375f0bc598f8e42dfe49bde90be7b02dcf7d2341377d6afbfce2c9243f50"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 28,
+      "sha256": "35b448ad7b41b8b2591c1a3e4543e681a52ea3707014020628badc65d35a8385"
+    },
+    {
+      "path": "tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/np_format_converter.py",
+      "bytes": 5517,
+      "sha256": "0d86ecd4317c2df27c2e8eef8e673427f5e4aa77dd698e620ee19dcb59b19d82"
+    },
+    {
+      "path": "tools/te_expr_guard.py",
+      "bytes": 1034,
+      "sha256": "05e787da407f1a25c1f5a0c0850126f3a6403b5b9a2b783b01af5fe22ddcb139"
+    },
+    {
+      "path": "tools/te_linter.py",
+      "bytes": 22378,
+      "sha256": "c18b03261dc888c015b05952f59f4012922a1ec255581f9de90d8479261a60c0"
+    },
+    {
+      "path": "tools/te_structural_linter.py",
+      "bytes": 8920,
+      "sha256": "20893c621a55796a5c6874fdf7d26931b8151ce182a91d13a196953dd503edde"
+    }
+  ]
+}

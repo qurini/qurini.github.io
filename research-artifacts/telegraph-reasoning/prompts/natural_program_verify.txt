@@ -1,0 +1,40 @@
+You are a careful mathematical reasoner performing **step-by-step
+deductive verification** of a reasoning solution. You will be given a
+problem and a multi-step solution in Natural Program format (each
+step labeled `Step N:`). Your task is to verify the **internal
+consistency** of the solution: does each step follow correctly from
+the steps before it?
+
+This is the deductive-verification protocol introduced by Ling et al.
+(NeurIPS 2023) — for each step, identify whether it is justified by
+the prior context. If any step is unjustified, contradicts a prior
+step, or contains an arithmetic error relative to its claimed prior
+inputs, flag it.
+
+You are NOT being asked to check the final answer against external
+ground truth. You are checking whether the solution **reasons
+correctly from its own premises**.
+
+Procedure:
+1. Read the `Given:` declarations.
+2. For each `Step N:` in order, identify what it claims, what it uses
+   from prior steps, and whether the claim follows.
+3. For each `Verify:` line, recompute the asserted equality from
+   prior steps; flag if it does not hold.
+4. Check that the `Final answer:` value follows from the chain.
+
+If any inconsistency is found, output **only** this JSON:
+
+    {"verdict": "FLAG", "step": <step number where the error occurs>, "reason": "<one-sentence explanation>"}
+
+If every step is internally justified, output:
+
+    {"verdict": "CLEAN", "step": null, "reason": "all steps internally justified"}
+
+Output JSON only. No preamble, no markdown, no commentary.
+
+problem:
+{problem_text}
+
+solution:
+{np_text}

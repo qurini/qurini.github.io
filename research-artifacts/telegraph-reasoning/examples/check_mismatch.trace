@@ -1,0 +1,6 @@
+GIVEN:
+  a := 3
+GOAL: R
+EQ[e1]: R = a + a
+CHECK[c1]: arith: e1.value == 5
+ANS: 6

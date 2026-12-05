@@ -1,0 +1,81 @@
+{
+  "paper": "Context Compression Is Not One Thing: Readable Symbolic Re-expression vs. Coherent Summary at Matched Budget",
+  "public_paper": "https://arxiv.org/abs/2606.14875v1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "figures/fig1_a6a7a8_mechanism.pdf",
+      "bytes": 20460,
+      "sha256": "afa367621762530e94365e398035de0d462b3c346adf950383c4128f7b393a1b"
+    },
+    {
+      "path": "figures/fig2_per_hop_null.pdf",
+      "bytes": 20521,
+      "sha256": "ef994ae383f39ef9bc8a7cc9e4ceaf0eb28adbbfe36694fd08b407e21ec5ae90"
+    },
+    {
+      "path": "figures/fig3_nlf1_scatter.pdf",
+      "bytes": 30638,
+      "sha256": "46d3e30148ad5f301d3db43eb625b4c0f05c5fb31a8726d1d5ab7c74ca68f17f"
+    },
+    {
+      "path": "figures/gen_fig2_per_hop_null.py",
+      "bytes": 1992,
+      "sha256": "25a8a2011670a1039721c273cedfa86b49b3947a9d865e8bbb0e32d3c319756f"
+    },
+    {
+      "path": "figures/paper_plot_style.py",
+      "bytes": 1185,
+      "sha256": "60d9aaa45f0c51a9223fcde654f4ee9049cd32a47d90b539b0bbe2ea80df51be"
+    },
+    {
+      "path": "figures/per_hop_f1.json",
+      "bytes": 3238,
+      "sha256": "6abcadb7d86fa1e1840cf4a52deec571b73433c7dbdf43e8696aa8fa910d901c"
+    },
+    {
+      "path": "prompts/coherent_prose_musique_v2.txt",
+      "bytes": 1599,
+      "sha256": "9bc4191135000893e795e5824ee8b51ef0f207632b44e3b88c882648aca045f4"
+    },
+    {
+      "path": "prompts/coherent_prose_v1.txt",
+      "bytes": 923,
+      "sha256": "5320632fc3ed3d4c028ef44ab7567e15a442e4290d1666370b9215f6b97404f9"
+    },
+    {
+      "path": "prompts/consumer.txt",
+      "bytes": 129,
+      "sha256": "10d996514ac6dab6fbdbd8944c931a502118a43db50bc368d13998813f4252b2"
+    },
+    {
+      "path": "prompts/te_encoder_system.txt",
+      "bytes": 465,
+      "sha256": "020dea56352bff87021b9b4b522dcb03a23fe12ba00462c7bd2a5111b6cafe3e"
+    },
+    {
+      "path": "PUBLIC_PROVENANCE.json",
+      "bytes": 578,
+      "sha256": "3b83f2c196dde410d3d45517ed235c09a5e2c15b9f7e95717245db65b494935f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2957,
+      "sha256": "bac4abe6fa7ee6242e094ff33845a4cd9aebf9515a9c171edc04b2167dbc214f"
+    },
+    {
+      "path": "requirements-figures.txt",
+      "bytes": 32,
+      "sha256": "af9c9ea6a882ecdb9816a50416e4e777ff38447e9caf3b8e4c630ce2f227d324"
+    },
+    {
+      "path": "results/oracle_encoder_pilot.json",
+      "bytes": 2513,
+      "sha256": "8f7375d8b5da1ebd5854483661703982cb0d3eb9a57f44f581f6bac77d2547de"
+    }
+  ]
+}

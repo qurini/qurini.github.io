@@ -1,0 +1,10 @@
+{
+  "paper": "https://telegrapher.ai/papers/telegraph-reasoning/telegraph-reasoning.pdf",
+  "public_pdf_sha256": "a126dfbaae67b7602f3d105a40dae30124e04ba53b5cd8ed339580b95410c556",
+  "bindings": {
+    "Appendix B": "18 function names, 4 constants, relative tolerance 1e-6, absolute tolerance 1e-9",
+    "Appendix C": "11 active rule codes; TE_E009 reserved",
+    "Section 4": "Deterministic TE-to-Natural-Program conversion for M3 and raw-TE judge for M4"
+  },
+  "scope": "Shared v1 checker methods with the existing expression-resource guard, original deterministic converter, original prompt templates and constructed examples; no experimental corpus or performance reproduction."
+}

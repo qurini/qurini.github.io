@@ -1,0 +1,10 @@
+{
+  "paper": "https://arxiv.org/abs/2606.14875v1",
+  "source": "https://arxiv.org/src/2606.14875v1",
+  "public_figure_sha256": {
+    "figures/fig3_nlf1_scatter.pdf": "46d3e30148ad5f301d3db43eb625b4c0f05c5fb31a8726d1d5ab7c74ca68f17f",
+    "figures/fig2_per_hop_null.pdf": "ef994ae383f39ef9bc8a7cc9e4ceaf0eb28adbbfe36694fd08b407e21ec5ae90",
+    "figures/fig1_a6a7a8_mechanism.pdf": "afa367621762530e94365e398035de0d462b3c346adf950383c4128f7b393a1b"
+  },
+  "scope": "Original saved aggregate measurements, Figure 2 renderer, public vector figures and research prompt templates."
+}

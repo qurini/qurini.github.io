@@ -1,0 +1,64 @@
+{
+  "paper": "Why Additive Process Rewards Wash Out in Group-Normalized Reinforcement Learning — and What It Takes to Measure It",
+  "public_paper": "https://telegrapher.ai/papers/additive-process-rewards/additive-process-rewards.pdf",
+  "public_pdf_sha256": "651ec5cd8c8ded638f10977a5faed76896637d146d2fc17678261f23d363418b",
+  "public_pdf_pages": 8,
+  "scope": "Four unchanged original token-offset and paired-bootstrap functions, constructed examples, the displayed Table 2 values, and the original Figure 1 PDF. No training or raw experiment replay.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 26,
+      "sha256": "4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f"
+    },
+    {
+      "path": "check_examples.py",
+      "bytes": 1573,
+      "sha256": "df8013abbb357cadfa6ad67f2ad57347677d9dc319ad8c8dc5263749374e00f0"
+    },
+    {
+      "path": "example.py",
+      "bytes": 830,
+      "sha256": "3b45d6924e6f50a2bb1f251196cd4243eb8475e0be9ecc1fb81140610af19add"
+    },
+    {
+      "path": "figures/published_figure_1.pdf",
+      "bytes": 21820,
+      "sha256": "17f267b6b0e78607eb7d16a2cc226c5d90930afc43172a12906f8aac3552234f"
+    },
+    {
+      "path": "methods/paired_bootstrap.py",
+      "bytes": 891,
+      "sha256": "8f0d760eb2556e0fb72b04d3d228039054201958dac1d4b16925a404e34df3a6"
+    },
+    {
+      "path": "methods/token_offsets.py",
+      "bytes": 1713,
+      "sha256": "1216a77d4f4392fa688a0c935c003d11edb34d52ddad5d8c60c55d967298987b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3562,
+      "sha256": "a32655d01271dbccd35eea27232529c6ba64f704b20e7006cdf5e2ea983816d8"
+    },
+    {
+      "path": "requirements-token-example.txt",
+      "bytes": 33,
+      "sha256": "e2eee41038a5df6c233caced466fdb24daec1f4c129c2fee42860bc0ec6ada76"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 13,
+      "sha256": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7"
+    },
+    {
+      "path": "results/published_table_2.csv",
+      "bytes": 355,
+      "sha256": "1ecefd3c7c4463c4be180f9fea1a5e261457441b09c6c4e99900538842653cd1"
+    },
+    {
+      "path": "verify_integrity.py",
+      "bytes": 477,
+      "sha256": "87df1cbbd385429f02e9cd166d332b58deec01b34656be1f89f97cde73d25bce"
+    }
+  ]
+}

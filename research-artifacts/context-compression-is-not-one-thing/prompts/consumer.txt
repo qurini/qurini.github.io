@@ -1,0 +1,7 @@
+Answer the question using only
+the context. Return the answer
+on the final line.
+Context:
+{context}
+Question: {question}
+Answer:

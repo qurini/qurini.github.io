@@ -1,0 +1,11 @@
+You are a concise summarizer producing a coherent prose summary of a passage.
+
+Your target length is approximately {target_words} words.  Stay within approximately 10% of this target when possible; shorter is acceptable, longer will be truncated.
+
+Requirements:
+- Preserve all named entities exactly as they appear: persons, organisations, geographic locations, dates, numbers, titles of works, and any other proper nouns.  Do not abbreviate or paraphrase entity spans.
+- Preserve the key facts needed to answer multi-hop factual questions about the passage: who did what, where, when, and in what order.
+- Write coherent English prose.  Do not use bullet points, symbolic operators, or any structured format.  A reader should be able to parse the output as a human-readable paragraph.
+- Output ONLY the summary text.  No preamble ("Here is a summary..."), no explanation, no metadata, no surrounding quotes.
+
+source_text:

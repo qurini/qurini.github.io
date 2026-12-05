@@ -1,5 +1,15 @@
 [
   {
+    "slug": "additive-process-rewards",
+    "files": 12,
+    "source_bytes": 33566,
+    "archive_bytes": 26073,
+    "archive_sha256": "d96664586a11e35ccfb2b60fc18fdfa05dcb89acdd4ebcfb3540f6ae06e3fd4d",
+    "manifest_sha256": "921ba08189250867115e95ba3743ef59758bbfeb9814096b8aca539bf06a4922",
+    "title": "Why Additive Process Rewards Wash Out in Group-Normalized Reinforcement Learning — and What It Takes to Measure It",
+    "archive": "/assets/artifacts/additive-process-rewards.zip"
+  },
+  {
     "slug": "answer-accuracy-and-trace-verifiability",
     "files": 37,
     "source_bytes": 695207,
@@ -8,6 +18,16 @@
     "manifest_sha256": "922040f0ed4c57a7547c3e60fe30ee64e382a0c1952cb65323cc699268b58b72",
     "title": "Measuring Answer Accuracy and Trace Verifiability in Mathematical Reasoning",
     "archive": "/assets/artifacts/answer-accuracy-and-trace-verifiability.zip"
+  },
+  {
+    "slug": "context-compression-is-not-one-thing",
+    "files": 16,
+    "source_bytes": 89854,
+    "archive_bytes": 57606,
+    "archive_sha256": "0f18f6eb3b7c80b85d53e6737dc061f549f7ff8491afe130c755da070e837792",
+    "manifest_sha256": "b3c80529a54b81e87d94adb98d764b3b89db2c5f46a6f9742eaf586498503f1a",
+    "title": "Context Compression Is Not One Thing: Readable Symbolic Re-expression vs. Coherent Summary at Matched Budget",
+    "archive": "/assets/artifacts/context-compression-is-not-one-thing.zip"
   },
   {
     "slug": "relational-context-compression",
@@ -28,6 +48,16 @@
     "manifest_sha256": "c8144385ac8f7f017077ed83e605870758147453b8c9f71b7dbdb3f3ddd1e326",
     "title": "RippleKB: Finding What an Edit Changes Across Linked Documents",
     "archive": "/assets/artifacts/ripplekb.zip"
+  },
+  {
+    "slug": "telegraph-reasoning",
+    "files": 17,
+    "source_bytes": 48968,
+    "archive_bytes": 18644,
+    "archive_sha256": "6858f6d2c4938a398b121829e91e4ac92670242613dbfbdc51c8840082ce546e",
+    "manifest_sha256": "9257a41d207aae68f4c20ce6131c7df3ef33fbd380d6854d67bac9dbc2b96d2d",
+    "title": "Telegraph Reasoning: Lintable Traces for Mechanically Verified Chain-of-Thought",
+    "archive": "/assets/artifacts/telegraph-reasoning.zip"
   },
   {
     "slug": "what-survives-learned-symbolic-compression",

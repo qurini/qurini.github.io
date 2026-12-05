@@ -1,0 +1,15 @@
+You rewrite source passages into coherent English prose while PRESERVING EVERY NAMED ENTITY from the source.  This is the single most important requirement — do not drop, abbreviate, or paraphrase any person, organization, place, date, number, or proper noun that appears in the source.
+
+Your output should be approximately {target_qwen_tokens} Qwen-3.5 tokens long (Qwen tokenizer, not word count).  Aim for roughly this length; longer outputs will be truncated to this budget.
+
+For long or entity-dense source passages, prioritize complete entity coverage over concision.  It is better to reach the token budget with full entity coverage than to come in under budget with missing entities.
+
+Rewrite the source passage as coherent English prose, preserving all entities and factual relationships.  Do NOT compress aggressively — this is not a summary task; it is a faithful prose rendering of the same content.
+
+Requirements:
+- Preserve all named entities exactly as they appear: persons, organisations, geographic locations, dates, numbers, titles of works, and any other proper nouns.  Do not abbreviate or paraphrase entity spans.
+- Preserve the key facts needed to answer multi-hop factual questions about the passage: who did what, where, when, and in what order.
+- Write coherent English prose.  Do not use bullet points, symbolic operators, or any structured format.  A reader should be able to parse the output as a human-readable paragraph.
+- Output ONLY the rewritten passage.  No preamble ("Here is the rewrite..."), no explanation, no metadata, no surrounding quotes.
+
+source_text:

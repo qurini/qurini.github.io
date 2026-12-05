@@ -459,7 +459,7 @@
     "project": "https://telegrapher.ai/research/context-compression-is-not-one-thing/",
     "paper": "https://arxiv.org/abs/2606.14875",
     "pdf": "https://arxiv.org/pdf/2606.14875",
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/context-compression-is-not-one-thing",
     "dataset": null,
     "bibtex": "@misc{contextcompressionisnotonething2026,\n  title={Context Compression Is Not One Thing: Readable Symbolic Re-expression vs. Coherent Summary at Matched Budget},\n  author={Sisong Bei and Mikhail L. Arbuzov and Ziwei Dong and Dmitri Kalaev and Alexey Shvets},\n  year={2026},\n  eprint={2606.14875},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2606.14875}\n}",
     "sources": [
@@ -469,7 +469,16 @@
     "relatedVersion": {
       "slug": "relational-context-compression",
       "label": "Later evaluation: realized token budgets"
-    }
+    },
+    "codeLabel": "Figure code & saved results",
+    "codeDescription": "Original per-hop figure renderer and aggregate measurements for arXiv:2606.14875v1, with research prompts and the exact published figure PDFs.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/context-compression-is-not-one-thing.zip",
+        "description": "Original Figure 2 code and data, three published vector figures, research prompt templates, and separately identified oracle-encoder pilot aggregates."
+      }
+    ]
   },
   {
     "slug": "telegraph-english",
@@ -600,6 +609,18 @@
     "sources": [
       "https://arxiv.org/abs/2610.10758",
       "https://telegrapher.ai/research/clarify-then-focus/"
+    ],
+    "artifacts": [
+      {
+        "label": "Published selection predicates",
+        "url": "https://arxiv.org/html/2610.10758v1#A2.SS1",
+        "description": "Appendix B.1 gives eight Boolean evidence-selection examples and their expected statement IDs."
+      },
+      {
+        "label": "Synthetic worked example",
+        "url": "https://arxiv.org/html/2610.10758v1#A2.SS5",
+        "description": "Appendix B.5 follows an explicitly synthetic conversation through normalization and tagging."
+      }
     ]
   },
   {
@@ -851,11 +872,20 @@
     "project": "https://telegrapher.ai/research/telegraph-reasoning/",
     "paper": "https://telegrapher.ai/papers/telegraph-reasoning/telegraph-reasoning.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/telegraph-reasoning",
     "dataset": null,
     "bibtex": "@misc{telegraphreasoning2026,\n  title={Telegraph Reasoning: Lintable Traces for Mechanically Verified Chain-of-Thought},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Dmitri Kalaev and Alexey Shvets},\n  year={2026},\n  url={https://telegrapher.ai/papers/telegraph-reasoning/telegraph-reasoning.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/telegraph-reasoning/"
+    ],
+    "codeLabel": "Checker & converter code",
+    "codeDescription": "Shared v1 trace-checking rules, a deterministic Natural Program converter, verification templates and constructed examples.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/telegraph-reasoning.zip",
+        "description": "Inspect the shared v1 methods locally using constructed traces. Includes checker, converter and comparison prompts; the historical benchmark corpus and model judgments are not included."
+      }
     ]
   },
   {
@@ -914,11 +944,20 @@
     "project": "https://telegrapher.ai/research/additive-process-rewards/",
     "paper": "https://telegrapher.ai/papers/additive-process-rewards/additive-process-rewards.pdf",
     "pdf": null,
-    "code": null,
+    "code": "https://github.com/qurini/qurini.github.io/tree/main/research-artifacts/additive-process-rewards",
     "dataset": null,
     "bibtex": "@misc{additiveprocessrewards2026,\n  title={Why Additive Process Rewards Wash Out in Group-Normalized Reinforcement Learning — and What It Takes to Measure It},\n  author={Sisong Bei and Mikhail L Arbuzov and Ziwei Dong and Dmitri Kalaev and Alexey Shvets},\n  year={2026},\n  url={https://telegrapher.ai/papers/additive-process-rewards/additive-process-rewards.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/additive-process-rewards/"
+    ],
+    "codeLabel": "Analysis methods",
+    "codeDescription": "Four original token-offset and paired-bootstrap functions, with constructed examples and published result displays.",
+    "artifacts": [
+      {
+        "label": "Download artifacts (ZIP)",
+        "url": "https://qurini.github.io/assets/artifacts/additive-process-rewards.zip",
+        "description": "Original analysis methods, Table 2 values and the original Figure 1 PDF for the public eight-page paper. Includes offline examples; no training replay or model weights."
+      }
     ]
   },
   {
@@ -948,6 +987,18 @@
     "bibtex": "@misc{samefamilyhalo2026,\n  title={The Same-Family Halo: A Gold-Free Audit of Source-Dependent Agreement in LLM Silver Labeling},\n  author={Mikhail L Arbuzov and Sisong Bei and Dmitry Dimov and Evgeniya Dontsova and Yaodong Hu and Karan Dave and Vincent Lao and Navita Jain},\n  year={2026},\n  url={https://telegrapher.ai/papers/same-family-halo/same-family-halo.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/same-family-halo/"
+    ],
+    "artifacts": [
+      {
+        "label": "Audit protocol & metrics",
+        "url": "https://telegrapher.ai/papers/same-family-halo/same-family-halo.pdf#page=4",
+        "description": "Published definitions of agreement, family-indexed halo contrasts, decorrelation, and paired evaluation."
+      },
+      {
+        "label": "Candidate-rendering specification",
+        "url": "https://telegrapher.ai/papers/same-family-halo/same-family-halo.pdf#page=16",
+        "description": "Appendix C explains prediction versus reference-label roles and the name-only versus definition-bearing category renderings."
+      }
     ]
   },
   {
@@ -977,6 +1028,18 @@
     "bibtex": "@misc{highloadcallcategorization2026,\n  title={High-Load Budgeted Categorization of Customer Care Calls: An Encoder-LLM Cascade Solution},\n  author={Mikhail L Arbuzov and Sisong Bei and Dmitry Dimov and Evgeniya Dontsova and Yaodong Hu and Vincent Lao and Karan Dave and Navita Jain},\n  year={2026},\n  url={https://telegrapher.ai/papers/high-load-call-categorization/high-load-call-categorization.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/high-load-call-categorization/"
+    ],
+    "artifacts": [
+      {
+        "label": "Published picker prompt excerpts",
+        "url": "https://telegrapher.ai/papers/high-load-call-categorization/high-load-call-categorization.pdf#page=15",
+        "description": "Appendix A.7 shows the baseline and definition-grounded shortlist instruction blocks and explains definition synthesis."
+      },
+      {
+        "label": "Encoder training settings",
+        "url": "https://telegrapher.ai/papers/high-load-call-categorization/high-load-call-categorization.pdf#page=17",
+        "description": "Table A.4 and Appendix A.10 give the reported encoder hyperparameters, optimization procedure, and split protocol."
+      }
     ]
   },
   {
@@ -1006,6 +1069,18 @@
     "bibtex": "@misc{clustersareproposals2026,\n  title={Clusters Are Proposals: Discovering Hidden Subcategories in Pre-Categorized Text},\n  author={Navita Jain and Mikhail L Arbuzov and Dmitry Dimov and Evgeniya Dontsova and Yaodong Hu and Vincent Lao and Karan Dave and Sisong Bei},\n  year={2026},\n  url={https://telegrapher.ai/papers/clusters-are-proposals/clusters-are-proposals.pdf}\n}",
     "sources": [
       "https://telegrapher.ai/research/clusters-are-proposals/"
+    ],
+    "artifacts": [
+      {
+        "label": "Implementation specification",
+        "url": "https://telegrapher.ai/papers/clusters-are-proposals/clusters-are-proposals.pdf#page=13",
+        "description": "Appendix A specifies recursive proposals, merging, scoring, and embedding construction."
+      },
+      {
+        "label": "Pseudocode & scoring parameters",
+        "url": "https://telegrapher.ai/papers/clusters-are-proposals/clusters-are-proposals.pdf#page=18",
+        "description": "Algorithm 1 and Table 11 give the tree-search procedure and default scoring parameters."
+      }
     ]
   }
 ]
