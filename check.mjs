@@ -439,6 +439,32 @@ function run() {
     check(doc.text.includes(item.roleSource), `${item.slug}: missing contribution source`);
   }
   check(home.structured.filter(s=>s['@type']==='Person').length===1&&!home.structured.some(s=>s['@type']==='ScholarlyArticle'),'Homepage: expected one Person and no ScholarlyArticle');
+  const owner=home.structured.find(s=>s['@type']==='Person');
+  check(owner?.['@id']===origin+'/#person'&&['Sisong Bei','Bennett Bei'].every(name=>owner.alternateName?.includes(name)),'Homepage: public name variants must resolve to the same person');
+  const website=home.structured.find(s=>s['@type']==='WebSite');
+  check(website?.url===origin+'/'&&website.name===profile.name&&website.publisher?.['@id']===owner?.['@id'],'Homepage: website identity must match its owner and canonical origin');
+  const profilePage=home.structured.find(s=>s['@type']==='ProfilePage');
+  check(profilePage?.mainEntity?.['@id']===owner?.['@id'],'Homepage: profile must identify the public researcher');
+  const catalogue=home.structured.find(s=>s['@type']==='ItemList');
+  check(catalogue?.numberOfItems===papers.length&&catalogue?.itemListElement?.length===papers.length,'Homepage: structured research list must cover the visible catalogue');
+  for(const p of papers)check(catalogue?.itemListElement?.some(item=>item.name===p.title&&item.url===new URL(projectHref(p),origin).href),`${p.slug}: search catalogue must preserve full title and primary destination`);
+  for(const doc of [home,...realProjects.map(file=>documents.get(file))]){
+    check(doc.title.includes(profile.name),`${label(doc.file)}: search title must include the full public name`);
+    check(doc.meta('description')?.includes(profile.name),`${label(doc.file)}: search description must identify the owner`);
+    check(!/noindex|none/i.test(doc.meta('robots')||''),`${label(doc.file)}: canonical content must remain indexable`);
+    check(doc.meta('og:site_name')===profile.name,`${label(doc.file)}: site name must match the profile`);
+    if(doc===home)continue;
+    const webpage=doc.structured.find(s=>s['@type']==='WebPage');
+    check(webpage?.url===doc.canonical?.href&&webpage.author?.['@id']===owner?.['@id']&&webpage.isPartOf?.['@id']===website?.['@id'],`${label(doc.file)}: project metadata must connect its canonical page, site and owner`);
+    const breadcrumb=doc.structured.find(s=>s['@type']==='BreadcrumbList');
+    check(breadcrumb?.itemListElement?.[0]?.item===origin+'/'&&breadcrumb?.itemListElement?.[1]?.item===doc.canonical?.href,`${label(doc.file)}: breadcrumb URLs must match the visible navigation`);
+    const article=doc.structured.find(s=>s['@type']==='ScholarlyArticle');
+    if(article){
+      check(webpage?.mainEntity?.['@id']===article['@id'],`${label(doc.file)}: project page must identify the described paper`);
+      check(article.author.find(a=>a.name==='Sisong Bei')?.['@id']===owner?.['@id'],`${label(doc.file)}: scholarly author identity must connect to the public profile`);
+    }
+  }
+  check(documents.get(path.join(dist,'404.html'))?.meta('robots')?.includes('noindex'),'404 page must stay outside the search index');
   for (const file of files.filter(f => f.endsWith('.css'))) {
     for (const match of fs.readFileSync(file, 'utf8').matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/gi)) resolveLink(match[1], file, `${label(file)} url()`);
   }

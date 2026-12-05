@@ -1,8 +1,8 @@
-import {failDemoInitialization} from './demo-readiness.js?v=bc31a5b42787bdacd08a';
+import {failDemoInitialization} from './demo-readiness.js?v=6e0c735630a4423aca8d';
 
 // The readable examples stay available if the interactive module cannot load.
 const starts=new WeakMap();
-export function initializeInitiativeDemos(scope=document,{loadModule=()=>import('./initiatives.js?v=bc31a5b42787bdacd08a')}={}){
+export function initializeInitiativeDemos(scope=document,{loadModule=()=>import('./initiatives.js?v=6e0c735630a4423aca8d')}={}){
  if(starts.has(scope))return starts.get(scope);
  const roots=[...scope.querySelectorAll('[data-initiative-demo]')];
  if(scope.matches?.('[data-initiative-demo]'))roots.unshift(scope);

@@ -35,6 +35,7 @@ The build gives local scripts, styles and module imports a shared content-derive
 | Homepage layout and featured research | `modules/homepage.mjs`, `modules/project-art.mjs` |
 | Optional cell-site patent schematic | `modules/patent-story.mjs` |
 | Shared page layout, metadata and output routes | `build.mjs` |
+| Search identity, paper metadata and structured research catalogue | `modules/search-metadata.mjs` |
 | Matching script/style versions across releases | `modules/asset-versioning.mjs` |
 | Official-site versus custom-page destinations | `modules/project-destinations.mjs` |
 | Paper-specific chapter links and direct section arrivals | `modules/project-navigation.mjs`, `assets/project-navigation.css`, `assets/project-navigation.js` |
@@ -51,6 +52,14 @@ For a wording or publication-status update, change the relevant JSON first. Keep
 To add a paper, give it a unique slug in `content/publications.json`. Put its existing official project URL in `project`; that becomes the primary destination. Only papers without such a site need a custom narrative and interactive explanation. Choose related-reading slugs and update the expected catalogue totals in `check.mjs`. The share-image generator also has a catalogue-count assertion, per-paper accent colors and original artwork branches to extend. Build, check and inspect the affected links or new page before publishing.
 
 The 21 previously generated paper routes with official destinations now forward to those sites. Their forwarding pages are excluded from the sitemap and marked `noindex`. Earlier explainer code remains in the source history and working tree; it is not a second published project page to maintain.
+
+## Search discoverability
+
+The homepage and seven owned project pages use the full display name, Bennett (Sisong) Bei, in their search titles and descriptions. Structured metadata connects that name to Sisong Bei and Bennett Bei, the public profiles, the website and the five papers. The full 26-paper catalogue is present in static HTML and a structured research list; readers and crawlers do not need to run the demos to find it. Scientific authors, exact titles, scholarly citation fields and official project destinations come from the publication catalogue.
+
+The build publishes [robots.txt](https://qurini.github.io/robots.txt) and an [XML sitemap](https://qurini.github.io/sitemap.xml) containing the eight canonical content pages. The 404 and legacy forwarding pages remain outside the index. Do not add external domains to this site's sitemap or remove forwarding safeguards to create duplicate project pages.
+
+For indexing reports, verify the URL-prefix property `https://qurini.github.io/` in [Google Search Console](https://search.google.com/search-console/), then submit `sitemap.xml`. An owner-specific HTML verification tag or file must be provided by the owner's account; none is fabricated or bundled. Keep any future verification token in the build source so it survives regeneration. See Google's [ownership verification](https://support.google.com/webmasters/answer/9008080?hl=en) and [recrawl instructions](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Deployment confirms availability, not search-engine indexing or ranking.
 
 ## What the demos do
 

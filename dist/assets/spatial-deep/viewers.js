@@ -1,10 +1,10 @@
 // Original, on-demand viewers. Research geometry/images are fetched from the
 // credited official hosts; only the MIT Three.js library is distributed here.
-import * as THREE from './vendor/three.module.js?v=bc31a5b42787bdacd08a';
-import { OrbitControls } from './vendor/OrbitControls.js?v=bc31a5b42787bdacd08a';
-import { withResourceDeadline,readRemoteResource } from './resources.js?v=bc31a5b42787bdacd08a';
-import { REVIEWED_ASSETS } from './reviewed-assets.js?v=bc31a5b42787bdacd08a';
-import {verifyOmniCAD,verifyOmniCADMeshOrder,verifyViewManifest,verifyViewBuffers,viewSceneCounts,ReviewedContentError} from './reviewed-content.js?v=bc31a5b42787bdacd08a';
+import * as THREE from './vendor/three.module.js?v=6e0c735630a4423aca8d';
+import { OrbitControls } from './vendor/OrbitControls.js?v=6e0c735630a4423aca8d';
+import { withResourceDeadline,readRemoteResource } from './resources.js?v=6e0c735630a4423aca8d';
+import { REVIEWED_ASSETS } from './reviewed-assets.js?v=6e0c735630a4423aca8d';
+import {verifyOmniCAD,verifyOmniCADMeshOrder,verifyViewManifest,verifyViewBuffers,viewSceneCounts,ReviewedContentError} from './reviewed-content.js?v=6e0c735630a4423aca8d';
 
 const palette=[0x3276a3,0xeaab50,0x4e9d85,0xeaab50,0x9378b5,0xd47c67,0xeaab50,0x70a7b5,0x728b4d,0xd47c67];
 const cadBase='https://www.omnieda.com/omnicad/public/media/qualitative_3d/';
@@ -34,7 +34,7 @@ function engine(host,up=[0,1,0]){
 }
 export async function loadModelWorkbench(host,{kind='omnicad',onPick=()=>{},signal:parentSignal}={}){
  return withResourceDeadline(async signal=>{
-  const {GLTFLoader}=await import('./vendor/GLTFLoader.js?v=bc31a5b42787bdacd08a');
+  const {GLTFLoader}=await import('./vendor/GLTFLoader.js?v=6e0c735630a4423aca8d');
   const url=kind==='omnicad'?REVIEWED_ASSETS.omnicad.url:'https://omnimech.dev/models/case-01-gt.glb';
   // Fetch and parse first, so a failed fetch leaves the static poster intact.
   const buffer=await readRemoteResource(url,'arrayBuffer',signal);

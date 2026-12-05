@@ -1,4 +1,4 @@
-import {escapeHTML as esc, calculateFunnel, FUNNEL_DEFAULTS} from '../demos-systems.js?v=bc31a5b42787bdacd08a';
+import {escapeHTML as esc, calculateFunnel, FUNNEL_DEFAULTS} from '../demos-systems.js?v=6e0c735630a4423aca8d';
 
 const number = (value, digits = 0) => value.toLocaleString('en-US', {minimumFractionDigits:digits, maximumFractionDigits:digits});
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;

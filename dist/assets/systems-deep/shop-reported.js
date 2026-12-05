@@ -1,4 +1,4 @@
-import {initializeShopMethod} from './shop-method.js?v=bc31a5b42787bdacd08a';
+import {initializeShopMethod} from './shop-method.js?v=6e0c735630a4423aca8d';
 
 // Public Table 3 examples, separate from the authored shopping walkthrough.
 // Source: ACL 2026 paper, PDF page 8, printed page 43968.
