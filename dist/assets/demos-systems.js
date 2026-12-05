@@ -1,4 +1,4 @@
-import {initializeDemoOnce} from './demo-readiness.js?v=131e2ee9022ec94e4e56';
+import {initializeDemoOnce} from './demo-readiness.js?v=8bb06d343a7db5a3cb3f';
 
 // Shared deterministic calculations keep the rendered starting state and controls aligned.
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -45,7 +45,7 @@ export const SHOP_STEPS = [
 ];
 
 export function shopTableHTML() {
-  return `<div class="sd-table-scroll"><table><caption>Published Table 1: action accuracy and session-outcome F1</caption><thead><tr><th scope="col">Model</th><th scope="col">Setting</th><th scope="col">Action accuracy</th><th scope="col">Purchase F1</th></tr></thead><tbody>${SHOP_ROWS.map(r=>`<tr><th scope="row">${escapeHTML(r.model)}</th><td>${escapeHTML(r.setting)}</td><td>${r.accuracy.toFixed(2)}%</td><td>${r.f1.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div>`;
+  return `<p class="sd-table-hint" id="shop-table-hint">On narrow screens, scroll sideways to compare all columns.</p><div class="sd-table-scroll" tabindex="0" role="region" aria-label="Full published model comparison" aria-describedby="shop-table-hint"><table><caption>Published Table 1: action accuracy and session-outcome F1</caption><thead><tr><th scope="col">Model</th><th scope="col">Setting</th><th scope="col">Action accuracy</th><th scope="col">Purchase F1</th></tr></thead><tbody>${SHOP_ROWS.map(r=>`<tr><th scope="row">${escapeHTML(r.model)}</th><td>${escapeHTML(r.setting)}</td><td>${r.accuracy.toFixed(2)}%</td><td>${r.f1.toFixed(2)}%</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 export function randomGenerator(seed) {
@@ -138,7 +138,7 @@ export function calculateReview(input=REVIEW_DEFAULTS) {
 export async function initializeSystemsDemos(scope=document) {
   const roots=[...scope.querySelectorAll('[data-systems-demo]')];
   return Promise.all(roots.map(root=>initializeDemoOnce(root,{readyKey:'systemsReady',initialize:async()=>{
-    const {initializeDeepSystems}=await import('./systems-deep/controller.js?v=131e2ee9022ec94e4e56');
+    const {initializeDeepSystems}=await import('./systems-deep/controller.js?v=8bb06d343a7db5a3cb3f');
     initializeDeepSystems({querySelectorAll:()=>[root]});
   }})));
 }

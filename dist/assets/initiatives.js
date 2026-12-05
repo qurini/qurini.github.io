@@ -1,4 +1,4 @@
-import {initializeDemoOnce,releasePendingControls} from './demo-readiness.js?v=131e2ee9022ec94e4e56';
+import {initializeDemoOnce,releasePendingControls} from './demo-readiness.js?v=8bb06d343a7db5a3cb3f';
 
 const storyCopy={
  telegrapher:[['Read the source','Three pieces of information determine who qualifies. Keep their colors in view as the wording changes.'],['Identify the claims','The action, deadline, and qualifying condition each carry part of the meaning.'],['Change the representation','The words become a compact fact line. The relation between the facts stays explicit.'],['Check against the source','A shorter representation is useful when the relevant distinctions still survive. Try dropping the condition below.']],

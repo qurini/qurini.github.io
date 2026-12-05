@@ -185,6 +185,12 @@
 /* Keep the optional three-summary comparison paired at narrow widths. */
 .systems-demo .sd-funnel-ordering table{table-layout:fixed;white-space:normal;max-width:48rem;margin:16px 0}
 .systems-demo .sd-funnel-ordering>p{max-width:48rem}
+
+/* Keep both numeric comparison columns visible together after a phone swipe. */
+.systems-demo .sd-table-scroll :is(th,td):nth-child(n+3){text-align:right}
+@media(max-width:680px){
+ .systems-demo .sd-table-scroll :is(th,td){padding-inline:7px}
+}
 .systems-demo .sd-funnel-ordering :is(th,td){padding:10px 8px;vertical-align:top}
 .systems-demo .sd-funnel-ordering thead th{position:static}
 .systems-demo .sd-funnel-ordering thead th:first-child{width:60%}

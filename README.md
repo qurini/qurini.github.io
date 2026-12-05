@@ -76,9 +76,13 @@ Each custom paper has four chapter links to its demonstration, deeper explanatio
 
 Library searches match every entered word across the existing paper metadata, ignoring case, accents and punctuation. Search words and the chosen area are kept in the URL, so browser Back restores the same results. Clear filters returns to the complete collection. No search data is sent to a search service or stored separately.
 
+Following a source in the patent archive records its open disclosures and reading position in that page's browser-history entry. Back restores them when the page is reconstructed; the browser keeps its own state for cached returns. Direct visits and reloads start normally. No separate storage is used.
+
 An optional `searchAliases` array in a paper record pairs an earlier title with its exact public version URL. Those titles are searchable and appear in a closed disclosure in the full library. They do not replace the current publication title, author list or citation.
 
-Custom pages expose available Code and Dataset links beside Read paper. Their return link opens the full library; related reading preserves full titles and publication status. Citation dialogs identify the selected paper, and Copy BibTeX appears above the citation text on both the homepage and paper pages.
+Custom pages expose available Code and Dataset links beside Read paper. Their Resources section also includes the stored PDF link when it differs from the paper destination, without duplicating resource URLs. Their return link opens the full library; related reading preserves full titles and publication status. Citation dialogs identify the selected paper, and Copy BibTeX appears above the citation text on both the homepage and paper pages.
+
+An enrichment's optional `relatedDescriptions` maps a related paper's target slug to a short explanation of the connection. Cards without an override use that paper's existing question.
 
 The market page leads from the seller-side analytic selection example to the speculative model’s buyer-side value update and reported results. Its separate expected-factor recurrence is optional and closed initially; opening or closing it pauses auction playback. Reset restores the main example, reported regime and optional settings.
 

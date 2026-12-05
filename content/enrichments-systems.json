@@ -1,6 +1,9 @@
 {
   "shopcart": {
     "related": ["ccpo","oneflow"],
+    "relatedDescriptions": {
+      "ccpo": "ShopCART learns from recorded actions; CCPO assigns reward-based training credit using completed trajectories and similar contexts."
+    },
     "kicker": "Behavior, one decision at a time",
     "question": "Can an agent predict a shopper’s next decision, not just describe a believable one?",
     "why": "ShopCART makes behavioral fidelity measurable using real shopping histories. A plausible explanation can accompany the wrong click, so the evaluation follows actions as well as purchases.",
@@ -48,6 +51,9 @@
   },
   "estimated-dynamic-equilibrium": {
     "related": ["iclr-acceptance","change-the-funnel"],
+    "relatedDescriptions": {
+      "iclr-acceptance": "Another model of noisy selection asks how fresh reviewer panels change an accepted-paper list."
+    },
     "kicker": "Where unbiased estimates become biased observations",
     "question": "What does a market learn when it only remembers the winning bid?",
     "why": "Selecting a seller’s highest bid changes the distribution of noisy estimates. The speculative model then updates home values using a separate buyer-side rule.",
@@ -91,6 +97,10 @@
   },
   "change-the-funnel": {
     "related": ["iclr-acceptance","same-family-halo","high-load-call-categorization"],
+    "relatedDescriptions": {
+      "iclr-acceptance": "A model fitted to five ICLR rating cycles estimates how much of an accepted list would survive fresh reviewers.",
+      "high-load-call-categorization": "Another staged pipeline reserves LLM judgments for customer calls that an encoder labels with low confidence."
+    },
     "kicker": "Spend deep attention where it changes a decision",
     "question": "How can a reviewing system compare more work without asking everyone for more full reads?",
     "why": "A reviewing system allocates both attention and opportunity. The paper studies readiness screening, short-summary ranking and full review of finalists, with each submission contributing a peer to the reviewing effort.",
@@ -134,6 +144,11 @@
   },
   "iclr-acceptance": {
     "related": ["change-the-funnel","estimated-dynamic-equilibrium","same-family-halo"],
+    "relatedDescriptions": {
+      "change-the-funnel": "A proposed review design compares summaries broadly and reserves full reads for finalists, modeling workload and selection together.",
+      "estimated-dynamic-equilibrium": "A market model follows another selection effect: how leading bids feed subsequent updates to home values.",
+      "same-family-halo": "For AI labels, this audit tests agreement by holding predictions fixed and changing the source of the reference labels."
+    },
     "kicker": "What an acceptance decision measures",
     "question": "If the same papers met a new committee, how much of the accepted list would return?",
     "why": "An acceptance is a selection under limited evidence. The paper separates observed rating patterns from a model of how fresh reviewers would change the selected list.",

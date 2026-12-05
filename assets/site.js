@@ -53,6 +53,87 @@ if(papers.length){
  const toolbar=document.querySelector('.toolbar');
  if(toolbar)toolbar.hidden=false;
 }
+// Keep the patent reading point only for the return from an archive source.
+const patentArchive=document.querySelector('.patent-archive');
+if(patentArchive){
+ const historyKey='patentReadingReturn';
+ const patentGroups=[...patentArchive.querySelectorAll('[data-patent-id]')];
+ const cancelEvents=['pointerdown','touchstart','wheel','keydown','click','focusin'];
+ const neutralFocus=event=>event?.type==='focusin'&&(event.target===document.body||event.target===document.documentElement);
+ const usableState=state=>state===null||(typeof state==='object'&&!Array.isArray(state)&&Object.prototype.toString.call(state)==='[object Object]');
+ function takePatentSnapshot(){
+  const state=window.history.state;
+  if(!usableState(state)||!state||!Object.hasOwn(state,historyKey))return null;
+  const snapshot=state[historyKey],remaining={...state};
+  delete remaining[historyKey];
+  try{window.history.replaceState(snapshot?.stateWasNull&&Object.keys(remaining).length===0?null:remaining,'');}catch{return null;}
+  return snapshot;
+ }
+ let returnInterrupted=false,freshDeparture=false,firstPageShow=true;
+ function stopEarlyGuard(){
+  cancelEvents.forEach(type=>document.removeEventListener(type,interruptEarlyReturn,true));
+  window.removeEventListener('pagehide',interruptEarlyReturn);
+ }
+ function interruptEarlyReturn(event){
+  if(neutralFocus(event))return;
+  returnInterrupted=true;
+  stopEarlyGuard();
+ }
+ const initialState=window.history.state;
+ if(window.performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&usableState(initialState)&&initialState&&Object.hasOwn(initialState,historyKey)){
+  cancelEvents.forEach(type=>document.addEventListener(type,interruptEarlyReturn,{capture:true,passive:true}));
+  window.addEventListener('pagehide',interruptEarlyReturn);
+ }
+ document.addEventListener('click',event=>{
+  const link=event.target?.closest?.('a[href]');
+  if(!link)return;
+  // A canceled departure must not survive a later, unrelated link activation.
+  freshDeparture=false;
+  takePatentSnapshot();
+  const group=link.closest('[data-patent-id]');
+  if(!group||!patentArchive.contains(group)||!link.closest('.patent-docs')||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.hasAttribute('download')||(link.target&&link.target.toLowerCase()!=='_self'))return;
+  const destination=new URL(link.href,window.location.href);
+  if(!/^https?:$/.test(destination.protocol)||destination.origin===window.location.origin)return;
+  const state=window.history.state;
+  if(!usableState(state))return;
+  const snapshot={version:1,stateWasNull:state===null,keyboard:event.detail===0,archiveOpen:patentArchive.open,openIds:patentGroups.filter(group=>group.open).map(group=>group.dataset.patentId),groupId:group.dataset.patentId,href:link.href,viewportTop:link.getBoundingClientRect().top,scrollY:window.scrollY};
+  try{window.history.replaceState({...state,[historyKey]:snapshot},'');freshDeparture=true;}catch{}
+ });
+ window.addEventListener('pageshow',event=>{
+  // Consume even skipped returns; bfcache already retains its native layout.
+  stopEarlyGuard();
+  const keepDeparture=firstPageShow&&!event.persisted&&freshDeparture;
+  firstPageShow=false;
+  if(keepDeparture)return; // A source was followed before this document finished loading.
+  freshDeparture=false;
+  const snapshot=takePatentSnapshot();
+  if(returnInterrupted||event.persisted||window.performance.getEntriesByType('navigation')[0]?.type!=='back_forward'||!snapshot||snapshot.version!==1||typeof snapshot.archiveOpen!=='boolean'||!Array.isArray(snapshot.openIds)||!snapshot.openIds.every(id=>typeof id==='string')||typeof snapshot.groupId!=='string'||typeof snapshot.href!=='string'||!Number.isFinite(snapshot.viewportTop)||!Number.isFinite(snapshot.scrollY)||snapshot.scrollY<0)return;
+  patentArchive.open=snapshot.archiveOpen;
+  const openIds=new Set(snapshot.openIds);
+  patentGroups.forEach(group=>{group.open=openIds.has(group.dataset.patentId);});
+  const group=patentGroups.find(group=>group.dataset.patentId===snapshot.groupId);
+  const link=group&&[...group.querySelectorAll('a[href]')].find(link=>link.href===snapshot.href);
+  let frame;
+  function cancelRestore(event){
+   if(neutralFocus(event))return;
+   window.cancelAnimationFrame(frame);
+   cancelEvents.forEach(type=>document.removeEventListener(type,cancelRestore,true));
+   window.removeEventListener('pagehide',cancelRestore);
+  }
+  cancelEvents.forEach(type=>document.addEventListener(type,cancelRestore,{capture:true,passive:true}));
+  window.addEventListener('pagehide',cancelRestore);
+  frame=window.requestAnimationFrame(()=>{
+   frame=window.requestAnimationFrame(()=>{
+    cancelRestore();
+    const bounds=link?.getBoundingClientRect();
+    const sourceVisible=patentArchive.open&&group?.open&&bounds?.height>0;
+    const top=sourceVisible?window.scrollY+bounds.top-snapshot.viewportTop:snapshot.scrollY;
+    window.scrollTo({top:Math.max(0,top),left:window.scrollX,behavior:'instant'});
+    if(snapshot.keyboard===true&&sourceVisible&&(!document.activeElement||document.activeElement===document.body||document.activeElement===document.documentElement))link.focus({preventScroll:true});
+   });
+  });
+ });
+}
 const modal=document.querySelector('#citation-dialog');
 document.querySelectorAll('[data-cite]').forEach(b=>{
  const source=document.getElementById(b.dataset.cite);if(!source||!modal||typeof modal.showModal!=='function')return;

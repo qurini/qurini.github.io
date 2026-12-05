@@ -73,7 +73,7 @@ ${reviewVarianceEvidence()}
 <div class="sd-review-example project-chapter-target" id="review-example" tabindex="-1" aria-labelledby="sd-review-example-heading">
 <div class="sd-scene-label"><span class="sd-chapter">02 / Try the mechanism</span><span class="sd-badge">80 generated papers · transparent model</span></div>
 <h3 class="sd-heading sd-heading-4" id="sd-review-example-heading">What if the papers were harder to distinguish?</h3>
-<p>Keep the same reviewer variation. Bring the paper signals closer together. The first two presets reuse the same paper identities and reviewer draws.</p>
+<p>In each comparison, a paper has a fixed consensus score—its shared signal. Individual reviews vary around it. The first two presets bring those scores closer together while keeping the same reviewer draws and variation.</p>
 <div class="sd-review-presets" role="group" aria-label="Try a review scenario"><button type="button" data-review-preset="separated" aria-pressed="false">Clearer separation</button><button type="button" data-review-preset="crowded" aria-pressed="false">Crowded field</button><button type="button" data-review-preset="averaged" aria-pressed="false">Crowded + more reviewers</button></div>
 ${playback('committee reruns','Draw fresh reviewers','Replay reviewer assignments','<button type="button" class="sd-secondary-button" data-follow-change>Follow a changed decision</button>')}
 <div data-review-boards>${reviewBoards()}</div>

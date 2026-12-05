@@ -1,4 +1,4 @@
-import {escapeHTML as esc, calculateFunnel, FUNNEL_DEFAULTS} from '../demos-systems.js?v=131e2ee9022ec94e4e56';
+import {escapeHTML as esc, calculateFunnel, FUNNEL_DEFAULTS} from '../demos-systems.js?v=8bb06d343a7db5a3cb3f';
 
 const number = (value, digits = 0) => value.toLocaleString('en-US', {minimumFractionDigits:digits, maximumFractionDigits:digits});
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
@@ -35,7 +35,7 @@ export function marketUpdateBridge(empty = false) {
   const ratio = value => number(value, 2);
   return `<section class="sd-epoch-bridge" aria-labelledby="sd-epoch-heading">
     <div class="sd-block-heading"><div><span class="sd-overline">Speculative-market update · Equation 10</span><h3 class="sd-heading sd-heading-4" id="sd-epoch-heading">From held winning bids to the next value.</h3></div><span class="sd-badge">Authored arithmetic example</span></div>
-    <p>The speculative variant updates home values from bids that buyers hold as winners. Follow the buyer groups through one epoch.</p>
+    <p>The speculative variant updates home values from buyers’ currently leading offers on homes. Follow the buyer groups through one epoch.</p>
     <div class="sd-stage-tabs" role="group" aria-label="Choose the epoch example"><button type="button" id="sd-epoch-held" data-epoch-example="held" aria-pressed="${!empty}">Some buyers hold winners</button><button type="button" id="sd-epoch-empty" data-epoch-example="empty" aria-pressed="${empty}">No buyer holds a winner</button></div>
     <p class="sd-epoch-summary"><b>${r.participants.length} participating buyers</b><span>Multiplier ${number(r.multiplier, 3)}</span><span>Example value: ${number(r.reference)} → <b>${number(r.nextValue, 2)}</b></span></p>
     <ol class="sd-epoch-chain">
