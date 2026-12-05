@@ -1,0 +1,13 @@
+/* The shared header remains a list of links until its menu handlers are ready. */
+@media (max-width:1000px){
+ .home-page .header:not(.is-enhanced){position:static}
+ .home-page .header:not(.is-enhanced) .header-inner{height:auto;min-height:68px;flex-wrap:wrap;padding-block:12px;row-gap:8px}
+ .home-page .header:not(.is-enhanced) .nav{display:flex;position:static;flex:0 0 100%;width:100%;flex-wrap:wrap;gap:4px 22px;padding:0;border:0;background:transparent}
+}
+@media (max-width:680px){
+ .header:not(.is-enhanced){position:static}
+ .header:not(.is-enhanced) .header-inner{height:auto;min-height:68px;flex-wrap:wrap;padding-block:12px;row-gap:8px}
+ .header:not(.is-enhanced) .nav{display:flex;position:static;flex:0 0 100%;width:100%;flex-wrap:wrap;gap:4px 22px;padding:0;border:0;background:transparent}
+}
+.initiative-demo button:disabled{opacity:.45;cursor:default}
+.initiative-demo input:disabled{cursor:default}

@@ -1,4 +1,4 @@
-import {REVIEWED_ASSETS} from './reviewed-assets.js?v=3a675b589a3bbc424470';
+import {REVIEWED_ASSETS} from './reviewed-assets.js?v=131e2ee9022ec94e4e56';
 
 export class ReviewedContentError extends Error {
   constructor(resource,reason,code='CONTENT_CHANGED'){

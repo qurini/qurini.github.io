@@ -3,6 +3,20 @@
     "slug": "shopcart",
     "title": "Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior Data",
     "shortTitle": "ShopCART",
+    "searchAliases": [
+      {
+        "title": "Beyond Believability: Accurate Human Behavior Simulation with Fine-Tuned LLMs",
+        "url": "https://arxiv.org/abs/2503.20749v1"
+      },
+      {
+        "title": "LLM Agents That Act Like Us: Accurate Human Behavior Simulation with Real-World Data",
+        "url": "https://arxiv.org/abs/2503.20749v4"
+      },
+      {
+        "title": "Prompting is Not All You Need! Evaluating LLM Agent Simulation Methodologies with Real-World Online Customer Behavior Data",
+        "url": "https://arxiv.org/abs/2503.20749v5"
+      }
+    ],
     "year": 2026,
     "authors": [
       "Yuxuan Lu",

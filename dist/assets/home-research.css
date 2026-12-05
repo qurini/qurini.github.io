@@ -315,3 +315,8 @@
 .home-page .library-feedback { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; min-height: 44px; margin-bottom: 12px; }
 .home-page .library-feedback .count-line { margin: 0; }
 .home-page .library-feedback [data-clear-search] { min-height: 44px; padding-block: 8px; font-size: 14px; color: var(--green); }
+.home-page .paper-row .paper-aliases { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.home-page .paper-aliases > summary { width: fit-content; min-height: 44px; padding-block: 10px; color: var(--green); cursor: pointer; }
+.home-page .paper-aliases p { margin: 0 0 6px; }
+.home-page .paper-aliases ul { margin: 0; padding-left: 21px; }
+.home-page .paper-aliases a { display: inline-block; padding-block: 3px; overflow-wrap: anywhere; }

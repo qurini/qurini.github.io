@@ -1,3 +1,5 @@
+import {initializeDemoOnce,releasePendingControls} from './demo-readiness.js';
+
 const storyCopy={
  telegrapher:[['Read the source','Three pieces of information determine who qualifies. Keep their colors in view as the wording changes.'],['Identify the claims','The action, deadline, and qualifying condition each carry part of the meaning.'],['Change the representation','The words become a compact fact line. The relation between the facts stays explicit.'],['Check against the source','A shorter representation is useful when the relevant distinctions still survive. Try dropping the condition below.']],
  skillfed:[['Start with the capability','One public request needs workspace setup, caching, and bundling. Follow its three recorded matches.'],['Match workspace setup','Workspace setup points to a pnpm skill for package-directory patterns and local package links.'],['Compare a different capability','Bundling points to tsdown, with guidance for library entries, output formats, and declarations.'],['Read the instructions','Caching points to Turborepo. Read its guidance for consulting the installed version’s documentation.']]
@@ -40,11 +42,9 @@ export function storyRevealTarget(rect,viewportHeight,scrollTop=0){
  return needsReveal?Math.max(0,scrollTop+rect.top-top):null;
 }
 
-export function initializeInitiatives(scope=document){
- for(const root of scope.querySelectorAll('[data-initiative-demo]')){
-  if(root.dataset.initiativeReady)continue;
-  const kind=root.dataset.initiativeDemo,copy=storyCopy[kind];if(!copy)continue;
-  root.dataset.initiativeReady='true';
+function initializeInitiative(root){
+  const kind=root.dataset.initiativeDemo,copy=storyCopy[kind];
+  if(!copy)throw new Error('Unknown initiative demo.');
   let step=0,timer=null,pendingTimer=null,pendingPlay=false,example='refund',query='dependent',selectedMatch='turbo',manualMatch=false;
   const play=root.querySelector('[data-story-play]'),progress=root.querySelector('[data-story-progress]');
   const phoneToolbar=root.querySelector('[data-telegram-toolbar]'),phonePlay=root.querySelector('[data-telegram-toolbar-play]');
@@ -184,7 +184,17 @@ export function initializeInitiatives(scope=document){
   }
   root.querySelectorAll('[data-skillfed-match]').forEach(button=>button.addEventListener('click',()=>{pause();selectedMatch=button.dataset.skillfedMatch;manualMatch=true;step=3;render();}));
   root.querySelectorAll('[data-skillfed-tool]').forEach(button=>button.addEventListener('click',()=>{pause();showTool(button.dataset.skillfedTool);}));
-  render();if(kind==='telegrapher')updateTelegram();pause();
- }
+  if(kind==='telegrapher'){
+   if(root.querySelector('[data-telegram-omit]').checked)step=3;
+   updateTelegram();
+  }else showTool('skills');
+  render();pause();
+  releasePendingControls(root);
+  root.dataset.initiativeReady='true';
 }
-if(typeof document!=='undefined')initializeInitiatives();
+
+export function initializeInitiatives(scope=document){
+ const roots=[...scope.querySelectorAll('[data-initiative-demo]')];
+ if(scope.matches?.('[data-initiative-demo]'))roots.unshift(scope);
+ return Promise.all(roots.map(root=>initializeDemoOnce(root,{readyKey:'initiativeReady',initialize:()=>initializeInitiative(root)})));
+}
